@@ -128,7 +128,7 @@ def long_form_outline(chapter: Any, why: str = "none is set up") -> str:
         beats = [s.strip() for s in (getattr(plan, "scene_list", None) or [])
                  if isinstance(s, str) and s.strip()]
     if not beats:
-        return (head + " This chapter has no planned beats yet: add them in the planner, "
+        return (head + " This chapter has no planned events yet: add them in the Planner, "
                 "or choose a model in Settings ▸ Models.")
     body = "\n".join(f"{i}. {b}" for i, b in enumerate(beats, 1))
     return f"{head} Here is the chapter's plan to write from:\n\n{body}"

@@ -148,7 +148,7 @@ class PackageView(QWidget):
 
         self.status = QLabel()
         self.status.setWordWrap(True)
-        self.status.setStyleSheet(ui_kit.text_style("ink_faint"))
+        self.status.setStyleSheet(ui_kit.text_style("ink_soft"))
         outer.addWidget(self.status)
 
         # Readers and comps: candidates from the genre list, ticked by the writer.
@@ -168,7 +168,7 @@ class PackageView(QWidget):
         self.no_genre = QLabel("Set the book's genre in Prose Profile to see candidates "
                                "from the genre list.")
         self.no_genre.setWordWrap(True)
-        self.no_genre.setStyleSheet(ui_kit.text_style("ink_faint", italic=True))
+        self.no_genre.setStyleSheet(ui_kit.text_style("ink_soft", italic=True))
         cb.addWidget(self.no_genre)
         self.own_comps = QLineEdit()
         self.own_comps.setPlaceholderText("Your own comparable titles: Title — Author; Title — Author")

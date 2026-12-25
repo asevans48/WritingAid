@@ -14,6 +14,7 @@ from src.ui.worldbuilding.filter_sort_widget import FilterSortWidget
 from src.ui.ui_kit import PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 class TechnologyEditor(QDialog):
@@ -127,7 +128,7 @@ class TechnologyEditor(QDialog):
 
         # Factions with access
         access_help = QLabel("Factions that have access to this technology:")
-        access_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-top: 8px;")
+        access_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-top: 8px;")
         faction_layout.addWidget(access_help)
 
         self.faction_checkboxes = {}
@@ -139,7 +140,7 @@ class TechnologyEditor(QDialog):
                 faction_layout.addWidget(checkbox)
         else:
             no_factions_label = QLabel("No factions available. Create factions first.")
-            no_factions_label.setStyleSheet(f"color: {T['error-words']}; font-style: italic;")
+            no_factions_label.setStyleSheet(f"color: {word_ink('error-words')}; font-style: italic;")
             faction_layout.addWidget(no_factions_label)
 
         faction_group.setLayout(faction_layout)
@@ -197,7 +198,7 @@ class TechnologyEditor(QDialog):
         app_layout = QVBoxLayout()
 
         app_help = QLabel("How is this technology used? (one per line):")
-        app_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        app_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         app_layout.addWidget(app_help)
 
         self.applications_edit = QTextEdit()
@@ -381,7 +382,7 @@ class TechnologyBuilderWidget(QWidget):
         header.addStretch()
 
         subtitle = QLabel("Track important technologies and which factions have them")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header.addWidget(subtitle)
 
         layout.addLayout(header)
@@ -392,7 +393,7 @@ class TechnologyBuilderWidget(QWidget):
             "destructive or helpful, and track which factions have access."
         )
         help_text.setWordWrap(True)
-        help_text.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_text.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_text)
 
         # Filter/Sort controls

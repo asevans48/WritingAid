@@ -11,8 +11,8 @@
   "Editing:" selector. "⇅ Split View" stays a button. (The chapter's own
   "📄 Draft ▾" holds the *chapter's* saved drafts, a different thing, so
   these are not put there.)
-* **Annotations:** 📝 (add, Ctrl+Shift+N) and 📋 (view all) become one
-  **📝** button: a click adds, its arrow lists them.
+* **Annotations:** 📝 (add, Ctrl+Shift+N) and 📋 (view all). They shared
+  one button until LF.6; each is now one entry of Write's Insert ▾.
 
 The old buttons are kept, hidden: other code enables, disables and renames
 them, and a menu item copies its button's enabled state when the menu
@@ -97,23 +97,15 @@ def install(manuscript_editor: Any) -> None:
 
 
 def annotations_button(toolbar: Any, add_action: Any, view_action: Any) -> QToolButton:
-    """One 📝 button: click adds an annotation, the arrow lists them. Both
-    actions keep their objects, text and shortcut (Ctrl+Shift+N)."""
+    """The 📝 button: a click adds an annotation. "View annotations" is a
+    button of its own on the ribbon's Insert page (LF.6: it was in this one's
+    menu too), made from ``toolbar.view_annotations_action``. Both actions
+    keep their objects, text and shortcut (Ctrl+Shift+N)."""
     btn = QToolButton(toolbar)
     btn.setDefaultAction(add_action)            # click = add; the shortcut lives here
-    btn.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
-    menu = QMenu(btn)
-    # The shortcut stays on ``add_action`` only: the same keys on a second
-    # action would be ambiguous and neither would fire.
-    keys = add_action.shortcut().toString()
-    add = menu.addAction("📝 Add annotation here" + (f"\t{keys}" if keys else ""))
-    add.triggered.connect(add_action.trigger)
-    view = menu.addAction("📋 View all annotations")
-    view.triggered.connect(view_action.trigger)
-    btn.setMenu(menu)
-    btn.setProperty("clickInMenu", True)         # E.3: its first entry is the click
     toolbar.addWidget(btn)
     toolbar.annotations_btn = btn
+    toolbar.view_annotations_action = view_action
     return btn
 
 

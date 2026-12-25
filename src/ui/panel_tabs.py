@@ -64,6 +64,11 @@ def current(tabs: Any) -> str:
     return name_at(tabs, tabs.currentIndex())
 
 
+def named(tabs: Any, name: str) -> Optional[Any]:
+    """The page of the tab of that name, or None."""
+    return next((tabs.widget(i) for i in range(tabs.count()) if name and name_at(tabs, i) == name), None)
+
+
 def show(tabs: Any, name: str) -> bool:
     """The tab of that name in front. False when the panel has none."""
     for i in range(tabs.count()):
@@ -203,8 +208,11 @@ def _reveal(ce: Any, target: Any) -> None:
                 sections += list((getattr(view, "sections", None) or {}).values())
                 sections += [s for s in (getattr(view, "section", None),) if s is not None]
     for section in sections:
-        if _holds(section, target) and not section.is_open():
-            section.set_open(True)               # for now; nothing is saved
+        if _holds(section, target):
+            if section.isHidden():               # LF.5: nothing in it, and asked for
+                section.show()
+            if not section.is_open():
+                section.set_open(True)           # for now; nothing is saved
     fw = getattr(ce, "feedback_widget", None)
     for scroll in (getattr(fw, "scroll", None), getattr(companion, "scroll", None)):
         if not _gone(scroll) and _holds(scroll, target):

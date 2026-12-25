@@ -16,7 +16,7 @@ from src.ai.draft_checks import Finding  # noqa: E402
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def V(text, fixes=0, distance=float("nan"), flat=0):

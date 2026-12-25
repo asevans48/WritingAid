@@ -85,20 +85,20 @@ def card_html(i: int, f: wc.Finding) -> str:
     edge = {3: "score-problem", 2: "score-needs-work"}.get(f.weight, "border")
     bits = [f"<b style='color:{_c('text')}'>{html.escape(f.what)}</b>"]
     if f.by_model:
-        bits.append(f"<br><span style='color:{_c('text-soft')}; font-size:11px'>"
+        bits.append(f"<br><span style='color:{_c('ink_soft')}; font-size:11px'>"
                     f"{html.escape(f.by_model)}'s note, one reader's view.</span>")
     if f.record:
-        bits.append(f"<br><span style='color:{_c('text-soft')}'>Record:</span> "
+        bits.append(f"<br><span style='color:{_c('ink_soft')}'>Record:</span> "
                     f"<i>{_quote(f.record[:280])}</i>")
     if f.text:
         where = f" ({html.escape(f.chapter_title)})" if f.chapter_title else ""
-        bits.append(f"<br><span style='color:{_c('text-soft')}'>Text{where}:</span> "
+        bits.append(f"<br><span style='color:{_c('ink_soft')}'>Text{where}:</span> "
                     f"“{_quote(f.text[:280])}”")
     if f.record_fix and f.field:
         from src.ai.rewrite_quality import diff_html
         from src.ui import side_look
         old = _record_value(f) or ""
-        bits.append(f"<br><span style='color:{_c('text-soft')}'>Record, as proposed "
+        bits.append(f"<br><span style='color:{_c('ink_soft')}'>Record, as proposed "
                     f"({html.escape(f.field)}):</span> "
                     + diff_html(old, f.record_fix, *side_look.diff_styles()))
     links = []
@@ -330,7 +330,7 @@ def _fix_text(mw: Any, f: wc.Finding, i: int) -> None:
         from src.ai.rewrite_quality import diff_html
         from src.ui import side_look
         _chat(mw).chat_history.append(
-            f"<p><span style='color:{_c('text-soft')}'>{html.escape(f.by_model or 'Suggested')}"
+            f"<p><span style='color:{_c('ink_soft')}'>{html.escape(f.by_model or 'Suggested')}"
             f" wording:</span> " + diff_html(f.text, f.text_fix, *side_look.diff_styles())
             + f"<br><a href='{SCHEME}usetext:{i}'>Use this wording</a> (Ctrl+Z in Write takes "
               "it back)</p>")

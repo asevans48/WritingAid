@@ -38,7 +38,7 @@ NAME = "Ysolde Penhallow"
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 

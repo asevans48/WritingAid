@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import (
 
 from src.ai import model_limits
 from src.ui.add_model_dialog import AddModelDialog, token_box
+from src.ui.seen import word_ink
 
 LEGEND = ("Listed: the models on this computer (✓), the Gemma 4 family, Cydonia and "
           "Skyfall, and the models you add. Choose one to see what it is good for and "
@@ -220,7 +221,7 @@ def install(dlg: Any, group: Any) -> None:
         dlg.limit_warning.setWordWrap(True)
         from src.ui.ui_kit import PALETTE
         dlg.limit_warning.setStyleSheet(
-            f"color: {PALETTE['warning_ink']}; background: {PALETTE['warning_tint']};"
+            f"color: {word_ink('warning_ink')}; background: {PALETTE['warning_tint']};"
             " border-radius: 4px; padding: 6px;")
         dlg.limit_warning.setVisible(False)
         form.addRow("", dlg.limit_warning)
@@ -306,7 +307,7 @@ class ModelRow(QStyledItemDelegate):
         here = first.startswith("✓")
         on_pick = option.palette.highlightedText().color()
         painter.setFont(bold)
-        painter.setPen(on_pick if chosen else QColor(PALETTE["success_ink"]) if here
+        painter.setPen(on_pick if chosen else QColor(word_ink("success_ink")) if here
                        else option.palette.text().color())
         fm = QFontMetrics(bold)
         painter.drawText(r.left(), r.top(), r.width(), fm.height(),
@@ -349,7 +350,7 @@ def populate(dlg: Any) -> bool:
         item.setToolTip(tip)
         if here:
             from src.ui.ui_kit import PALETTE
-            item.setForeground(QColor(PALETTE["success_ink"]))
+            item.setForeground(QColor(word_ink("success_ink")))
         lst.addItem(item)
         if model.model_id == chosen_id:
             again = i

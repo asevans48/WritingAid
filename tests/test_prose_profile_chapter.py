@@ -20,7 +20,7 @@ TEXT = ('He ran quickly down the hall. "Stop!" she shouted. The door was opened 
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

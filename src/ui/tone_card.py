@@ -27,6 +27,7 @@ from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
 from src.ai import passage_tone as pt
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 LINKS = frozenset({"toneplan"})
 SHOWN_PARAS = 40
@@ -67,7 +68,7 @@ def strip(res: Dict[str, Any]) -> str:
     for n, tone in enumerate(tones[:SHOWN_PARAS], 1):
         words = f"{n} {pt.tone_words(tone) or '?'}"
         if n in turns:
-            cells.append(f"<span style='color:{PALETTE['warning']}'><b>{tc._e(words)}, "
+            cells.append(f"<span style='color:{word_ink('warning')}'><b>{tc._e(words)}, "
                          f"turns</b></span>")
         else:
             cells.append(tc._e(words))

@@ -63,6 +63,9 @@ def _shown(win, app, line):
         screen_groups.show(win, getattr(win, holder))
     else:
         screen_groups.show(win, win.manuscript_editor)
+    if line["find"].get("attr", "").startswith("preview_tab."):    # E.7: built when Preview first shows;
+        ce = win.manuscript_editor.current_chapter_editor          # LF.12: the panel opens on Chat, as left
+        ce._show_right_panel(ce.preview_tab)
     _settle(app)
 
 

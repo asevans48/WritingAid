@@ -120,7 +120,7 @@ def _make_main(mw: Any, chapter: Any) -> str:
         if not rev.make_main():
             return "The AI draft could not be made main; nothing was changed."
         left = len(rev.open_changes())
-        return (f"The AI draft is now the main draft; the old one is kept as draft "
+        return (f"The AI draft is now the main draft; the old one is kept as version "
                 f"#{rev.old_main}." + (f" {left} change{'s are' if left != 1 else ' is'} still "
                                         "highlighted." if left else ""))
     return rt.make_main(host.project, chapter, host.project_dir())
@@ -226,7 +226,7 @@ def _one(mw: Any, host: Any, tag: str, data: Dict[str, Any], proposed: int) -> s
         if not _asks(mw):
             return "Not deleted: there is no chat to ask in."
         _offer(mw, "The chat wants to:", words, lambda: _delete_old(mw, chapter), "Delete")
-        return f"Delete draft #{n} of {label}: waiting for your answer under this reply."
+        return f"Delete version #{n} of {label}: waiting for your answer under this reply."
     return ""
 
 

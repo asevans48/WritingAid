@@ -31,7 +31,7 @@ from src.ui import manuscript_tree as mt, project_title as pt  # noqa: E402
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _copy(tmp_path, name):

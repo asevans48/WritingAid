@@ -340,7 +340,7 @@ class _Row(QWidget):
         lay.setSpacing(max(2, GAP // 2))
         first = next((ln for ln in plain(text.asked).splitlines() if ln.strip()), "")
         self.asked = Clamp(ASKED + first if first else "", 1)
-        fonts.give(self.asked, "hint", f"color: {_ink(T['text-soft'], _card_colour())}; background: transparent;")
+        fonts.give(self.asked, "hint", f"color: {_ink(T['ink_soft'], _card_colour())}; background: transparent;")
         self.asked.setVisible(bool(first))
         lay.addWidget(self.asked)
         self.reply = Clamp(plain(text.reply), REPLY_LINES)
@@ -375,7 +375,7 @@ class _Row(QWidget):
     def draw(self) -> None:
         from src.ui import fonts
         from src.ui.styles import T
-        quiet = f"color:{_ink(T['text-soft'], _card_colour())}; font-size:{fonts.px('hint')}px;"
+        quiet = f"color:{_ink(T['ink_soft'], _card_colour())}; font-size:{fonts.px('hint')}px;"
         parts = []
         tips = self._tips()
         for key, label, _w in self.kind.answers:
@@ -459,7 +459,7 @@ class LookOver(QDialog):
         outer.setSpacing(GAP)
         self.lead = QLabel(LEAD)
         self.lead.setWordWrap(True)
-        fonts.give(self.lead, "hint", f"color: {_ink(T['text-soft'])};")
+        fonts.give(self.lead, "hint", f"color: {_ink(T['ink_soft'])};")
         outer.addWidget(self.lead)
         self.body = QWidget()
         self.list = QVBoxLayout(self.body)

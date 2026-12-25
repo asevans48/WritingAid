@@ -579,7 +579,7 @@ Nocturne at 1024 px), opening one of the two closes the other.
 
 **The Preview's sheet.** The page as its export will look, on the panel's
 ground: a sheet in the page's token colour (white in both themes) with a
-thin border and no picture of a device round it, its words never under 9 px;
+thin border and no picture of a device round it, its words never under 10 px;
 over it "Show as:" with its chooser and Export…, under it the page's number
 in `text-soft`. E-book and the other looks with no pages are one column.
 

@@ -28,7 +28,7 @@ from typing import Any
 OLD_TABS = ("planner", "style", "feedback", "companion")
 NOTE_KEY = "d6/style_tab_moved_note_shown"
 NOTE = ("The Style tab has moved: its list is this card, its switches and counts are "
-        "in ✓ Checks ▾ → Style checks.")
+        "in Checks ▾ ▸ Style checks.")
 
 
 def panel_tab(chapter_editor: Any, tab: Any) -> Any:

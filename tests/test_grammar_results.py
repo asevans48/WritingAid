@@ -9,7 +9,7 @@ from PyQt6 import sip
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

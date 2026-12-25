@@ -9,8 +9,10 @@ with the studio's stitcher already, so no new dependencies.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+import wave
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -155,6 +157,28 @@ def edit_audio(
     return AudioEditResult(
         success=True, output_path=dest,
         duration_seconds=duration)
+
+
+def seconds_of(path: Path) -> float:
+    """How long the recording is; 0 when it cannot be read or has no sound.
+    A WAV needs no ffprobe."""
+    found = _probe_duration(path)
+    if found > 0:
+        return found
+    try:
+        with wave.open(str(path), "rb") as w:
+            return w.getnframes() / float(w.getframerate() or 1)
+    except Exception:
+        return 0.0
+
+
+def put_in_place(edited: Path, recording: Path) -> None:
+    """``edited`` takes the recording's name, in one step (LF.17). The old
+    recording goes only as the new one arrives; when the new one is not whole,
+    or the disk refuses, an error is raised and both files are as they were."""
+    if seconds_of(edited) <= 0:
+        raise ValueError("the edited file has no sound that can be read")
+    os.replace(edited, recording)
 
 
 def compose_clips(

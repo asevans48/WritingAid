@@ -1114,14 +1114,9 @@ def as_recorded(name: str) -> Iterator[None]:
 
 # ═════════════════════════ The chat, the plot, the world ═══════════════
 
-_APP: Any = None      #: the Qt application, held for as long as the sweep runs
-
-
 def _qapp() -> Any:
-    global _APP
-    from PyQt6.QtWidgets import QApplication
-    _APP = QApplication.instance() or QApplication([])
-    return _APP
+    from tests.one_app import one_app
+    return one_app()
 
 
 #: The writer's questions to the chats (S.16: the standard's ``material`` counts

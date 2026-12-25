@@ -205,7 +205,7 @@ def test_the_modes_two_lines_are_the_choosers_tooltip(app, window):  # noqa: F81
         for i in range(chat.mode_combo.count()):
             chat.mode_combo.setCurrentIndex(i)
             info = CHAT_MODE_INFO[chat._current_mode]
-            both = f"{info['subtitle']}\n{info['description']}"
+            both = f"Was “{info['was']}”\n{info['subtitle']}\n{info['description']}"
             assert chat.mode_combo.toolTip() == both == chat.mode_combo.itemData(i, Qt.ItemDataRole.ToolTipRole)
             assert chat.subtitle.isHidden()
             # Whose words an interview's answers are is never put away.

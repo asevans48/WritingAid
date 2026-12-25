@@ -31,7 +31,7 @@ def _no_languagetool(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _fresh():
@@ -496,7 +496,7 @@ def test_a_queued_undo_check_after_the_document_is_gone_does_nothing():
     Now ``destroyed`` drops it and the queued check finds nothing."""
     from PyQt6.QtWidgets import QApplication, QTextEdit
     from src.ui import answer_scores_ui as ui
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     ed = QTextEdit()
     ed.setPlainText("one")
     ui.after_fix(ed, object(), "spelling")

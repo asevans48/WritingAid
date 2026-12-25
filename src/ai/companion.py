@@ -82,11 +82,11 @@ def left_off(project: Any, chapter: Any, text: str, before: Dict[str, Any],
     events = [e for e in getattr(plan, "events", None) or [] if getattr(e, "text", "")]
     upcoming = next((e for e in events if not getattr(e, "completed", False)), None)
     if upcoming is not None:
-        lines.append(f"Next beat: {upcoming.text}"
+        lines.append(f"Next event: {upcoming.text}"
                      + (f" — {_short(upcoming.description, 100)}" if upcoming.description else ""))
         head.append(f"next: {_short(upcoming.text, 40)}")
     elif events:
-        lines.append("Every planned beat is marked done.")
+        lines.append("Every planned event is marked done.")
     todos = [t.text for t in getattr(plan, "todos", None) or []
              if not getattr(t, "completed", False) and t.text]
     if todos:
@@ -167,7 +167,7 @@ def _beat_notes(chapter, para: str, index: int) -> List[Note]:
         beat = _words(f"{e.text} {getattr(e, 'description', '')}")
         shared = beat & words
         if len(shared) >= 2 and len(shared) / max(len(_words(e.text)) or 1, 1) >= 0.6:
-            out.append(Note("beat", f"This looks like the beat “{e.text}” — mark it done?",
+            out.append(Note("beat", f"This looks like the event “{e.text}” — mark it done?",
                             index, para[:60], {"type": "mark_beat", "event_id": e.id}))
     return out[:1]
 
@@ -437,7 +437,7 @@ def reader_pass_quick(project: Any, chapter: Any, text: str) -> ReaderReport:
     plan = getattr(chapter, "planning", None)
     open_beats = [e.text for e in getattr(plan, "events", None) or []
                   if e.text and not getattr(e, "completed", False)]
-    report.questions += [f"Unfinished beat: {b}" for b in open_beats[:2]]
+    report.questions += [f"Unfinished event: {b}" for b in open_beats[:2]]
     sp = getattr(project, "story_planning", None)
     report.questions += [f"Open tension: {t.title} ({t.current_state})"
                          for t in getattr(sp, "tensions", None) or []

@@ -21,13 +21,14 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 _RATING_BUTTONS = [
-    ("excellent", "⭐ Excellent", f"{T['ok-fill']}"),
-    ("good",      "👍 Good",      f"{T['info-fill']}"),
-    ("poor",      "👎 Poor",      f"{T['warn-fill']}"),
-    ("bad",       "✖ Bad",        f"{T['error-fill']}"),
+    ("excellent", "⭐ Excellent", word_ink("ok-fill", "on-primary")),
+    ("good",      "👍 Good",      word_ink("info-fill", "on-primary")),
+    ("poor",      "👎 Poor",      word_ink("warn-fill", "on-primary")),
+    ("bad",       "✖ Bad",        word_ink("error-fill", "on-primary")),
 ]
 # U.3b: the words a narrow row switches to before it wraps (the others are short).
 _SHORT_WORDS = {"excellent": "⭐ Best"}
@@ -59,7 +60,7 @@ class RatingBar(QWidget):
         layout.setContentsMargins(0, 4, 0, 4)
 
         lbl = QLabel(label)
-        lbl.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        lbl.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         short_label(lbl, "Rate:")                  # U.3b: shorter words, then wrap
         layout.addWidget(lbl)
 
@@ -98,7 +99,7 @@ class RatingBar(QWidget):
 
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(
-            f"color: {COLORS['success_ink']}; font-size: 11px; font-style: italic;")
+            f"color: {word_ink('success_ink')}; font-size: 11px; font-style: italic;")
         layout.addWidget(self.status_label)
 
         if compact:
@@ -116,7 +117,7 @@ class RatingBar(QWidget):
         self.status_label.setText(text)
         self.status_label.setStyleSheet(
             "color: {color}; font-size: 11px; font-style: italic;".format(
-                color=f"{COLORS['success_ink']}" if ok else f"{COLORS['error_ink']}"))
+                color=word_ink("success_ink" if ok else "error_ink")))
 
     def reset(self):
         """Clear the selected rating + status (for re-use in another row)."""
@@ -255,7 +256,7 @@ class LongFormRatingDialog(QDialog):
             sub = QLabel(plan_summary)
             sub.setWordWrap(True)
             sub.setStyleSheet(
-                f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 2px 4px;")
+                f"color: {COLORS['ink_soft']}; font-size: 11px; padding: 2px 4px;")
             layout.addWidget(sub)
         self.bar = RatingBar(label="Rate this draft:", compact=False)
         self.bar.rated.connect(self._on_rated)

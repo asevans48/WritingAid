@@ -41,7 +41,7 @@ ASKED = "What does the keeper know about the storm on the pier?"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

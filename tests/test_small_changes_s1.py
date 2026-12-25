@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.styles import get_modern_style
     before = app.styleSheet()
     app.setStyleSheet(get_modern_style())
@@ -596,8 +596,9 @@ def test_11_cue_or_speaker_and_source_are_grouped():
     from src.ui import script_marks_ui, source_links_ui
     assert harness.grouped(script_marks_ui.MENU) and harness.grouped(source_links_ui.MENU)
     kinds = json.loads((ROOT / "docs/publishing/screens_baseline.json").read_text())["kinds"]
-    for kind, (a, b) in {"video_series": (8, 12), "podcast": (8, 12),
-                         "editorial_series": (7, 12), "journalism": (7, 12)}.items():
+    # One fewer with nothing chosen since LF.6: reading the whole part is in Read aloud ▾ alone.
+    for kind, (a, b) in {"video_series": (7, 12), "podcast": (7, 12),
+                         "editorial_series": (6, 12), "journalism": (6, 12)}.items():
         assert kinds[f"{kind} right-click text_no_selection"]["menu_items"] == a
         assert kinds[f"{kind} right-click text_selection"]["menu_items"] == b
 

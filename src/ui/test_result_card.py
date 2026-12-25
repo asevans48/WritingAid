@@ -312,7 +312,7 @@ class Card(QFrame):
 
     def add_sub(self, words: str) -> QLabel:
         """The faint line under the head (plain words)."""
-        self.sub = _label(_e(words), self.link, "ink_faint", 10)
+        self.sub = _label(_e(words), self.link, "ink_soft", 10)
         self.sub.setObjectName("testCardRead")
         self.layout().addWidget(self.sub)
         return self.sub
@@ -352,12 +352,12 @@ class Card(QFrame):
     def add_foot(self, short: str, longer: str, is_open: bool) -> QLabel:
         """One faint line, with **why ▸** opening ``longer`` (rich text)."""
         self.foot = _label(f"{_e(short)} · <a href='why'>why {'▾' if is_open else '▸'}</a>",
-                           self.link, "ink_faint", 10)
+                           self.link, "ink_soft", 10)
         self.foot.setObjectName("testCardFoot")
         self._body().addWidget(self.foot)
         self.why = None
         if is_open:
-            self.why = _label(longer, self.link, "ink_faint", 10)
+            self.why = _label(longer, self.link, "ink_soft", 10)
             self.why.setObjectName("testCardWhy")
             self._body().addWidget(self.why)
         return self.foot
@@ -419,7 +419,7 @@ class ResultCard(Card):
             detail = second_reading_ui.also_detail(other)
             lab = _label(f"<a href='also'>{_e(second_reading_ui.also_words(other))} "
                          f"{'▾' if is_open else '▸'}</a>"
-                         + (f" <span style='color:{PALETTE['ink_faint']}'>· {_e(detail)}"
+                         + (f" <span style='color:{PALETTE['ink_soft']}'>· {_e(detail)}"
                             "</span>" if detail else ""), self.link, "ink_soft", 11)
             lab.setObjectName("testCardAlso")
             lab.setToolTip(("Fold" if is_open else "Open") + " the reading by "
@@ -470,11 +470,11 @@ class RunningCard(Card):
                 f"A second reading, to show beside {run['beside']}'s."
                 + (" On this computer: it is loaded once the model before it is let go (one "
                    "at a time)." if run.get("on_device") else "")),
-                self.link, "ink_faint", 10))
+                self.link, "ink_soft", 10))
         if run.get("waiting"):
             self.layout().addWidget(_label(
                 "Waiting for the on-device model: another program is using it (one model at "
-                "a time). This starts when it ends.", self.link, "ink_faint", 10))
+                "a time). This starts when it ends.", self.link, "ink_soft", 10))
 
 
 def _chapter_word() -> str:
@@ -578,7 +578,7 @@ def _draw(panel: Any, box: QWidget, text: str) -> None:
     if len(cards) > len(shown):
         n = len(cards) - len(shown)
         lay.addWidget(_label(_e(f"{n} older result{'s' if n != 1 else ''} not shown."),
-                             lambda h: None, "ink_faint", 10))
+                             lambda h: None, "ink_soft", 10))
     relayout(box)
 
 

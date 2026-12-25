@@ -116,7 +116,7 @@ def test_chat_continuity_intent():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _wait(grader, results, n=1):

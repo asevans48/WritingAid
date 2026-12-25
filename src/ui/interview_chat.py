@@ -43,6 +43,7 @@ from PyQt6.QtWidgets import QComboBox, QLabel, QMenu, QToolButton, QWidget
 from src.ai import character_interview as ci
 from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
+from src.ui import seen  # LF.8b
 from src.ui.styles import T  # the theme's tokens (N.11)
 from src.ui.ui_kit import PALETTE, ElidedLabel, FlowLayout, plain, short_label, text_style
 from src.ui.theme import color as _tc, qcolor as _tq
@@ -167,8 +168,8 @@ class _Panel:
         self.change.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
         self.change.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         plain(self.change, 11, "2px 8px")
-        self.change.setToolTip("Change: choose the model for the interview and the Tests tab, "
-                               "for this session.")
+        self.change.setToolTip("Change: choose the model for the interview and the tests in "
+                               "Feedback, for this session.")
         self.change_menu = QMenu(self.change)
         self.change_menu.aboutToShow.connect(lambda: self._fill_change())
         self.change.setMenu(self.change_menu)
@@ -442,6 +443,13 @@ def delete(chat: Any, interview: Dict[str, Any]) -> bool:
 
 
 # ── Asking ─────────────────────────────────────────────────────────────
+
+def can_ask(chat: Any) -> bool:
+    """A question sent now is asked, not turned down with its words gone (LF.27)."""
+    st, project, character = _state(chat), _project(chat), _character(chat)
+    return bool(project is not None and ct.offered(project) and character is not None
+                and st["interview"] is not None and st["task"] is None)
+
 
 def send(chat: Any, question: str) -> None:
     """The call line in ``ChatWidget._send_message`` for this mode."""
@@ -753,7 +761,7 @@ def preview(chat: Any, message: str) -> None:
 # ── Drawing ────────────────────────────────────────────────────────────
 
 def _link(href: str, words: str) -> str:
-    return (f'<a href="{LINK}{href}" style="color:{PALETTE["info"]}; text-decoration:none;">'
+    return (f'<a href="{LINK}{href}" style="color:{seen.read("info", "surface_soft", "card")}; text-decoration:none;">'
             f'{escape(words)}</a>')
 
 
@@ -795,7 +803,7 @@ def _notes_html(chat: Any) -> str:
 
 def _bubble(inner: str, mine: bool = False) -> str:
     if mine:
-        style = (f"background-color:{PALETTE['primary']}; color:{_tc('on-primary')}; padding:6px 10px; "
+        style = (f"background-color:{T[seen.FILL]}; color:{_tc('on-primary')}; padding:6px 10px; "
                  "margin:4px 0 4px 40px;")
         return f'<div style="text-align:right;"><span style="{style}">{inner}</span></div>'
     style = (f"background-color:{T['card']}; color:{PALETTE['ink']}; border:1px solid "
@@ -862,9 +870,9 @@ def html(chat: Any) -> str:
             continue
         who = escape(t.get("short") or t.get("model") or "The model")
         if t.get("ooc"):
-            head = f'<b style="color:{PALETTE["primary"]};">{who}, out of character:</b>'
+            head = f'<b style="color:{seen.read("primary", "surface_soft", "card")};">{who}, out of character:</b>'
         else:
-            head = (f'<b style="color:{PALETTE["primary"]};">{name}</b> '
+            head = (f'<b style="color:{seen.read("primary", "surface_soft", "card")};">{name}</b> '
                     f'<span style="color:{soft};">({who}\'s guess)</span>')
         body = head + _paras(t.get("answer", ""))
         if t.get("fitted"):                          # L.7: what the model was sent

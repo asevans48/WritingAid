@@ -1,6 +1,6 @@
 """The Write tab's right-click menu (piece D.1).
 
-A short menu, built from parts; every entry of the old menu is still in it.
+A short menu, built from parts: what acts on the words chosen or the place clicked.
 
 * **On a flagged word, its fixes come first:** Replace with, the "Fix all
   N like this" box, Ask, Suggest in context, Rewrite with AI, Ignore, Add
@@ -22,12 +22,13 @@ A short menu, built from parts; every entry of the old menu is still in it.
 * **Look Up Context ▸** as before.
 * **More ▸:** 📝 Note or scene break ▸ (Add Annotation, View Annotations
   when the line has some, and Scene break here / Remove scene break, 7.4),
-  Heading Style (with a selection) and Text to Speech; in a Video series
+  Heading Style and Text to Speech (both with a selection: reading the
+  whole chapter is Read aloud ▾'s, LF.6); in a Video series
   or a Podcast also 🎬 Cue or speaker ▸ (F.4).
 * **🔗 Source ▸** (a true story only, F.7): with a highlight, point it at a
   source or a new one; on linked words, Open or Unlink their source.
 
-Every action calls the same method as before. Order and grouping only.
+Every action calls the same method as before.
 """
 
 from __future__ import annotations
@@ -134,15 +135,12 @@ def build(ce: Any, position) -> QMenu:
         for level in ["Normal", "Heading 1", "Heading 2", "Heading 3"]:
             heading.addAction(level).triggered.connect(
                 lambda _=False, l=level: editor.apply_heading(l))
-    tts = more.addMenu("🔊 Text to Speech")
-    if selected:
+        tts = more.addMenu("🔊 Text to Speech")
         tts.addAction("Read Selection Aloud").triggered.connect(
             lambda _=False, t=selected: ce._tts_speak_selection(t))
-        tts.addAction("Generate TTS Doc from Selection...").triggered.connect(
+        from src.ui.layout_words import SPEECH_SELECTION   # LF.8c
+        tts.addAction(SPEECH_SELECTION).triggered.connect(
             lambda _=False, t=selected: ce._tts_generate_from_selection(t))
-    tts.addAction("Read Entire Chapter").triggered.connect(ce._tts_speak_chapter)
-    tts.addAction("Generate TTS Doc for Chapter...").triggered.connect(ce._tts_generate_document)
-    tts.addAction("Stop Playback").triggered.connect(ce._tts_stop)
     return menu
 
 

@@ -92,7 +92,7 @@ def sample(tmp_path):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    yield QApplication.instance() or QApplication([])
+    yield QApplication.instance()
 
 
 def _part(text, title="Cold Case", **more):

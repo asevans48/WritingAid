@@ -216,7 +216,7 @@ def test_drops_a_suggestion_identical_to_the_passage(project, chapter):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def run_now(reply_llm):

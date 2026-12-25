@@ -11,7 +11,7 @@ from tests.test_chat_sessions import _Host, _say
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _used(h, used, room=200_000):

@@ -78,7 +78,7 @@ def test_promise_check_quotes_get_links():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_chat_widget_renders_clickable_link(app):

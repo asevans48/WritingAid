@@ -216,7 +216,7 @@ class VideoEditorDialog(QDialog):
         self._position_label = QLabel("0.00 / "
                                       f"{self._video_duration_seconds:.2f} s")
         self._position_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         controls.addWidget(self._position_label)
         controls.addStretch()
         self._read_prose_btn = QPushButton("📖 Read chapter prose")
@@ -377,7 +377,7 @@ class VideoEditorDialog(QDialog):
         self._status_label = QLabel(
             f"Video duration: {self._video_duration_seconds:.2f} s")
         self._status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         right_v.addWidget(self._status_label)
         right_v.addStretch()
         right.setWidget(right_inner)

@@ -6,8 +6,10 @@ menu in :class:`ManuscriptEditor`. This dialog handles the
 user ticks every chapter to drop, sees the totals, and chooses
 whether to snapshot the project first.
 
-The bulk delete is destructive (it removes chapter folders and
-revisions from disk via ``Chapter.delete_folder``). The dialog's
+The chapters leave the manuscript; their folders are moved to the
+project's ``_deleted`` folder and kept (LF.17), whole, and File ▸ Put
+Back Deleted… returns them (LF.24). A saved draft's chapters have none,
+and the dialog does not speak of folders (LF.8e). The dialog's
 primary action is intentionally <b>Create checkpoint + delete</b>
 so the user gets one-click safety; <b>Delete without checkpoint</b>
 is a secondary, less-prominent button for users who already know
@@ -23,6 +25,7 @@ make_checkpoint)`` and lets the caller do the work.
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 from typing import Any, List, Optional, Tuple
 
@@ -34,6 +37,8 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui import seen
+from src.ui.seen import word_ink
 
 
 class BulkCutChaptersDialog(QDialog):
@@ -82,13 +87,24 @@ class BulkCutChaptersDialog(QDialog):
         title = QLabel("<b>Bulk cut chapters</b>")
         f = title.font(); f.setPointSize(13); title.setFont(f)
         outer.addWidget(title)
-        intro = QLabel(
-            f"Tick the chapters you want to remove from "
-            f"<b>{self._project_name}</b>. Deletion drops the "
-            f"chapter folders and all their revisions from disk "
-            f"— it can't be undone from the editor's normal undo "
-            f"stack. The recommended path is to take a project "
-            f"checkpoint first; one click does both.")
+        from src.models import own_files, project_kind
+        intro = QLabel(project_kind.say(self._project, (    # LF.17: the folders are kept
+            "Tick the chapters you want to remove from {name}. " + (
+                "Each one's folder, with its versions and its saved copies, is moved to the "
+                "“_deleted” folder inside the project's folder, with its Planner "
+                "and its annotations. " if self._project_dir else "") + "{back} The "
+            "recommended path is to take a project checkpoint first; one click does both."
+            )).replace("{back}", self._way_back()).replace(
+                "{name}", f"<b>{self._project_name}</b>"))
+        draft = own_files.draft_name(self._project, self._chapters)
+        if draft:                            # LF.8e: a saved draft's have no folders
+            intro.setText(project_kind.say(self._project, (
+                "Tick the chapters you want to remove from the draft {draft}. Their words, "
+                "their versions, their Planner and their annotations "
+                + "go with them. " + self._way_back()
+                + " " + own_files.NOT_TOUCHED + " The recommended path is to take a "
+                "project checkpoint first; one click does both.")).format(
+                    draft=f"<b>{escape(draft)}</b>"))
         intro.setWordWrap(True)
         intro.setStyleSheet(f"color:{T['text-body-strong']};font-size:12px;padding:6px;")
         outer.addWidget(intro)
@@ -142,14 +158,13 @@ class BulkCutChaptersDialog(QDialog):
         self._delete_only_btn = QPushButton("⚠ Delete without checkpoint")
         self._delete_only_btn.setToolTip(
             "Skip the safety checkpoint and delete the ticked "
-            "chapters now. Cannot be undone unless you have a "
-            "separate backup.")
+            "chapters now. " + self._way_back())
         self._delete_only_btn.setStyleSheet(
             "QPushButton { padding:6px 14px;border-radius:5px;"
             f" color:{T['error-text-strong']};background:transparent;"
             f" border:1px solid {T['remove-edge-soft']};font-size:11px; }}"
             f"QPushButton:hover {{ background:{COLORS['error_tint']}; }}"
-            f"QPushButton:disabled {{ color:{T['remove-text-faint']};border-color:{T['remove-edge-faint']}; }}")
+            f"QPushButton:disabled {{ color:{word_ink('remove-text-faint', 'card', 'elevated', least=3.0)};border-color:{T['remove-edge-faint']}; }}")
         self._delete_only_btn.setEnabled(False)
         self._delete_only_btn.clicked.connect(self._on_delete_only)
         actions.addWidget(self._delete_only_btn)
@@ -161,10 +176,11 @@ class BulkCutChaptersDialog(QDialog):
             "first (you can restore it later from File → Project "
             "Checkpoints), then deletes the ticked chapters.")
         self._cp_then_delete_btn.setStyleSheet(
-            f"QPushButton {{ background-color:{T['ok-fill']};color:{T['on-primary']};"
+            f"QPushButton {{ background-color:{word_ink('ok-fill', 'on-primary')};color:{T['on-primary']};"
             " padding:6px 14px;border-radius:5px;font-weight:bold; }"
-            f"QPushButton:hover {{ background-color:{T['ok-fill-hover']}; }}"
-            f"QPushButton:disabled {{ background-color:{T['ok-fill-faint']}; }}")
+            f"QPushButton:hover {{ background-color:{word_ink('ok-fill-hover', 'on-primary')}; }}"
+            "QPushButton:disabled { " + (seen.OFF or
+                f"background-color:{word_ink('ok-fill-faint', 'on-primary', least=3.0)};") + " }")
         self._cp_then_delete_btn.setEnabled(False)
         self._cp_then_delete_btn.clicked.connect(
             self._on_checkpoint_then_delete)
@@ -181,6 +197,12 @@ class BulkCutChaptersDialog(QDialog):
                 "project first (File → Save) to enable this.")
 
         self._refresh_summary()
+
+    def _way_back(self) -> str:
+        from src.models import own_files
+        if self._project_dir is None:
+            return "The project has not been saved yet, so they cannot be put back."
+        return own_files.PUT_THEM_BACK
 
     def _select_all(self):
         for i in range(self._list.count()):
@@ -286,12 +308,11 @@ class BulkCutChaptersDialog(QDialog):
             return
         confirm = QMessageBox.warning(
             self, "Delete without checkpoint?",
-            f"Permanently delete {len(ticked)} chapter"
+            f"Delete {len(ticked)} chapter"
             f"{'s' if len(ticked) != 1 else ''} from "
             f"<b>{self._project_name}</b> with no safety "
             f"checkpoint?<br><br>"
-            f"This cannot be undone unless you have a backup "
-            f"elsewhere. The recommended path is "
+            f"{self._way_back()} The recommended path is "
             f"\"Create checkpoint + delete\".",
             QMessageBox.StandardButton.Yes
             | QMessageBox.StandardButton.Cancel,

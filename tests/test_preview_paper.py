@@ -207,7 +207,7 @@ def test_the_preview_fits_at_420_and_1024_by_600_and_150_percent(tmp_path):
     """The page is laid out at the panel's least width and the window's least
     size: nothing wider than the sheet (both themes: the sheet's own ground)."""
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])      # kept: an app let go ends the run
+    app = QApplication.instance()
     from PyQt6.QtGui import QTextDocument
     p = _paper(tmp_path)
     for cid in ("c1", "c3"):

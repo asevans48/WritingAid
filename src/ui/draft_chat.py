@@ -528,7 +528,12 @@ class Flow:
 
     def _put(self) -> str:
         from src.ai import draft_carry, draft_habits
-        words = self.host.land(self.chapter, self.report.text)
+        from src.models.own_files import NotKept
+        try:
+            words = self.host.land(self.chapter, self.report.text)
+        except NotKept as e:                                # LF.8d: the draft can be put in again
+            self.host.say(str(e))
+            return self._show_here()
         self.session.go_to("done")
         self.awaiting = ""
         self._capture()
@@ -1006,7 +1011,7 @@ class WindowHost(Host):
         except Exception:
             pass
         return f"The draft is in {getattr(chapter, 'title', '') or 'the chapter'} as a new " \
-               "revision; your text before it is kept."
+               "version; your text before it is kept."
 
     def on_ui(self, fn) -> None:
         from src.ui.draft_worker import on_ui

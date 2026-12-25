@@ -508,7 +508,7 @@ def test_a_small_model_on_a_stand_in_server_is_sent_the_compact_prompt(tmp_path,
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_box_says_what_automatic_found(qapp):

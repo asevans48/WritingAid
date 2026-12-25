@@ -33,6 +33,7 @@ CUE_COLOR = COLORS["warning_ink"]  # the cue words inside it
 # Running workers are kept alive by the shared helper (R.2); the name stays
 # for existing imports.
 from src.ui import background  # noqa: E402
+from src.ui.seen import word_ink
 
 _RUNNING = background._RUNNING
 
@@ -136,7 +137,7 @@ class OverdescriptionPanel(QWidget):
         rl.addWidget(self.expansion_list)
         self.notes = QLabel("")
         self.notes.setWordWrap(True)
-        self.notes.setStyleSheet(f"color: {COLORS['warning_ink']}; font-size: 11px;")
+        self.notes.setStyleSheet(f"color: {word_ink('warning_ink')}; font-size: 11px;")
         rl.addWidget(self.notes)
         rl.addSpacing(4)
         rl.addWidget(_heading("Your version (edit before accepting)"))

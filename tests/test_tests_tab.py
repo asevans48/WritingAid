@@ -59,7 +59,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="novel", true_story=False):
@@ -307,17 +307,19 @@ def test_write_has_five_pages_and_the_tests_menu(app, tmp_path):
     try:
         assert write_ribbon.TABS == ("Home", "Review", "Insert", "Draft", "Tests")
         assert ed.write_ribbon.bar.count() == 5
-        line = ed.write_ribbon.line               # E.3: a menu, read from the page
-        line.fill("Tests")
-        shown = [a.text() for a in line.menus["Tests"].actions()]
+        more = ed.feedback_one_way.head.more_btn.menu()      # LF.6: Feedback's, read from the page
+        more.aboutToShow.emit()
+        shown = [a.text() for a in more.actions()]
         app.processEvents()
         row = ed.tests_row
         texts = [w.text() for w in (row.emotion, row.personality, row.voice, row.interview,
                                     row.change)]
         assert texts == ["🎭 Emotion", "🧠 Personality", "🗣 Voice ▾", "🎤 Interview ▾",
                          "⇄ Change…"]
-        assert [t.replace(" ▾", "") for t in texts] == [shown[i] for i in (0, 1, 2, 5, 7)]
-        assert shown[3:5] == ["🎬 Scene", "👁 Reader"] and shown[6] == "Model: none"
+        said = [t for t in shown if t]
+        at = said.index("🎭 Emotion")
+        assert said[at:at + 5] == ["🎭 Emotion", "🧠 Personality", "🗣 Voice", "🎬 Scene", "🎤 Interview"]
+        assert said[-2:] == ["Model: none", "⇄ Change…"] and "As a reader" in said[:at]   # 👁 Reader's
         # C.2 built the interview: the button is no longer greyed.
         assert row.interview.isEnabled() and "Built in C.2" not in row.interview.toolTip()
         assert row.model.text() == "Model: none"
@@ -626,9 +628,9 @@ def test_a_true_story_hides_the_character_tests_and_says_why(app, tmp_path):
     p = _project(tmp_path, kind="journalism")
     ed = _editor(app, p)
     try:
-        line = ed.write_ribbon.line               # E.3: a menu, read from the page
-        line.fill("Tests")
-        shown = [a.text() for a in line.menus["Tests"].actions()]
+        more = ed.feedback_one_way.head.more_btn.menu()      # LF.6: Feedback's, read from the page
+        more.aboutToShow.emit()
+        shown = [a.text() for a in more.actions()]
         app.processEvents()
         row = ed.tests_row
         assert not row.emotion.isVisible() and not row.voice.isVisible()

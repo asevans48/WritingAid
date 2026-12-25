@@ -54,6 +54,7 @@ from src.ui import notify  # D.9: messages that need no click
 from src.models.project_kind import say as _pk_say  # F.15: the kind's words
 from src.ui.ui_kit import PALETTE, main_button, text_style  # one look (D.8)
 from src.ui.ui_kit import ElidedLabel, FlowLayout, fold_into_menu, scrollable, short_label  # U.3b
+from src.ui.seen import word_ink
 
 
 class VideoStudioWidget(QWidget):
@@ -989,7 +990,7 @@ class VideoStudioWidget(QWidget):
         # install state.
         if b.name == "placeholder":
             self._backend_status.setText(
-                f"<span style='color:{PALETTE['warning_ink']}'>"
+                f"<span style='color:{word_ink('warning_ink')}'>"
                 "<b>No real renderer selected.</b> Generate will "
                 "create stub clips (0 bytes) so the studio flow "
                 "works end-to-end, but they will not play. "
@@ -998,11 +999,11 @@ class VideoStudioWidget(QWidget):
                 "</span>")
         elif installed:
             self._backend_status.setText(
-                f"<span style='color:{PALETTE['success_ink']}'>"
+                f"<span style='color:{word_ink('success_ink')}'>"
                 "Installed and ready.</span>")
         else:
             self._backend_status.setText(
-                f"<span style='color:{PALETTE['error_ink']}'>"
+                f"<span style='color:{word_ink('error_ink')}'>"
                 "Not installed — generate will fail. Click "
                 "<b>Install…</b> on the toolbar to set up."
                 "</span>")

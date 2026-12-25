@@ -42,6 +42,7 @@ from PyQt6.QtWidgets import (
 
 from src.ui import theme
 from src.ui.styles import T
+from src.ui.seen import word_ink
 
 STATUS_ROLE = Qt.ItemDataRole.UserRole + 7     # a cell's state, for its chip
 TONED_ROLE = Qt.ItemDataRole.UserRole + 8      # a toned-down check (4.3): drawn fainter
@@ -75,7 +76,7 @@ def heading(title: Any, description: Any = None, crumb: str = "",
         title.style().unpolish(title)
         title.style().polish(title)
         if description is not None:
-            fonts.give(description, "body", f"color: {T['text-soft']}; padding: 0 0 6px 0;")
+            fonts.give(description, "body", f"color: {T['ink_soft']}; padding: 0 0 6px 0;")
             description.setMaximumWidth(820)             # the mock's measure, not the width
         if crumb or actions:
             _heading_row(title, description, crumb, list(actions))
@@ -89,8 +90,8 @@ def crumb_html(crumb: str) -> str:
     if not parts:
         return ""
     sep = f"<span style='color:{T['text-disabled']}'>&nbsp;/&nbsp;</span>"
-    head = f"<span style='color:{T['primary-text']}'>{parts[0]}</span>"
-    rest = [f"<span style='color:{T['text-faint']}'>{x}</span>" for x in parts[1:]]
+    head = f"<span style='color:{word_ink('primary-text')}'>{parts[0]}</span>"
+    rest = [f"<span style='color:{word_ink('text-faint')}'>{x}</span>" for x in parts[1:]]
     return sep.join([head] + rest)
 
 
@@ -165,7 +166,7 @@ class ScoreHeader(QHeaderView):
             names = lines[1:] if stage else lines
             brush = item.foreground()
             stage_colour = (brush.color() if brush.style() != Qt.BrushStyle.NoBrush
-                            else QColor(T["text-soft"]))
+                            else QColor(T["ink_soft"]))
             from src.ui.ui_kit import PALETTE
             toned = stage_colour.name().lower() == QColor(PALETTE["ink_faint"]).name().lower()
             small = QFont(self.font())
@@ -183,7 +184,7 @@ class ScoreHeader(QHeaderView):
                                  Qt.AlignmentFlag.AlignCenter, stage)
                 y += sfm.height() + 2
             painter.setFont(self.font())
-            painter.setPen(QColor(T["text-faint"] if toned else T["text"]))
+            painter.setPen(QColor(word_ink("text-faint") if toned else T["text"]))
             for name in names:
                 painter.drawText(inner.left(), y, inner.width(), nfm.lineSpacing(),
                                  Qt.AlignmentFlag.AlignCenter, name)
@@ -236,6 +237,7 @@ class ChipDelegate(QStyledItemDelegate):
         painter.setFont(mono)
         if not status:
             painter.setPen(QColor(T["text-disabled"]))
+            painter.setOpacity(1.0)
             painter.drawText(r, Qt.AlignmentFlag.AlignCenter, "–")
         else:
             base = theme.color(_SCORE.get(status, "score-not-counted"))
@@ -244,9 +246,12 @@ class ChipDelegate(QStyledItemDelegate):
             h = min(r.height() - 6, fm.height() + 6)
             chip = QRectF(r.center().x() - w / 2 + 0.5, r.center().y() - h / 2 + 0.5, w, h)
             painter.setPen(QPen(QColor(theme.tint(base, 0.45 if counted else 0.6, "field")), 1))
-            painter.setBrush(QColor(theme.tint(base, 0.14 if counted else 0.3, "field")))
+            fill = theme.tint(base, 0.14 if counted else 0.3, "field")
+            painter.setBrush(QColor(fill))
             painter.drawRoundedRect(chip, T["radius-sm"], T["radius-sm"])
-            painter.setPen(QColor(base if counted else T["text-faint"]))
+            painter.setOpacity(1.0)             # a toned-down one's chip is faint, its figure grey (LF.20)
+            quiet = index.data(TONED_ROLE) or not counted
+            painter.setPen(QColor(word_ink("text-faint") if quiet else word_ink(base, fill)))
             painter.drawText(chip, Qt.AlignmentFlag.AlignCenter, text)
         if option.state & QStyle.StateFlag.State_HasFocus:          # the keyboard's place
             painter.setOpacity(1.0)
@@ -277,19 +282,20 @@ def ribbon_html(stages: Iterable[str], labels: Dict[str, str], with_checks: List
     parts = []
     for stage in stages:
         label = html.escape(labels.get(stage, stage))
-        colour = colours.get(stage, T["text"])
+        fill = theme.tint(colours.get(stage, T["text"]), 0.16)
+        colour = word_ink(colours.get(stage, T["text"]), fill)
         if stage not in with_checks:
-            parts.append(f"<span style='color:{T['text-disabled']}' "
+            parts.append(f"<span style='color:{word_ink('text-disabled')}' "
                          f"title='No checks for this stage yet'>{label}</span>")
         elif collapsed(stage):
-            parts.append(f"<a href='{stage}' style='color:{T['text-soft']}; "
+            parts.append(f"<a href='{stage}' style='color:{T['ink_soft']}; "
                          f"text-decoration:none'>{label} ▸</a>")
         else:
             parts.append(f"<a href='{stage}' style='color:{colour}; font-weight:600; "
-                         f"text-decoration:none; background-color:{theme.tint(colour, 0.16)}'>"
+                         f"text-decoration:none; background-color:{fill}'>"
                          f"&nbsp;●&nbsp;{label}&nbsp;</a>")
     sep = f"<span style='color:{T['text-disabled']}'>&nbsp;&nbsp;›&nbsp;&nbsp;</span>"
-    return (sep.join(parts) + f"<span style='color:{T['text-faint']}; font-size:11px'>"
+    return (sep.join(parts) + f"<span style='color:{word_ink('text-faint')}; font-size:11px'>"
             f"&nbsp;&nbsp;&nbsp;<i>{html.escape(hint)}</i></span>")
 
 
@@ -299,7 +305,7 @@ def legend_mark() -> str:
 
 def link(light: str) -> str:
     """A link's colour on a card: ``link-ink`` in Nocturne, ``light`` in Light."""
-    return T["link-ink"] if _on() else light
+    return T["link-ink"] if _on() else word_ink(light)
 
 
 # ── The cards and the share bar ──────────────────────────────────────────
@@ -359,7 +365,7 @@ def cards(sc: Any) -> None:
         top = outer.itemAt(0).layout()
         figure_row = outer.itemAt(2).layout()
         title = top.itemAt(0).widget()
-        fonts.give(title, "eyebrow", f"color: {T['text-soft']};")
+        fonts.give(title, "eyebrow", f"color: {T['ink_soft']};")
         head = card()
         _take_layout(outer, top)
         _take_layout(outer, figure_row)
@@ -397,7 +403,7 @@ def _finish_cards(sc: Any) -> None:
     from src.ui import fonts
     sc.note_label.setStyleSheet(
         f"QLabel {{ background: {T['field']}; border: 1px solid {T['border']};"
-        f" border-radius: {T['radius-md']}px; padding: 8px 12px; color: {T['text-soft']};"
+        f" border-radius: {T['radius-md']}px; padding: 8px 12px; color: {T['ink_soft']};"
         f" {fonts.css('hint')} }}")
     sc.table.setStyleSheet(
         "QTableWidget { border: none; background: transparent; }"
@@ -409,7 +415,7 @@ def _finish_cards(sc: Any) -> None:
     from src.ui.kind_words import kids
     for label in kids(sc.legend, QLabel):
         if label is not link:
-            fonts.give(label, "metric", f"color: {T['text-soft']};")
+            fonts.give(label, "metric", f"color: {T['ink_soft']};")
     sc.issues.setStyleSheet(
         f"QTextBrowser {{ background: {T['card']}; border: 1px solid {T['border']};"
         f" border-radius: {T['radius-lg']}px; padding: 6px 10px; }}")
@@ -459,11 +465,11 @@ def empty_report_html() -> Optional[str]:
         return None
     from src.ui import fonts
     return (f"<div align='center' style='margin-top:48px'>"
-            f"<p style='font-size:30px; color:{T['primary-text']}; margin:0'>📊</p>"
+            f"<p style='font-size:30px; color:{word_ink('primary-text')}; margin:0'>📊</p>"
             f"<p style='{fonts.css('subheading')} color:{T['text']}; margin:10px 0 4px 0'>"
             f"{EMPTY_TITLE}</p>"
-            f"<p style='color:{T['text-soft']}; margin:0'>Pick a scope, select reports, and "
-            f"click <b style='color:{T['primary-text']}'>Run Critique</b>.</p></div>")
+            f"<p style='color:{T['ink_soft']}; margin:0'>Pick a scope, select reports, and "
+            f"click <b style='color:{word_ink('primary-text')}'>Run Critique</b>.</p></div>")
 
 
 def _number_groups(groups: List[Any]) -> None:
@@ -479,7 +485,7 @@ def _number_groups(groups: List[Any]) -> None:
             f" border-top: 1px solid {T['border-subtle']}; margin-top: 22px;"
             f" padding-top: 10px; {fonts.css('eyebrow')} }}"
             f"QGroupBox::title {{ subcontrol-origin: margin; left: 0; padding: 0;"
-            f" color: {T['text-soft']}; }}")
+            f" color: {T['ink_soft']}; }}")
 
 
 def setup_section(section: Any, groups: List[Any]) -> None:
@@ -712,7 +718,7 @@ def attributions(tab: Any, header: Any, splitter: Any) -> None:
         from src.ui import fonts
         for label in (getattr(tab, "_tree_label", None), getattr(tab, "_preview_label", None)):
             if label is not None:
-                fonts.give(label, "eyebrow", f"color: {T['text-soft']}; margin: 6px 0 4px 0;")
+                fonts.give(label, "eyebrow", f"color: {T['ink_soft']}; margin: 6px 0 4px 0;")
         layout.setStretchFactor(splitter, 1)
         splitter.setStretchFactor(0, 58)
         splitter.setStretchFactor(1, 42)
@@ -753,15 +759,15 @@ def _report_style() -> str:
               margin: 8px 0 4px; }}
         h2 {{ color: {T['text']}; font-size: {fonts.px('subheading') + 4}px; font-weight: 700;
               margin-top: 6px; margin-bottom: 8px; }}
-        h3 {{ color: {T['text-soft']}; font-size: 11px; font-weight: 600; text-transform: uppercase;
+        h3 {{ color: {T['ink_soft']}; font-size: 11px; font-weight: 600; text-transform: uppercase;
               letter-spacing: 1px; margin-top: 16px; margin-bottom: 6px; }}
-        h4 {{ color: {T['text-soft']}; font-size: 11px; font-weight: 600; text-transform: uppercase;
+        h4 {{ color: {T['ink_soft']}; font-size: 11px; font-weight: 600; text-transform: uppercase;
               letter-spacing: 1px; margin: 12px 0 4px; }}
         h4.strengths-heading {{ color: {ok}; }}
         h4.major-heading {{ color: {bad}; }}
         h4.minor-heading {{ color: {warn}; }}
         .chapter-title {{ font-weight: 600; color: {T['text']}; font-size: {fonts.px('group-title') + 1}px; }}
-        .chapter-meta {{ color: {T['text-faint']}; font-size: 11px; margin-bottom: 4px; }}
+        .chapter-meta {{ color: {word_ink('text-faint')}; font-size: 11px; margin-bottom: 4px; }}
         .summary {{ color: {T['text']}; margin: 6px 0; }}
         .findings, .suggestions {{ margin: 4px 0 4px -14px; }}
         .findings li {{ color: {T['text-body']}; margin: 3px 0; }}
@@ -769,13 +775,13 @@ def _report_style() -> str:
         .suggestions li {{ color: {info}; margin: 3px 0; }}
         .metric-table {{ font-size: 12px; border-collapse: collapse; margin: 6px 0; }}
         .metric-table td {{ padding: 3px 10px 3px 0; border-bottom: 1px solid {T['border-subtle']}; }}
-        .metric-table td:first-child {{ color: {T['text-faint']}; }}
+        .metric-table td:first-child {{ color: {word_ink('text-faint')}; }}
         .metric-table td:last-child {{ color: {T['text']}; font-weight: 500; }}
         .badge {{ padding: 2px 8px; font-size: 11px; font-weight: 600; }}
-        .badge-llm {{ background: {theme.tint(T['primary'], 0.2)}; color: {T['primary-text']}; }}
+        .badge-llm {{ background: {theme.tint(T['primary'], 0.2)}; color: {word_ink('primary-text')}; }}
         .badge-dash {{ background: {theme.tint(T['score-needs-work'], 0.2)}; color: {warn}; }}
         .badge-genre {{ background: {theme.tint(T['info'], 0.2)}; color: {info}; }}
-        .empty {{ color: {T['text-faint']}; padding: 8px; }}
+        .empty {{ color: {word_ink('text-faint')}; padding: 8px; }}
     </style>
     """
 

@@ -78,10 +78,11 @@ def add_to_card(card: Any, actions: Any, error: Any) -> None:
     try:
         from PyQt6.QtCore import Qt
         from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton
+        from src.ui.seen import word_ink
         head = card._layout.itemAt(0).widget() if card._layout.count() else None
         if isinstance(head, QLabel):
             import html
-            colour = card.COLORS.get("style", T["text-body-strong"])
+            colour = word_ink(card.COLORS.get("style", T["text-body-strong"]), "surface")
             project = getattr(chapter_editor_of(card.editor), "project", None)
             head.setText(f"<span style='color:{colour}; font-weight:bold'>"
                          f"{_cite(project, 'Unsourced claim')}</span>"

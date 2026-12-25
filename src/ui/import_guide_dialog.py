@@ -8,6 +8,7 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt
 from src.ui.styles import COLORS, T   # the theme's tokens (N.2)
+from src.ui.seen import word_ink
 
 
 # Platform-specific instructions and prompt adaptations
@@ -152,7 +153,7 @@ class ImportGuideDialog(QDialog):
 
         # Header
         header = QLabel("Build Your Project with AI Assistance")
-        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {T['primary-text']}; padding: 8px;")
+        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {word_ink('primary-text')}; padding: 8px;")
         layout.addWidget(header)
 
         intro = QLabel(

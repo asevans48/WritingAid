@@ -106,7 +106,7 @@ class VoiceGroupsView(QWidget):
         foot = QHBoxLayout()
         self.why = QLabel(vr.WHY_COUNT)
         self.why.setWordWrap(True)
-        self.why.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.why.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         foot.addWidget(self.why, 1)
         self.menu_btn = QPushButton("Voice groups ▾")
         ui_kit.plain(self.menu_btn)
@@ -595,7 +595,7 @@ class NewGroupDialog(QDialog):
         lay.addWidget(self.passages, 1)
         self.note = QLabel("")
         self.note.setWordWrap(True)
-        self.note.setStyleSheet(ui_kit.text_style("warning_ink", 11))
+        self.note.setStyleSheet(ui_kit.text_style("warning_ink", 11, grey=True))
         lay.addWidget(self.note)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
                                    | QDialogButtonBox.StandardButton.Cancel)

@@ -97,7 +97,7 @@ def test_spelling_verdict_applies_everywhere():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 TEXT = ("The door was opened by Mara. He walked slowly to the boat.\n"

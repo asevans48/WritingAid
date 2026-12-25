@@ -109,6 +109,11 @@ def make_main(chapter: Any, number: int, main_text: str,
     ai = _rev(chapter, number)
     if ai is None or number == old:
         return 0
+    from src.models import missing_version
+    chapter.content = main_text                  # set_active_revision reads the new one in
+    held = bool(project_dir and getattr(chapter, "folder_path", "")
+                and missing_version.holds(chapter, Path(project_dir)))   # LF.23b: not its own words
+    old = chapter.active_revision_number         # a new one, when its file must be let be
     was = _rev(chapter, old)
     if was is None:                              # main never kept as a draft: keep it now
         from src.models.project import ChapterRevision
@@ -116,14 +121,14 @@ def make_main(chapter: Any, number: int, main_text: str,
                               file_path=f"{chapter.folder_path}/revision_{old:03d}.md"
                               if getattr(chapter, "folder_path", "") else "")
         chapter.revisions.append(was)
-    was.content = main_text
-    was.word_count = len((main_text or "").split())
+    if not held:
+        was.content = main_text
+        was.word_count = len((main_text or "").split())
     if not (was.label or "").strip():
         was.label = WAS_MAIN.format(date=_date())
-    if project_dir and was.file_path:
+    if project_dir and was.file_path and not held:
         chapter.ensure_folder(project_dir)
         safe_store.write_text(Path(project_dir) / was.file_path, main_text)
-    chapter.content = main_text                  # set_active_revision reads the new one in
     if not chapter.set_active_revision(number, Path(project_dir) if project_dir else None):
         return 0
     return old

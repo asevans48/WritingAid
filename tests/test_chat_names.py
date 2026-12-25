@@ -20,6 +20,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).parent))                          # test_project_compat
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
+from PyQt6.QtCore import Qt  # noqa: E402
 from PyQt6.QtWidgets import QMessageBox  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ NOT_THE_SIDEBAR = set()
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -127,14 +128,16 @@ def test_the_toolbar_strip_tab_and_title_say_chat(app, main_window):
     titles = [lab for lab in win.chat_widget.findChildren(QLabel) if lab.text() == "💬 Chat"]
     assert len(titles) == 1
     # Unchanged: the object names, the View menu's entry, and the modes keep
-    # their names. Its shortcut is Ctrl+Shift+C since SP.17 (e) (the writer,
+    # their names but for LF.8's, whose old ones head the tooltips. Its shortcut is Ctrl+Shift+C since SP.17 (e) (the writer,
     # 20 Dec): Ctrl+B is Bold, and two actions on one key fired neither.
     assert tabs.objectName() == "chatSidePanel"
     view = [a for a in win.menuBar().actions() if "View" in a.text()][0].menu()
     entry = [a for a in view.actions() if a.text() == "Toggle &Chat"][0]
     assert entry.shortcut().toString() == "Ctrl+Shift+C"
     combo = win.chat_widget.mode_combo
-    assert any("General Assistant" in combo.itemText(i) for i in range(combo.count()))
+    assert combo.itemText(combo.findData("general")) == "Anything"
+    assert combo.itemData(combo.findData("general"), Qt.ItemDataRole.ToolTipRole).startswith(
+        "Was “General Assistant”")
 
 
 def test_the_chat_key_and_the_toolbar_do_what_they_did(app, main_window):

@@ -1,7 +1,7 @@
 """Who speaks… on the Write screen (piece G.6).
 
 For a **Podcast** script (and a **Video series** script with two or more
-speakers) the 🎬 Cue or speaker menu (the Insert tab's 📝 arrow,
+speakers) the 🎬 Cue or speaker menu (in Insert ▾,
 right-click ▸ More, Ctrl+Shift+K) has **Who speaks…** under Speaker: a
 read-only window beside Write, the same kind as G.3's Two columns, with
 each speaker's minutes and share of the talk in the open part and across

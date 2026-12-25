@@ -13,7 +13,7 @@ holds the cards (``test_result_card``). The Companion's inner tabs go from
 0 to 3, agreed by the writer; no section or button is added.
 
 * Running a test shows Tests (``show_tests``). With no result yet Tests is
-  greyed and its tooltip says "Run a test from Write ▸ Tests".
+  greyed and its tooltip says where to choose one.
 * The row remembers the view for the session (``_LAST``; nothing stored):
   a chapter opened later starts on it. Typing never switches it.
 * ``open_section`` and every "open in the Companion" go to the view that
@@ -33,16 +33,15 @@ from typing import Any, Iterator, List, Optional
 from PyQt6.QtWidgets import QLabel, QTabBar, QVBoxLayout, QWidget
 
 CHAPTER, BOOK, TESTS = 0, 1, 2
-# The third view's name, in one place: Results since D.19, when Review's
-# results joined the Tests cards (checklist section 3, D.16 to D.19 (d)).
-TESTS_NAME = "Results"
+# The third view's name, in one place: Reports since LF.5 (Results from D.19,
+# when Review's results joined the Tests cards).
+TESTS_NAME = "Reports"
 NAMES = ("This chapter", "Whole book", TESTS_NAME)
 TIPS = ("This chapter: where you left off, notes as you write, next fixes and the reader's "
         "eye for the open chapter",
         "Whole book: the story memory and your style sheet",
-        f"{TESTS_NAME}: what Write ▸ Tests and Review found in this chapter")
-NO_TESTS_TIP = (f"{TESTS_NAME}: Run a test from Write ▸ Tests, or a check or report from "
-                "Review. Its results show here.")
+        f"{TESTS_NAME}: what the reports and checks you ran found in this chapter")
+NO_TESTS_TIP = f"{TESTS_NAME}: Choose one from More reports ▾. Its answer shows here."
 BOOK_KEYS = frozenset({"memory", "style_sheet"})
 DIVIDERS = ("THIS CHAPTER", "WHOLE BOOK")
 READER_ABOUT = "Where attention dips, what a reader is wondering, and which emotional beats land."
@@ -107,7 +106,7 @@ class Views:
         self.show(self.view_of(key), remember=False)
 
     def sync_tests(self, count: int) -> None:
-        """Results (4), or greyed with nothing to show (the Tests cards and,
+        """Reports (4), or greyed with nothing to show (the Tests cards and,
         since D.19, Review's)."""
         from src.ui import review_cards
         count += review_cards.count(self.panel)
@@ -201,7 +200,7 @@ def _install(panel: Any, outer: QVBoxLayout, layout: QVBoxLayout) -> Views:
     empty.setObjectName("companionNoTests")
     empty.setWordWrap(True)
     from src.ui.ui_kit import text_style
-    empty.setStyleSheet(text_style("ink_faint", 11))
+    empty.setStyleSheet(text_style("ink_soft", 11))
     pages[TESTS].layout().addWidget(empty)
     panel.companion_no_tests = empty
     from src.ui import review_cards; review_cards.install(panel, pages[TESTS].layout())   # D.19
@@ -285,7 +284,7 @@ def fit_reader(panel: Any, shown: bool) -> None:
             about.setWordWrap(True)
             from src.ui import empty_shut; empty_shut.standing(about)   # E.4b
             from src.ui.ui_kit import text_style
-            about.setStyleSheet(text_style("ink_faint", 10))
+            about.setStyleSheet(text_style("ink_soft", 10))
             lay = panel.sections["reader"].body_layout
             lay.insertWidget(lay.indexOf(panel.reader_view), about)
             panel.reader_about = about

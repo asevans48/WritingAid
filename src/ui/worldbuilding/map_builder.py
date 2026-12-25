@@ -19,6 +19,7 @@ from src.models.worldbuilding_objects import (
 from src.ui.ui_kit import PALETTE  # one look (D.8)
 from src.ui.ui_kit import scroll_dialog  # U.3b
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import swatch
 
 
 class MapElementItem(QGraphicsEllipseItem):
@@ -150,7 +151,7 @@ class PlaceEditorDialog(QDialog):
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
         self.current_color = QColor(PALETTE['info'])
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         style_layout.addRow("Color:", self.color_btn)
 
         self.size_spin = QSpinBox()
@@ -212,7 +213,7 @@ class PlaceEditorDialog(QDialog):
 
         # Marker style
         self.current_color = QColor(self.place.marker_style.color)
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         self.size_spin.setValue(self.place.marker_style.size)
 
         # Tags
@@ -223,7 +224,7 @@ class PlaceEditorDialog(QDialog):
         color = QColorDialog.getColor(self.current_color, self, "Choose Marker Color")
         if color.isValid():
             self.current_color = color
-            self.color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.color_btn.setStyleSheet(swatch(color.name()))
 
     def _add_tag(self):
         tag, ok = QInputDialog.getText(self, "Add Tag", "Enter tag:")

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.styles import get_modern_style
     before = app.styleSheet()
     app.setStyleSheet(get_modern_style())          # sizes as the app draws them

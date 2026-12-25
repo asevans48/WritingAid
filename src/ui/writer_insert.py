@@ -28,18 +28,15 @@ ACTIONS = {"replace_selection": "replaced selection", "insert_at_cursor": "inser
 
 
 def _keep_old(mw: Any, ce: Any) -> None:
-    """The chapter's text kept as a revision before it is replaced."""
-    try:
-        ce.save_to_model()
-    except Exception as e:
-        print(f"[writer insert] typing not kept before replacing: {e}")
+    """The chapter's text kept as a revision before it is replaced; ``NotKept``
+    when it could not be, and nothing is replaced (LF.8d)."""
+    from src.ui import before_rewrite
     chapter = getattr(ce, "chapter", None)
-    if chapter is None or not (chapter.content or "").strip():
+    if chapter is None:
         return
-    try:
-        mw._snapshot_chapter_as_draft(chapter)
-    except Exception as e:
-        print(f"[writer insert] no revision made: {e}")
+    before_rewrite.take_page(mw, ce, chapter)
+    if (chapter.content or "").strip() and mw._snapshot_chapter_as_draft(chapter) is False:
+        raise before_rewrite.NotKept()
 
 
 def insert(mw: Any, ce: Any, text: str, mode: str) -> Tuple[int, int, str]:

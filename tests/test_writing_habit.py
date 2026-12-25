@@ -42,7 +42,7 @@ def project(tmp_path):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── Writing days and the streak ────────────────────────────────────────

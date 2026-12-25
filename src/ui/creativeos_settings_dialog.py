@@ -46,7 +46,7 @@ class CreativeOSSettingsDialog(QDialog):
             "can still override them in its own settings if needed.")
         intro.setWordWrap(True)
         intro.setStyleSheet(
-            f"color: {COLORS['ink_faint']}; padding: 8px 12px; "
+            f"color: {COLORS['ink_soft']}; padding: 8px 12px; "
             f"background-color: {COLORS['surface_muted']}; border-radius: 6px;")
         layout.addWidget(intro)
 
@@ -213,7 +213,7 @@ class CreativeOSSettingsDialog(QDialog):
             "Leave a row on <b>(default)</b> to keep using the global "
             "Local Model ID or your cloud provider.")
         task_intro.setWordWrap(True)
-        task_intro.setStyleSheet(f"color: {COLORS['ink_faint']}; padding: 6px;")
+        task_intro.setStyleSheet(f"color: {COLORS['ink_soft']}; padding: 6px;")
         task_form.addRow(task_intro)
 
         try:
@@ -267,7 +267,7 @@ class CreativeOSSettingsDialog(QDialog):
             "global model cache honour these limits. LRU eviction "
             "drops the least-recently-used model when either cap "
             "is hit.<br>"
-            f"<span style='color:{COLORS['ink_faint']};font-size:11px;'>"
+            f"<span style='color:{COLORS['ink_soft']};font-size:11px;'>"
             f"Detected available RAM at app start: "
             f"<b>{avail_gb:.1f} GB</b></span>")
         mem_intro.setWordWrap(True)
@@ -303,7 +303,7 @@ class CreativeOSSettingsDialog(QDialog):
         # what the percentage actually means on this machine.
         self._ram_preview_label = QLabel("")
         self._ram_preview_label.setStyleSheet(
-            f"color:{COLORS['ink_faint']};font-size:11px;padding:0 0 0 4px;")
+            f"color:{COLORS['ink_soft']};font-size:11px;padding:0 0 0 4px;")
 
         def _refresh_preview():
             if avail_gb <= 0:
@@ -334,7 +334,7 @@ class CreativeOSSettingsDialog(QDialog):
             "Curation turns this database into training and validation "
             "sets in your writing voice. Nothing is sent off your machine.")
         intro.setWordWrap(True)
-        intro.setStyleSheet(f"color: {COLORS['ink_faint']}; padding: 6px;")
+        intro.setStyleSheet(f"color: {COLORS['ink_soft']}; padding: 6px;")
         data_form.addRow(intro)
 
         self.collect_rephrases_cb = QCheckBox(

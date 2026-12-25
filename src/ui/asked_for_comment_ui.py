@@ -146,7 +146,7 @@ class AskedPart(QWidget):
         self.rows_box.setSpacing(GAP)
         lay.addLayout(self.rows_box)
         self.none_label = QLabel("Not asked yet.")
-        self.none_label.setStyleSheet(ui_kit.text_style("ink_faint"))
+        self.none_label.setStyleSheet(ui_kit.text_style("ink_soft"))
         lay.addWidget(self.none_label)
         self.add_link = _link(ADD, f"{ADD}: note that you asked them to answer what the story "
                                    "says about them, dated today")

@@ -11,7 +11,7 @@ from src.utils.style_checks import DEFAULT_KINDS
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

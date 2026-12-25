@@ -19,7 +19,7 @@ from src.ui import beat_draft_ui as bu, draft_chat as dc  # noqa: E402
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 class Owner:

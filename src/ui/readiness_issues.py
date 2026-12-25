@@ -21,6 +21,7 @@ from src.ui import kind_html                     # F.15: the kind's words, the w
 from src.ui.kind_html import mine
 from src.ui.ui_kit import PALETTE, STAGE_COLOURS
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 MAX_PER_CHECK = 60          # groups shown per check; the rest are counted
 MAX_PLACES = 12             # links to each place of a repeated finding
@@ -121,7 +122,7 @@ class ChapterIssues(QTextBrowser):
                          f"<a href='{self._link('all', None)}'>show every check for this "
                          "chapter</a></p>")
         if stale:
-            parts.append(f"<p style='color:{PALETTE['warning']}'>The chapter has changed since "
+            parts.append(f"<p style='color:{word_ink('warning', 'card')}'>The chapter has changed since "
                          "this check; click Check readiness for current results.</p>")
         # The big picture first: major issues, then other factors, then polish.
         tier_of = lambda n: rd.REGISTRY[n].tier if n in rd.REGISTRY else "factor"
@@ -137,7 +138,7 @@ class ChapterIssues(QTextBrowser):
                     across = ""
                 shown_tier = tier_of(name)
                 parts.append(f"<div style='margin-top:14px; font-size:11px; font-weight:bold; "
-                             f"letter-spacing:1px; color:{PALETTE['ink_faint']}'>"
+                             f"letter-spacing:1px; color:{PALETTE['ink_soft']}'>"
                              f"{_e(rd.TIER_LABELS[shown_tier].upper())}</div>")
             parts.append(self._check_html(name, ch.results[name], text, ch))
             if across and name == "continuity":
@@ -147,7 +148,7 @@ class ChapterIssues(QTextBrowser):
             parts.append(across)
         if ch.chapter_id == rd.BOOK_ROW and self.editor_plan is not None:
             plan = self.editor_plan
-            colour = PALETTE["success"] if plan.ready else PALETTE["ink"]
+            colour = word_ink("success", "card") if plan.ready else PALETTE["ink"]
             parts.append(f"<div style='margin-top:10px; font-weight:bold; color:{colour}'>"
                          f"Before an editor: {_e(plan.title)}</div>"
                          f"<div style='color:{PALETTE['ink_faint']}'>So an editor's time goes "
@@ -216,7 +217,7 @@ class ChapterIssues(QTextBrowser):
         from src.ui import canon_ui; parts.append(canon_ui.sheet_html(self))   # G.12
         if self.style_sheet_removed:
             parts.append(f"<div style='margin-top:14px; font-weight:bold; "
-                         f"color:{PALETTE['ink_faint']}'>Removed by you</div>")
+                         f"color:{PALETTE['ink_soft']}'>Removed by you</div>")
             for f in self.style_sheet_removed:
                 parts.append(
                     f"<div style='margin-left:12px; color:{PALETTE['ink_faint']}'>"
@@ -253,7 +254,7 @@ class ChapterIssues(QTextBrowser):
         spec = rd.REGISTRY.get(name)
         label = spec.label if spec else name
         stage = spec.stage if spec else ""
-        colour = STAGE_COLOURS.get(stage, PALETTE["ink"])
+        colour = word_ink(STAGE_COLOURS.get(stage, PALETTE["ink"]), "card")
         display = getattr(spec, "display", "count") if spec else "count"
         unread = result.status == "needs_model" and not result.found
         if result.status == "info":
@@ -284,20 +285,20 @@ class ChapterIssues(QTextBrowser):
         meant = [i for i in result.items if i.verdict != "cleared" and i.dismissed]
         items = [i for i in result.items if i.verdict != "cleared" and not i.dismissed]
         if result.status == "could_not_check":
-            out.append(f"<div style='color:{T['error-words']}'>{_e(result.error)}</div>")
+            out.append(f"<div style='color:{word_ink('error-words', 'card')}'>{_e(result.error)}</div>")
             return "".join(out)
         if result.status == "info" and not items:
             return "".join(out)
         fixable = [i for i in items if i.end > i.start]
         if fixable and result.status in ("needs_work", "problem", "needs_model"):
             out.append(f"<div><a href='{self._link('companion', name)}'>Work through these in "
-                       "the Companion →</a></div>")
+                       "Feedback →</a></div>")
         if unread:
             out.append(f"<div style='color:{PALETTE['ink_faint']}'>Use “Check the book with "
                        "the model…” to read for this.</div>")
             return "".join(out)
         if not items:
-            out.append(f"<div style='color:{PALETTE['success']}'>"
+            out.append(f"<div style='color:{word_ink('success', 'card')}'>"
                        + ("Nothing left: the model cleared them all." if cleared
                           else "Nothing left: you said the rest is intended." if meant
                           else "Nothing found.") + "</div>")
@@ -325,7 +326,7 @@ class ChapterIssues(QTextBrowser):
                f" · <a href='{self._link('stage', 'menu')}'>change</a>")
         nxt = cst.suggestion(ch)
         if nxt:
-            out += (f"<br><span style='color:{PALETTE['success']}'>Every "
+            out += (f"<br><span style='color:{word_ink('success', 'card')}'>Every "
                     f"{_e(cst.label(stage))} check passes.</span> "
                     f"<a href='{self._link('stage', nxt)}'>Move it to {_e(cst.label(nxt))}</a>")
         return out + "</div>"

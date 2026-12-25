@@ -29,7 +29,7 @@ TEXT = ("Rain fell on the harbor all night. Mara watched the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -101,8 +101,8 @@ def test_every_control_is_on_its_tab_and_nothing_is_lost(app, tmp_path):
             if b.isVisibleTo(r) and b.text()]
     assert home == ["B", "I", "U", wr.IMPROVE]          # D.13b: ✨ with its word
     for widget, tab in ((ce.font_combo, wr.HOME), (ce.font_size_spin, wr.HOME),
-                        (ce.heading_combo, wr.HOME), (ce.checks_btn, wr.REVIEW),
-                        (ce.tts_speak_btn, wr.REVIEW), (ce.analyze_btn, wr.REVIEW),
+                        (ce.heading_combo, wr.HOME), (ce.analyze_btn, wr.REVIEW),
+                        (ce.write_draft_btn, wr.DRAFT),
                         (ce.view_annotations_btn, wr.INSERT), (ce.scene_break_btn, wr.INSERT),
                         (w.draft_selector, wr.DRAFT), (w.drafts_menu_btn, wr.DRAFT),
                         (w.compare_drafts_btn, wr.DRAFT), (ce.draft_btn, wr.DRAFT)):
@@ -110,11 +110,13 @@ def test_every_control_is_on_its_tab_and_nothing_is_lost(app, tmp_path):
     annotations = next(t.annotations_btn for t in ce.findChildren(object)
                        if hasattr(t, "annotations_btn"))
     assert _page_of(r, annotations) == wr.INSERT and annotations.text() == wr.ANNOTATION
+    for widget in (ce.checks_btn, ce.tts_speak_btn):    # LF.6: on the line itself
+        assert _page_of(r, widget) is None and r.line.isAncestorOf(widget), widget
     # The menus are the same menus, with every entry.
     analyze = [a.text() for a in ce.analyze_btn.menu().actions() if a.text()]
-    assert "Critique this chapter (all reports)" in analyze and "Writing hints" in analyze
+    assert "Critique this chapter…" in analyze and "Writing hints" in analyze
     draft = [a.text() for a in ce.draft_btn.menu().actions() if a.text()]
-    assert draft == ["Save draft", "View drafts…", "Import from Word…", "Export to Word…",
+    assert draft == ["Save a version", "Earlier versions…", "Import from Word…", "Export to Word…",
                      "Clean up formatting"]
     # The top row and the Chapter Title row are gone from view; Total sits
     # beside Words on the bottom row; ◂ is ‹ List at the list's head (E.2).
@@ -470,8 +472,10 @@ def test_the_harness_counts_the_shown_tab_and_reports_the_others(tmp_path):
     write = counts["screens"]["write"]
     # E.3: 12 buttons and 5 tabs became 15 buttons and no tab; what the hidden
     # tabs held (0 counted) is now behind buttons in view.
-    assert (write["buttons"], write["inner_tabs"], write["menu_items"]) == (15, 0, 52)
+    # LF.6: five names after ✨ Improve for four, and half the entries behind them.
+    assert (write["buttons"], write["inner_tabs"], write["menu_items"]) == (16, 0, 25)
     tabs = counts["write_ribbon"]
-    assert list(tabs) == list(wr.TABS)
-    assert "🔍 Analyze ▾" in tabs["Review"]["shown"] and "⇅ Split View" in tabs["Draft"]["shown"]
+    assert list(tabs) == [*wr.TABS, "Checks", "Read aloud", "Feedback"]
+    assert tabs["Checks"]["shown"] == ["Checks · 3 ▾"] and "⇅ Split View" in tabs["Draft"]["shown"]
+    # LF.10 put both in the baseline, for the Novel and each kind: nothing is above it.
     assert h.compare_counts(counts, json.loads(h.BASELINE.read_text())) == []

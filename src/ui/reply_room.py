@@ -64,7 +64,11 @@ def _put(mw: Any, text: str, how: str, gen: str = "") -> str:
     if ce is None or chapter is None:
         return f"No {_word(mw)} is open, so nothing was put in."
     from src.ui import writer_insert
-    writer_insert.insert(mw, ce, text, how)
+    from src.models.own_files import NotKept
+    try:
+        writer_insert.insert(mw, ce, text, how)
+    except NotKept as e:                                    # LF.8d
+        return str(e)
     from src.ui import reply_feedback; reply_feedback.signal(mw, "put_in", gen)   # T.1b, by name only
     where = {"insert_at_cursor": "at the cursor", "append_to_chapter": "at the end",
              "replace_chapter": "in place of its text"}[how]

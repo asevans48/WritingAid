@@ -128,7 +128,7 @@ class CanonAddDialog(QDialog):
 
         self.status = QLabel("")
         self.status.setWordWrap(True)
-        self.status.setStyleSheet(f"color: {PALETTE['ink_faint']};")
+        self.status.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         outer.addWidget(self.status)
         self._show_existing()
         self.name_edit.textChanged.connect(lambda _t: self._show_existing())
@@ -308,7 +308,7 @@ class CanonAddDialog(QDialog):
 
     def _show_passages(self) -> None:
         if not self._found:
-            self.passages.setHtml(f"<p style='color:{PALETTE['ink_faint']}'><i>The name "
+            self.passages.setHtml(f"<p style='color:{PALETTE['ink_soft']}'><i>The name "
                                   "isn't found in the chapters as written.</i></p>")
             return
         name = html.escape(self.name_edit.text().strip())

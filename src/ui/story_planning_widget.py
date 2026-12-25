@@ -40,7 +40,7 @@ class StoryPlanningWidget(QWidget):
             "Plan your story's structure with visual pyramid, detailed events, and subplot tracking"
         )
         explanation.setWordWrap(True)
-        explanation.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;")
+        explanation.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 12px;")
         header_layout.addWidget(explanation)
 
         layout.addWidget(header_widget)
@@ -54,7 +54,7 @@ class StoryPlanningWidget(QWidget):
 
         help_text = QLabel(
             "High-level overview of your main plot (optional):")
-        help_text.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        help_text.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         self._main_plot_section.add_widget(help_text)
 
         self.main_plot_edit = QTextEdit()

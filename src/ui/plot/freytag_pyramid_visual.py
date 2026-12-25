@@ -390,6 +390,6 @@ class FreytagPyramidVisual(QWidget):
             painter.setPen(QPen(QColor(T["border"]), 1))
             painter.setBrush(QBrush(QColor(T["field"])))
             painter.drawRoundedRect(left, top, w, h, 4, 4)
-            painter.setPen(QColor(T["text-soft"]))
+            painter.setPen(QColor(T["ink_soft"]))
             painter.drawText(left, top, w, h, Qt.AlignmentFlag.AlignCenter, words)
 

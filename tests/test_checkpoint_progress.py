@@ -77,7 +77,7 @@ def test_old_signature_still_works(project_dir):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_app_stays_responsive_and_autosave_pauses(app):

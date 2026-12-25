@@ -11,7 +11,7 @@ from __future__ import annotations
 #: E.2b's half.
 TOLD_TABS = "The tabs are now in the list at the left."
 #: E.3's half.
-TOLD_TOOLS = "Review, Insert, Draft and Tests are menus above the page."
+TOLD_TOOLS = "Checks, Read aloud, Insert, Draft and Feedback are above the page."
 
 # ── The list, closed and opened (E.2) ──────────────────────────────────
 
@@ -44,9 +44,6 @@ PREVIEW = "Preview"
 PLANNER = "Planner"
 FEEDBACK = "Feedback"
 CHAT = "Chat"
-#: Over the Companion's part of the Feedback tab: much in the app says a thing
-#: is "in the Companion", and this is where.
-COMPANION_HEADING = "COMPANION"
 #: ◧ Panel's tooltip.
 PANEL_TIP = "Show/hide the side panel — Preview, Planner, Feedback and Chat (Ctrl+\\)"
 #: At the head of the panel beside another screen.
@@ -137,17 +134,44 @@ FIND_SETTINGS = "Settings"
 
 # ── The chat's More ▾ (E.5) ────────────────────────────────────────────
 
-CHAT_MORE_TIP = ("More: a new chat, clear, delete, compact, keep a decision or an arc event, see "
-                 "what is sent, and how tall the box is.")
+CHAT_MORE_TIP = ("More: a new chat, delete, compact, how much room is used, keep a decision or an arc "
+                 "event, see what is sent, and how tall the box is.")
 #: What a button says, and what its entry does where one word is not enough
 #: in a menu. Any other words (Compacting…) are the button's own.
 CHAT_MORE = {"New": "New chat", "👁 Preview": "👁 Preview what is sent",
              "+": "Taller", "−": "Shorter"}
 PROMPT_HEIGHT = "Prompt height"
+#: LF.8: how much of the model's room the chat takes; the head's warning.
+CHAT_ROOM = "Room used: {figures}"
+CHAT_ROOM_TIP = ("Room used: how much of this chat the model can hold at once (its last request and "
+                 "reply), out of all it can (Settings ▸ Models). Near three quarters the chat is "
+                 "compacted by itself.")
+CHAT_NEARLY_FULL = "Nearly full: {figures}"
+CHAT_NEARLY_FULL_SHORT = "Nearly full"
+#: A menu's line that is a figure to read: Find anything leaves it out.
+A_FIGURE = "aFigure"
+#: The chooser of what Chat helps with (it was "Mode:"), and each choice's
+#: older name, at the head of its tooltip.
+HELP_WITH = "Help with:"
+WAS = "Was “{name}”"
 
 # ── One line of tools (E.3) ────────────────────────────────────────────
 
-#: Where the line is too narrow: the four menus, then the font and the rest.
+#: The line's own two (LF.6), and what its Feedback button says.
+CHECKS = "Checks"
+DRAFTING_MARK, HIDDEN, OFF = " · ✍ drafting", "hidden", "off"        # on Checks, after its name
+READ_ALOUD = "Read aloud"
+#: The text file for a text-to-speech program (LF.8c: it said "Export audio file…").
+SPEECH_SCRIPT = "Export text for a speech program…"
+SPEECH_SELECTION = "Export text for a speech program from the selection…"
+SPEECH_TITLE = "Export text for a speech program"
+SPEECH_WHAT = ("This makes a text file that a text-to-speech program can read aloud, with a voice "
+               "for the narrator and one for each speaker. It does not make sound: for that, use "
+               "Export Audio Book in the File menu.")
+FEEDBACK_TIP = "Feedback: what to fix next, and every report."
+#: Over the drafts to choose from, in Draft ▾ ▸ Manuscript ▸.
+EDITING = "Editing:"
+#: Where the line is too narrow: the menus and Feedback, then the font and the rest.
 MORE = "More"
 MORE_TIP = "More: the tools that do not fit on the line at this width."
 #: A chooser with no name of its own.

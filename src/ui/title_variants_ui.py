@@ -68,7 +68,7 @@ def _soft(t: str) -> str:
 
 
 def _faint(t: str) -> str:
-    return f"<span style='color:{PALETTE['ink_faint']}'>{t}</span>"
+    return f"<span style='color:{PALETTE['ink_soft']}'>{t}</span>"
 
 
 def _label() -> QLabel:

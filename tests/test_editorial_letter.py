@@ -98,7 +98,7 @@ def test_the_letter_reads_as_a_letter_and_says_what_it_cannot_judge(tmp_path):
 
 def test_the_scorecard_writes_and_shows_it_from_the_whole_manuscript_row(tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     import src.ui.scorecard_model_run as smr
     from src.ui import background
     from src.ui.scorecard_widget import ScorecardWidget

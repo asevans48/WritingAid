@@ -337,7 +337,7 @@ class WorldWordDialog(QDialog):
         voice_layout.addWidget(self.char_combo)
         self.status_label = QLabel("")
         self.status_label.setWordWrap(True)
-        self.status_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-style: italic;")
+        self.status_label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 10px; font-style: italic;")
         self.status_label.setVisible(False)
         voice_layout.addWidget(self.status_label)
         voice_layout.addStretch()

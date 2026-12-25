@@ -117,8 +117,8 @@ class Box(QWidget):
         self.change.setText(CHANGE)
         self.change.setToolTip(_say(CHANGE_TIP))
         self.change.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        from src.ui.ui_kit import plain_qss
-        self.change.setStyleSheet(plain_qss("QToolButton", 11, "2px 8px"))
+        from src.ui.ui_kit import plain_look
+        self.change.setStyleSheet(plain_look("QToolButton", 11, "2px 8px"))
         self.change.setMenu(QMenu(self.change))
         row.addWidget(self.change)
         self.head = head
@@ -194,7 +194,9 @@ def take(side: Any, ce: Any) -> None:
     if role is None and not side.holder.isHidden():
         role = panel_tabs.current(side.holder)   # the box's own tab, last used
     side.away_role = None
-    side.write_open = not rp.isHidden()
+    chat = getattr(side, "chat", None)
+    if chat is not None and chat.parentWidget() is ce.chat_page:   # LF.12: it has been in its place on Write
+        side.write_open = not rp.isHidden()
     side.write_sizes = list(ce.main_splitter.sizes())
     side.box.put(rp)
     side.holder.setVisible(False)
@@ -256,7 +258,7 @@ def _note(ce: Any, on: bool) -> None:
         lab.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lab.setMaximumWidth(NOTE_W)
         from src.ui.ui_kit import text_style
-        lab.setStyleSheet(text_style("ink_faint", 11, extra="padding: 8px;"))
+        lab.setStyleSheet(text_style("ink_soft", 11, extra="padding: 8px;"))
         ce.main_splitter.addWidget(lab)
         ce._away_note = lab
     lab.setVisible(on)
@@ -275,7 +277,7 @@ def window_note(window: Any, unit: Any) -> None:
         lab.setObjectName("sidePanelWhere")
         lab.setWordWrap(True)
         from src.ui.ui_kit import text_style
-        lab.setStyleSheet(text_style("ink_faint", 11))
+        lab.setStyleSheet(text_style("ink_soft", 11))
         window.layout().addWidget(lab)
     except Exception as e:                       # the window opens as before
         print(f"[panel away] {e}")
@@ -301,7 +303,7 @@ def placeholder(text: str = OPEN_HERE) -> QWidget:
     lab.setWordWrap(True)
     lab.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
     from src.ui.ui_kit import text_style
-    lab.setStyleSheet(text_style("ink_faint", 12))
+    lab.setStyleSheet(text_style("ink_soft", 12))
     lay.addWidget(lab)
     lay.addStretch(1)
     page.label = lab

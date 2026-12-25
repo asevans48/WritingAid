@@ -42,6 +42,7 @@ from PyQt6.QtWidgets import (
 
 from src.ui import theme
 from src.ui.kind_words import kids
+from src.ui.seen import word_ink
 
 TAGS = (("Character Image", "PORTRAIT"), ("Basic Information", "IDENTITY"),
         ("Physical Description", "APPEARANCE"), ("Personality Arc", "ARC"),
@@ -128,7 +129,7 @@ class RowDelegate(QStyledItemDelegate):
         selected = bool(option.state & QStyle.StateFlag.State_Selected)
         if selected:
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(_c("primary-fill")))
+            painter.setBrush(QColor(word_ink("primary-fill", "on-primary")))
             painter.drawRoundedRect(r, 6, 6)
         elif option.state & QStyle.StateFlag.State_MouseOver:
             painter.setPen(Qt.PenStyle.NoPen)
@@ -174,7 +175,7 @@ class RowDelegate(QStyledItemDelegate):
                          int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), name)
         if role:
             painter.setFont(mono)
-            painter.setPen(QColor(_c("on-primary") if selected else _c("text-soft")))
+            painter.setPen(QColor(_c("on-primary") if selected else _c("ink_soft")))
             painter.drawText(QRect(x, top + fm.height() + 2, r.right() - x - 6, sfm.height()),
                              int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), role)
         painter.restore()
@@ -201,7 +202,7 @@ def list_tools(widget: Any, left_layout: Any, list_label: Any) -> None:
         count = QLabel("")
         count.setObjectName("characterCount")
         from src.ui import fonts
-        fonts.give(count, "metric", f"color: {_c('text-soft')};")
+        fonts.give(count, "metric", f"color: {_c('ink_soft')};")
         at = left_layout.indexOf(lst)
         left_layout.insertWidget(at, search)
         head = QHBoxLayout()
@@ -267,7 +268,7 @@ class _Tag(QObject):
         from src.ui import fonts
         self.group = group
         self.label = QLabel(words, group)
-        fonts.give(self.label, "eyebrow", f"color: {_c('text-soft')}; background: transparent;")
+        fonts.give(self.label, "eyebrow", f"color: {_c('ink_soft')}; background: transparent;")
         self.label.adjustSize()
         group.installEventFilter(self)
         self.place()
@@ -335,7 +336,7 @@ def _header(page: Any) -> QWidget:
             n, total = seen
             words = _say(getattr(page, "_project", None),
                          f"in {n} of {total} chapter{'s' if total != 1 else ''}")
-            bits.append(f"<span style='color:{_c('text-soft')}'>{html.escape(words)}</span>")
+            bits.append(f"<span style='color:{_c('ink_soft')}'>{html.escape(words)}</span>")
         page.header_chips.setText("&nbsp; ".join(bits))
     if hasattr(page, "name_edit"):
         page.name_edit.textChanged.connect(fill)

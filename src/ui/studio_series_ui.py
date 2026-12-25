@@ -462,7 +462,7 @@ class SeriesBox(_box_base()):
         self.stays = QLabel(text)
         self.stays.setWordWrap(True)
         self.stays.setToolTip(tip)
-        self.stays.setStyleSheet(text_style("ink_faint"))
+        self.stays.setStyleSheet(text_style("ink_soft"))
         self.stays.setVisible(bool(text))
         outer.addWidget(self.stays)
         self.will = QLabel()

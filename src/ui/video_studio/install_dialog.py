@@ -35,6 +35,7 @@ from PyQt6.QtWidgets import (
 from src.video_studio.backends import installed
 from src.video_studio.backends.base import InstallStep, VideoBackend
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.seen import word_ink
 
 
 # tqdm progress lines look like:
@@ -340,7 +341,7 @@ class InstallDialog(QDialog):
         size_line = QLabel(
             f"Estimated total download: "
             f"<b>{_humanize_bytes(total_bytes)}</b>"
-            + (f" — <span style='color:{PALETTE['error_ink']}'>"
+            + (f" — <span style='color:{word_ink('error_ink')}'>"
                f"includes large download(s); confirm before "
                f"starting.</span>" if large_steps else ""))
         size_line.setTextFormat(Qt.TextFormat.RichText)

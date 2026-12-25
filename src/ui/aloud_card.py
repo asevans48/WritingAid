@@ -131,10 +131,10 @@ def lines(panel: Any, res: Dict[str, Any]) -> List[str]:
         out.append("Lines that trip, per speaker: " + " · ".join(bits))
     out.append(tc._faint("Hear it: ") + tc._small_link(
         f"aloudread:{res['_id']}", "🔊 Read it aloud",
-        "Read it aloud: the toolbar's Read Aloud, on these words (it selects them first)"))
+        "Read it aloud: Read aloud, above the page, on these words (it selects them first)"))
     out.append(tc._faint(tc._e(
         "The checks for the ear, with no model: the same in every tier. They run here whether "
-        "or not they are ticked in ✓ Checks ▾, and add no mark to the page. On the marked "
+        "or not they are ticked in Checks ▾, and add no mark to the page. On the marked "
         f"scripts, {sa.figure()}.")))
     return out
 

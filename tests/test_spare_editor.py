@@ -28,7 +28,7 @@ from test_read_cache import main_window  # noqa: E402,F401  (a window on a scrat
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -374,6 +374,23 @@ def test_let_go_on_every_way_out(app, main_window, tmp_path, spare_on, way):
         spare_editor.let_go_of(main_window)          # the call line in closeEvent
     settle(app)
     assert sp.editor is None and sip.isdeleted(ed)
+
+
+def test_the_window_closes_with_a_spare_built(app, main_window, tmp_path, spare_on, monkeypatch):
+    """LF.15: the reading's voice speaks to the editor made last, the spare. The
+    close lets the spare go and then stops the voice, which spoke to it after
+    it had gone: the app ended with a crash as it was closed."""
+    from PyQt6 import sip
+    from src.services.tts_service import get_tts_service
+    me = opened(app, main_window, project(tmp_path))
+    assert me.open_chapter("c1")
+    settle(app)
+    ed = ready(app, me).editor
+    monkeypatch.setattr(main_window.window_manager, "close_all_secondary_windows", lambda: None)   # other tests'
+    assert get_tts_service()._on_end.__self__ is ed.editor
+    assert main_window.close()
+    settle(app)
+    assert sip.isdeleted(ed)
 
 
 def test_a_spare_being_built_when_its_window_goes(app, tmp_path, spare_on):

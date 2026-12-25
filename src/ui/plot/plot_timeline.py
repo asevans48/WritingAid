@@ -26,7 +26,8 @@ from PyQt6.QtWidgets import (
 
 from src.models.project import PlotEvent
 from src.ui.ui_kit import PALETTE, compact_button  # narrow buttons show their symbol
-from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.theme import color as _tc, is_nocturne, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 # Colors for the stage chip. Match the existing pyramid color scheme
@@ -90,7 +91,7 @@ class _EventCard(QFrame):
             "  border-radius: 6px;"
             "}"
             "QFrame#plotEventCard:hover {"
-            f"  border-color: {PALETTE['ink_faint']};"
+            f"  border-color: {PALETTE['ink_soft']};"
             "}"
         )
         from src.ui import story_look                    # N.9: Nocturne's card
@@ -115,7 +116,7 @@ class _EventCard(QFrame):
         badge.setFixedSize(28, 28)
         badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         badge.setStyleSheet(
-            f"background-color: {PALETTE['ink']}; color: {_tc('on-primary')}; "
+            f"background-color: {PALETTE['ink']}; color: {_tc('canvas' if is_nocturne() else 'on-primary')}; "
             "border-radius: 14px; font-weight: 600;")
         outer.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
         self.badge = badge
@@ -138,7 +139,7 @@ class _EventCard(QFrame):
         chip = QLabel(_STAGE_NAMES.get(event.stage, event.stage))
         chip_color = _STAGE_COLORS.get(event.stage, PALETTE['ink_faint'])
         chip.setStyleSheet(
-            f"background-color: {chip_color}; color: {_tc('on-primary')}; "
+            f"background-color: {word_ink(chip_color, 'on-primary')}; color: {_tc('on-primary')}; "
             f"padding: 2px 8px; border-radius: 10px; "
             f"font-size: 10px; font-weight: 600;")
         chip.setFixedHeight(20)
@@ -207,7 +208,7 @@ class _EventCard(QFrame):
         actions.addWidget(down_btn)
 
         delete_btn = QPushButton("Delete")
-        delete_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
+        delete_btn.setStyleSheet(f"color: {word_ink('error_ink')};")
         delete_btn.clicked.connect(
             lambda: self.delete_requested.emit(self.event_id))
         actions.addWidget(delete_btn)
@@ -381,7 +382,7 @@ class PlotTimelineWidget(QWidget):
             "No plot events yet. Use the toolbar above to add one — "
             "or add events to specific acts below.")
         empty.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-style: italic; padding: 24px;")
+            f"color: {PALETTE['ink_soft']}; font-style: italic; padding: 24px;")
         empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
         empty.setWordWrap(True)
         self._content_layout.addWidget(empty)
@@ -421,7 +422,7 @@ class PlotTimelineWidget(QWidget):
             f"{len(events_in_act)} event"
             f"{'s' if len(events_in_act) != 1 else ''}")
         count_chip.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         header_row.addWidget(count_chip)
         header_row.addStretch()
         from src.ui import story_look                    # N.9: "● ACT I · 2 events"
@@ -491,7 +492,7 @@ class PlotTimelineWidget(QWidget):
                 sub_header.setFont(sub_font)
                 sub_color = _STAGE_COLORS.get(stage, PALETTE['ink_faint'])
                 sub_header.setStyleSheet(
-                    f"color: {sub_color}; padding: 4px 0 2px 0;")
+                    f"color: {word_ink(sub_color)}; padding: 4px 0 2px 0;")
                 place(sub_header, full=True)
             for stage_idx, ev in enumerate(stage_events):
                 idx += 1
@@ -527,7 +528,7 @@ class PlotTimelineWidget(QWidget):
         # Per-act add button
         add_btn = QPushButton(f"+ Add event to {name}")
         add_btn.setStyleSheet(
-            f"QPushButton {{ color: {PALETTE['info']}; border: 1px dashed {PALETTE['primary_light']};"
+            f"QPushButton {{ color: {word_ink('info')}; border: 1px dashed {PALETTE['primary_light']};"
             " background-color: transparent; padding: 6px 10px;"
             " border-radius: 4px; }"
             f"QPushButton:hover {{ background-color: {PALETTE['info_tint']}; }}")

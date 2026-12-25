@@ -18,7 +18,7 @@ def _one_app():
     """One QApplication for the whole file: a test that made its own and
     dropped it left the next window test with none (it aborted)."""
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 
@@ -144,7 +144,7 @@ def test_a_long_reading_run_in_chunks_compacted_as_it_grows():
 
 def test_the_open_chapter_is_sent_whole_to_a_large_model(qapp=None):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.main_window import ChatWorker
     long_chapter = "Line of the open chapter. " * 2_500             # about 65,000 characters
     ctx = {"current_chapter_content": long_chapter, "current_chapter_title": "Night"}

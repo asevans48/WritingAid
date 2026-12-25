@@ -12,7 +12,7 @@ from src.models.project import Chapter, WriterProject
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -45,7 +45,7 @@ def _visible_buttons(top):
             if b.isVisibleTo(top) and (b.text().strip() or not b.icon().isNull())]
 
 
-def test_the_write_screen_shows_15_buttons_and_no_tabs(me):
+def test_the_write_screen_shows_16_buttons_and_no_tabs(me):
     # D.7 made 24 into 19; D.10 folded Novellas ▾ into the manuscript tree,
     # and D.11 retired it with the old row (its entries are the tree's).
     # D.13 made 18 into 11: the ribbon shows one tab's row (Home first);
@@ -53,8 +53,11 @@ def test_the_write_screen_shows_15_buttons_and_no_tabs(me):
     # Drafts ▾ to 📚 Manuscript ▾: the same menu).
     texts = [b.text() for b in _visible_buttons(me)]
     # E.3: the five tabs became four menu buttons, and Companion is ◧ Panel.
-    assert len(texts) == 15, texts
-    assert {"Review ▾", "Insert ▾", "Draft ▾", "Tests ▾"} <= set(texts)
+    # LF.6: Review ▾ and Tests ▾ went; Checks ▾, Read aloud and Feedback are on the
+    # line (the writer's answer LF (a)): five names after ✨ Improve, one more button.
+    assert len(texts) == 16, texts
+    assert {"Checks · 3 ▾", "Read aloud", "Insert ▾", "Draft ▾", "Feedback"} <= set(texts)
+    assert not {"Review ▾", "Tests ▾"} & set(texts)
     for gone in ("＋ Novella", "⇢ Move main chapters…", "🗑 Drop novella", "↗", "📋",
                  "Novellas ▾", "⇅ Split View"):
         assert gone not in texts
@@ -84,22 +87,20 @@ def test_each_moved_button_is_a_menu_item_that_does_the_same(me, menu_attr, labe
     assert not act.isEnabled()
 
 
-def test_one_annotation_button_keeps_both_actions_and_the_shortcut(app, project):
+def test_the_annotation_button_adds_one_and_view_annotations_is_its_own(app, project):
     from src.ui.manuscript_editor import ChapterEditor
     ce = ChapterEditor(project.manuscript.chapters[0], project=project)
     btn = next(t.annotations_btn for t in [w for w in ce.findChildren(object)
                                            if hasattr(w, "annotations_btn")])
     add = btn.defaultAction()
     assert add.shortcut().toString() == "Ctrl+Shift+N"
-    labels = [a.text() for a in btn.menu().actions()]
-    assert labels[0].startswith("📝 Add annotation here") and labels[1] == "📋 View all annotations"
-    assert all(not a.shortcut().toString() for a in btn.menu().actions())   # no clash
+    assert btn.menu() is None and btn.text() == "📝 Annotation here"        # LF.6: one entry each
     seen = []
     ce._view_annotations_list = lambda: seen.append("view")
     view_action = next(a for a in ce.findChildren(type(add)) if a.text() == "📋")
     view_action.triggered.disconnect()
     view_action.triggered.connect(lambda: seen.append("view"))
-    btn.menu().actions()[1].trigger()
+    ce.view_annotations_btn.click()
     assert seen == ["view"]
 
 

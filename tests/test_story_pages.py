@@ -16,7 +16,7 @@ from src.models.worldbuilding_objects import Faction, FactionType, Place, PlaceT
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _world():

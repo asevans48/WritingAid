@@ -118,7 +118,7 @@ SCENE_KINDS = (ct.WHO, ct.POV, ct.COLD, ct.TONE, ct.KNOWS,    # C.9 reads the wh
 TIPS = {
     "emotion": ("Emotion", "What each character feels in the highlighted words (or the "
                 "paragraph at the cursor), and whether it is shown or told. The result opens "
-                "in the Companion; your text is not changed."),
+                "in Feedback, under Reports; your text is not changed."),
     "personality": ("Personality", "What the highlighted words (or the paragraph at the "
                     "cursor) show of each character, beside your notes on them."),
     "voice": ("Voice", "Lines out of voice: the lines here that don't sound like their speaker. "
@@ -809,14 +809,14 @@ def _open_settings(ce: Any) -> None:
 
 
 def open_change(ce: Any) -> None:
-    """A card's Change…: the same menu as the ribbon's."""
+    """A card's Change…: the same menu as Feedback's More reports ▾ has."""
     row = getattr(ce, "tests_row", None)
     if row is None:
         return
     try:
-        line = ce.write_ribbon.line
-        if line is not None:                       # E.3: that menu, where Tests ▾ is
-            line.open_own_menu(TAB, row.change)
+        way = getattr(ce, "feedback_one_way", None)
+        if way is not None:                        # LF.6: under More reports ▾
+            way.open_menu(row.change.menu())
             return
         from src.ui import write_ribbon
         write_ribbon.show_tab(ce, TAB)

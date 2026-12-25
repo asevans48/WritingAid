@@ -347,7 +347,7 @@ def _interview_kept(p, gen_answer=ANSWER):
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_interview_shows_in_look_over_with_its_own_two_answers(qapp, tmp_path):

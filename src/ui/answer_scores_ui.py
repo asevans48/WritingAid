@@ -279,10 +279,10 @@ def on_link(queue: Any, href: str) -> str:
         sc.start(project, kind)
         _set_ticked(queue, kind, True)
         return (f"“{name}” is on as a trial: its flags are notes on this card until you have "
-                "answered 20 of them. Find the next fixes to see them.")
+                "answered 20 of them. Get feedback on the chapter to see them.")
     if action == "try-no":
         sc.set_state(project, kind, sc.DECLINED)
-        return f"“{name}” stays off. Tick it in ✓ Checks ▾ › Style checks to try it later."
+        return f"“{name}” stays off. Tick it in Checks ▾ ▸ Style checks to try it later."
     if action == "full-on":
         sc.set_state(project, kind, sc.FULL)
         _set_ticked(queue, kind, True)
@@ -290,7 +290,7 @@ def on_link(queue: Any, href: str) -> str:
     if action == "try-off":
         sc.set_state(project, kind, sc.OFF)
         _set_ticked(queue, kind, False)
-        return f"“{name}” is off. Tick it in ✓ Checks ▾ › Style checks to bring it back."
+        return f"“{name}” is off. Tick it in Checks ▾ ▸ Style checks to bring it back."
     if action == "keep-on":
         sc.set_state(project, kind, sc.KEPT)
         _set_ticked(queue, kind, True)
@@ -338,7 +338,7 @@ def links(widget: Any, section: Any, text: str) -> str:
     key = (check, getattr(section, "chapter_title", ""), text)
     said = st["said"].get(key)
     if said:
-        return (f" <span style='color:{PALETTE['ink_faint']};font-size:11px'>"
+        return (f" <span style='color:{PALETTE['ink_soft']};font-size:11px'>"
                 f"· you said {'right' if said == 'right' else 'not right'}</span>")
     if key not in st["index"]:
         st["index"][key] = len(st["items"])

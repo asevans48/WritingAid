@@ -12,6 +12,322 @@
   "QToolButton |  | Chapters": [
    "E.2",
    "QToolButton |  | ‹ List"
+  ],
+  "QLabel |  | Find what to fix next in this chapter, m": [
+   "LF.5",
+   "QLabel |  | Press the button above to fill this list"
+  ],
+  "QLabel |  | No outline yet for this chapter. Switch ": [
+   "LF.7",
+   "QLabel |  | No events yet. Add one, and tick it off "
+  ],
+  "QLabel | companionNoTests | Run a test from Write Tests, or a check ": [
+   "LF.5",
+   "QLabel | companionNoTests | Choose one from More reports . Its answe"
+  ],
+  "QPushButton |  | Analyze": [
+   "LF.5",
+   "QPushButton |  | Which of these have I dealt with?"
+  ],
+  "QPushButton |  | From the Improve window": [
+   "LF.5",
+   "QPushButton |  | Saved from Improve"
+  ],
+  "QPushButton |  | ▼ Analysis": [
+   "LF.5",
+   "QPushButton |  | ▼ What you have dealt with"
+  ],
+  "QPushButton |  | 🎯 Find the next fixes": [
+   "LF.5",
+   "QPushButton |  | Get feedback on this chapter"
+  ],
+  "QSpinBox |  | Font size": [
+   "S.26b",
+   "SizeBox |  | Font size"
+  ],
+  "QToolButton |  | ✍ Write a draft": [
+   "LF.6",
+   "QToolButton |  | ✍ Write a draft…"
+  ],
+  "QToolButton |  | ✓ Checks": [
+   "LF.6",
+   "QToolButton |  | Checks"
+  ],
+  "QToolButton |  | 📝 Annotation": [
+   "LF.6",
+   "QToolButton |  | 📝 Annotation here"
+  ],
+  "QToolButton |  | 🔊 Read Aloud": [
+   "LF.6",
+   "QToolButton |  | Read aloud"
+  ],
+  "entry | ✓ Checks | Check consistency (names, spellings)…": [
+   "LF.6",
+   "entry | Checks | Check consistency (names, spellings)…"
+  ],
+  "entry | ✓ Checks | Focus: top issues per paragraph": [
+   "LF.6",
+   "entry | Checks | Focus: top issues per paragraph"
+  ],
+  "entry | ✓ Checks | Grammar": [
+   "LF.6",
+   "entry | Checks | Grammar"
+  ],
+  "entry | ✓ Checks | Mode": [
+   "LF.6",
+   "entry | Checks | Mode"
+  ],
+  "entry | ✓ Checks | Mode ▸ Drafting — spelling and grammar": [
+   "LF.6",
+   "entry | Checks | Mode ▸ Drafting — spelling and grammar"
+  ],
+  "entry | ✓ Checks | Mode ▸ Revising — every check": [
+   "LF.6",
+   "entry | Checks | Mode ▸ Revising — every check"
+  ],
+  "entry | ✓ Checks | Mode ▸ Switch as I write": [
+   "LF.6",
+   "entry | Checks | Mode ▸ Switch as I write"
+  ],
+  "entry | ✓ Checks | Overused words": [
+   "LF.6",
+   "entry | Checks | Overused words"
+  ],
+  "entry | ✓ Checks | Re-check grammar & overuse as I type": [
+   "LF.6",
+   "entry | Checks | Re-check grammar & overuse as I type"
+  ],
+  "entry | ✓ Checks | Show highlights": [
+   "LF.6",
+   "entry | Checks | Show highlights"
+  ],
+  "entry | ✓ Checks | Spelling": [
+   "LF.6",
+   "entry | Checks | Spelling"
+  ],
+  "entry | ✓ Checks | Style": [
+   "LF.6",
+   "entry | Checks | Style"
+  ],
+  "entry | ✓ Checks | Style checks": [
+   "LF.6",
+   "entry | Checks | Style checks"
+  ],
+  "entry | ✓ Checks | Style checks ▸ # issues · #/# words": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ # issues · #/# words"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Acronyms": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Acronyms"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Adverbs": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Adverbs"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Alliteration": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Alliteration"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Clichés": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Clichés"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Could be misheard": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Could be misheard"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Echoes": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Echoes"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Few transitions": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Few transitions"
+  ],
+  "entry | ✓ Checks | Style checks ▸ For the ear (scripts read aloud):": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ For the ear (scripts read aloud):"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Hard to say": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Hard to say"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Hard-to-read sentences": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Hard-to-read sentences"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Homonyms": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Homonyms"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Long sentences": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Long sentences"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Losing the thread": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Losing the thread"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Passive voice": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Passive voice"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Pronouns": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Pronouns"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Reads badly aloud": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Reads badly aloud"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Repeated sentence starts": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Repeated sentence starts"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Sensory detail": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Sensory detail"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Sentence structure": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Sentence structure"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Sticky sentences": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Sticky sentences"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Too long for one breath": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Too long for one breath"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Vague words": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Vague words"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Weak intensifiers": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Weak intensifiers"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Wordy phrases": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Wordy phrases"
+  ],
+  "entry | ✓ Checks | Style checks ▸ Your style sheet": [
+   "LF.6",
+   "entry | Checks | Style checks ▸ Your style sheet"
+  ],
+  "entry | ✓ Checks | Style issues panel…": [
+   "LF.6",
+   "entry | Checks | Style issues panel…"
+  ],
+  "entry | ✓ Checks | ⟳ Re-check now": [
+   "LF.6",
+   "entry | Checks | ⟳ Re-check now"
+  ],
+  "entry | ✓ Checks | 🧹 Final sweep of the book…": [
+   "LF.6",
+   "entry | Checks | 🧹 Final sweep of the book…"
+  ],
+  "entry | 📄 Chapter | Save draft": [
+   "LF.6",
+   "entry | 📄 Chapter | Save a version"
+  ],
+  "entry | 📄 Chapter | View drafts…": [
+   "LF.6",
+   "entry | 📄 Chapter | Earlier versions…"
+  ],
+  "entry | 📝 Annotation | 📋 View all annotations": [
+   "LF.6",
+   "entry | Insert | 📋 View annotations"
+  ],
+  "entry | 📝 Annotation | 📝 Add annotation here": [
+   "LF.6",
+   "entry | Insert | 📝 Annotation here"
+  ],
+  "entry | 🔊 Read Aloud | Read chapters…": [
+   "LF.6",
+   "entry | Read aloud | Read chapters…"
+  ],
+  "entry | 🔊 Read Aloud | ⏹ Stop reading": [
+   "LF.6",
+   "entry | Read aloud | ⏹ Stop reading"
+  ],
+  "entry | 🔊 Read Aloud | 🎙 Export audio file…": [
+   "LF.8c",
+   "entry | Read aloud | 🎙 Export text for a speech program…"
+  ],
+  "entry | 🔊 Read Aloud | 👂 Listen and mark": [
+   "LF.6",
+   "entry | Read aloud | 👂 Listen and mark"
+  ],
+  "entry | 🔍 Analyze | Check consistency (names, spellings)…": [
+   "LF.6",
+   "entry | Checks | Check consistency (names, spellings)…"
+  ],
+  "entry | 🔍 Analyze | Critique this chapter (all reports)": [
+   "LF.5",
+   "entry | 🔍 Analyze | Critique this chapter…"
+  ],
+  "QFrame | ai_panel | ": [
+   "LF.7",
+   "Section | ai_panel | "
+  ],
+  "QLabel |  | Chapter Planning": [
+   "LF.7",
+   "QLabel |  | What happens in this chapter, in order."
+  ],
+  "QLabel |  | Chapter events:": [
+   "LF.7",
+   "QLabel |  | What happens in this chapter, in order."
+  ],
+  "QPushButton |  | AI Generate": [
+   "LF.7",
+   "QPushButton |  | Suggest an outline"
+  ],
+  "QPushButton |  | Auto-Order": [
+   "LF.7",
+   "entry | More | Put in order"
+  ],
+  "QPushButton |  | Check vs Chapter": [
+   "LF.7",
+   "entry | More | Compare with the chapter"
+  ],
+  "QPushButton |  | Clear Plot Arc": [
+   "LF.7",
+   "entry | More | Clear all events…"
+  ],
+  "QPushButton |  | From Text": [
+   "LF.7",
+   "QPushButton |  | Outline from the text"
+  ],
+  "QPushButton |  | 📝 Source": [
+   "LF.7",
+   "entry | More | Edit as text"
+  ],
+  "QPushButton |  | 🤖 Ask about the plan ▶": [
+   "LF.7",
+   "QPushButton |  | Ask about this plan"
+  ],
+  "QLabel |  | Mode:": [
+   "LF.8",
+   "QLabel |  | Help with:"
+  ],
+  "QLabel | chatUsage | # / #": [
+   "LF.8",
+   "RoomLabel | chatUsage | # / #"
+  ],
+  "QPushButton |  | From the Companion": [
+   "LF.8",
+   "QPushButton |  | Notes and Reader's eye"
+  ],
+  "QPushButton |  | Mark beat done": [
+   "LF.8",
+   "QPushButton |  | Mark event done"
+  ],
+  "QToolButton | writeRibbonDetails | Companion": [
+   "LF.8",
+   "QToolButton | writeRibbonDetails | Feedback"
   ]
  }
 }

@@ -56,7 +56,7 @@ class AttributionsTab(QWidget):
 
         stats_label = QLabel()
         self.stats_label = QLabel("0 annotations")
-        self.stats_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;")
+        self.stats_label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 12px;")
         filter_layout.addWidget(self.stats_label)
 
         layout.addLayout(filter_layout)

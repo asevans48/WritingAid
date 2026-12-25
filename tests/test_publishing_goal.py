@@ -105,7 +105,7 @@ def test_length_is_information_not_a_verdict(tmp_path):
 
 def test_the_publishing_tab_sets_the_route(tmp_path):
     from PyQt6.QtWidgets import QApplication, QComboBox
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.agent_manager_widget import AgentManagerWidget
     path, p = _project(tmp_path)
     sp = p.create_subproject("The Pier")

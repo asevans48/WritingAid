@@ -19,7 +19,7 @@ TWO = "Its a beutiful day and he dont care. The gulls cried over the harbor.\n"
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path):

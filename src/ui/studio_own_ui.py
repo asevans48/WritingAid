@@ -120,10 +120,10 @@ def _style(label: Any) -> None:
     if theme.is_nocturne():
         from src.ui import fonts
         from src.ui.styles import T
-        fonts.give(label, "body", f"color: {T['text-soft']}; padding: 2px 2px 0 2px;")
+        fonts.give(label, "body", f"color: {T['ink_soft']}; padding: 2px 2px 0 2px;")
     else:
         from src.ui.styles import COLORS
-        label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;"
+        label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 12px;"
                             " padding: 2px 2px 0 2px;")
 
 

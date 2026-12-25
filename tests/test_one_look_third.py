@@ -17,7 +17,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.styles import get_modern_style
     before = app.styleSheet()
     app.setStyleSheet(get_modern_style())
@@ -110,7 +110,7 @@ def test_the_revisions_window_close_is_plain(app, tmp_path):
     close = next(b for b in dlg.findChildren(QPushButton) if b.text() == "Close")
     assert f"background: {PALETTE['surface']}" in close.styleSheet()
     assert PALETTE["surface_hover"] in close.styleSheet() and "color: white" not in close.styleSheet()
-    assert _coloured(dlg) == ["Snapshot Current Draft"]
+    assert _coloured(dlg) == ["Save a version"]
     assert _red(dlg) == ["Delete Selected"]
     dlg.deleteLater()
 

@@ -37,7 +37,7 @@ TEXT = ("Rain fell on the harbor all night. Mara watched the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

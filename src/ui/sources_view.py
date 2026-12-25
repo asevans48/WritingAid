@@ -158,7 +158,7 @@ class SourcePage(QWidget):
         lay.addLayout(form)
         self.private = QLabel(PRIVATE_NOTE)
         self.private.setWordWrap(True)
-        self.private.setStyleSheet(text_style("ink_faint", 11))
+        self.private.setStyleSheet(text_style("ink_soft", 11))
         lay.addWidget(self.private)
         self.read_only = QLabel("This list was saved by a newer version of the app: shown, "
                                 "not changed.")

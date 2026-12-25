@@ -1,4 +1,4 @@
-"""Several chats per project, kept beside it; the green context figure;
+"""Several chats per project, kept beside it; the context figure;
 New, Delete (asked in the chat), Compact; compacting and continuing in a
 new chat near the model's limit; the chat's questions asked in the chat
 (asked for 3 Dec). Fakes only: no model is used."""
@@ -17,7 +17,7 @@ from src.ai import chat_sessions as cs
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _settle(app):
@@ -139,9 +139,8 @@ def _say(host, you, ai):
     host._chat_history += [{"role": "user", "content": you}, {"role": "assistant", "content": ai}]
 
 
-def test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure(app, tmp_path):
+def test_the_panel_has_the_chats_new_delete_compact_and_the_figure(app, tmp_path):
     from src.ui import chat_sessions_ui as ui
-    from src.ui.ui_kit import PALETTE
     h = _Host(tmp_path / "P.writerproj")
     ui.attach(h)
     chat = h.chat_widget
@@ -149,7 +148,7 @@ def test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure(app, tmp_
         "New", "Delete", "Compact"]
     for b in (chat.new_chat_btn, chat.delete_chat_btn, chat.compact_btn):
         assert b.toolTip().split(":")[0] in ("New chat", "Delete chat", "Compact chat")
-    assert PALETTE["success_ink"] in chat.usage_label.styleSheet()
+    assert chat.usage_label.isHidden()               # LF.8: More ▾ has it, till nearly full
     assert " / " in chat.usage_label.text() and "%" not in chat.usage_label.text()
     ui.saved(h, str(tmp_path / "P.writerproj"))      # rule 11: no chat, no new file
     assert not (tmp_path / "P.chats.json").exists()
@@ -302,3 +301,54 @@ def test_a_follow_up_is_told_to_build_on_the_conversation():
         assert "earlier replies" in block
     assert "earlier replies" in house_rules.block("writer", model_tier.LARGE)
     assert "earlier replies" not in house_rules.block("critique", model_tier.LARGE)
+
+
+# ── LF.8: the head is quiet until the chat is nearly full ───────────────
+
+def test_the_head_says_nearly_full_when_the_chat_would_and_not_before(app, tmp_path):
+    from src.ui import chat_sessions_ui as ui
+    assert not cs.nearly_full(0, 0) and not cs.nearly_full(7499, 10000)
+    assert cs.nearly_full(7500, 10000)
+    h = _Host(tmp_path / "P.writerproj")
+    ui.attach(h)
+    label = h.chat_widget.usage_label
+    c = h._chats.active
+    for used, shown in ((0, False), (7499, False), (7500, True), (900, False)):
+        c.used, c.room = used, 10000
+        ui.refresh(h)
+        assert label.isHidden() is not shown
+        assert label.full_text().endswith(cs.usage_words(used, 10000))
+        assert bool(cs.after_reply(c)) is shown          # the same moment, one figure
+    c.used = 8000
+    ui.refresh(h)
+    assert label.full_text() == "Nearly full: 8,000 / 10,000"
+
+
+def test_an_untitled_chat_says_so_and_its_stored_title_is_untouched(app, tmp_path):
+    from src.ui import chat_sessions_ui as ui
+    assert h_first(app, tmp_path) == "Untitled chat"
+    path = tmp_path / "Q.writerproj"
+    kept = {"version": 1, "active": "a", "chats": [
+        {"id": "a", "title": "", "turns": _turns(1), "shown": [{"sender": "You", "text": "question 0"}]},
+        {"id": "b", "title": "New chat", "turns": _turns(1), "shown": [{"sender": "You", "text": "x"}]}]}
+    file = tmp_path / "Q.chats.json"
+    file.write_text(json.dumps(kept), encoding="utf-8")
+    before = file.read_bytes()
+    h = _Host(path)
+    ui.attach(h)
+    combo = h.chat_widget.chats_combo
+    assert {combo.itemText(i) for i in range(combo.count())} == {"Untitled chat", "New chat"}
+    assert file.read_bytes() == before                   # opening writes nothing
+    h._chats.save()
+    data = json.loads(file.read_text(encoding="utf-8"))
+    assert {c["id"]: c["title"] for c in data["chats"]} == {"a": "", "b": "New chat"}
+
+
+def h_first(app, tmp_path):
+    """What a project with no chat yet shows in the chooser."""
+    from src.ui import chat_sessions_ui as ui
+    h = _Host(tmp_path / "P.writerproj")
+    shown = h.chat_widget.chats_combo.currentText()
+    ui.attach(h)
+    assert h.chat_widget.chats_combo.currentText() == shown
+    return shown

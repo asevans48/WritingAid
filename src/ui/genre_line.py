@@ -141,7 +141,7 @@ class GenreLine(QLabel):
 
     def refresh(self) -> None:
         self._show_purposes()
-        soft = theme.color("text-soft")
+        soft = theme.color("ink_soft")
         words = html.escape(line_text(self._project(), self._genre()))
         if self.cards():
             words += (f" <a href='cards' style='color:{theme.color('link-ink')}'>"

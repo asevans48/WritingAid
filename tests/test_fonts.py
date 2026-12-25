@@ -22,7 +22,7 @@ FONTS = ROOT / "assets" / "fonts"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _run(theme: str, scale: str, code: str):
@@ -251,15 +251,17 @@ print(json.dumps([label.text(), label.font().capitalization().name, QFontInfo(la
 
 
 def test_the_kit_in_light_is_as_it_was(app):
-    from src.ui import theme, ui_kit
+    from src.ui import seen, theme, ui_kit
     from src.ui.styles import COLORS
     header = ui_kit.section_header("This chapter")
-    assert header.styleSheet() == (f"color: {COLORS['ink_faint']}; font-size: 10px; font-weight: bold; "
+    assert header.styleSheet() == (f"color: {COLORS['ink_soft']}; font-size: 10px; font-weight: bold; "
                                    "letter-spacing: 1px; padding: 8px 2px 2px 2px;")
     chip = ui_kit.status_chip("3 active", "success")
     colour = ui_kit.colour_for("success")
+    words = seen.read(colour, "card")                   # LF.8b: the green's own darker step, 4.5 to 1
+    assert words != colour and theme.contrast(words, "#ffffff") >= 4.5
     assert chip.styleSheet() == (
-        f"QLabel {{ color: {colour}; border: 1px solid {colour}; border-radius: 8px;"
+        f"QLabel {{ color: {words}; border: 1px solid {colour}; border-radius: 8px;"
         " padding: 1px 7px; font-size: 10px; font-weight: bold; }")
     section = ui_kit.CollapsibleSection("Next fixes", "next_fixes")
     assert " font-weight: bold; font-size: 11px;" in section.header.styleSheet()

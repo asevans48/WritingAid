@@ -258,18 +258,32 @@ def test_the_pages_have_the_papers_shape_and_the_count_is_honest(app, window):  
         assert ink > 20, key                                          # words, on the sheet
 
 
-def test_words_are_never_under_nine_px_and_the_sheet_scrolls_sideways(app, window):  # noqa: F811
+def test_the_margins_go_first_and_every_line_can_be_reached(app, window):  # noqa: F811
+    """LF.3: the margins go before the lines. LF.8b: the words are never under
+    10 px, so a panel too narrow for a line starts at the line and says, with
+    a bar, that there is more of it to the right."""
     sheet = _long(app, _ce(window)).sheet
     for width in (280, 340, 420, 700, 1400):
         sheet.setFixedWidth(width)
         _settle(app)
-        assert sheet._scale * 12 >= 9 - 1e-6
-        wider = sheet._sheet().width() + 2 * preview_sheet.PAD - sheet.viewport().width()
+        room = sheet.viewport().width()
+        lines = 468 * sheet._scale                                    # a line, edge to edge
+        assert sheet._scale * 12 >= preview_sheet.LEAST_PX - 1e-6     # never too small to read
         side = sheet.horizontalScrollBar()
+        wider = sheet._sheet().width() + 2 * preview_sheet.PAD - room
         assert side.maximum() == max(0, round(wider))
-        assert side.value() <= round(preview_sheet.PAD + 72 * sheet._scale)     # each line's start is in
-        if sheet.viewport().width() > 468 * sheet._scale + 8:
-            assert side.value() == side.maximum() // 2                # only the margins are cut
+        start = preview_sheet.PAD + 72 * sheet._scale - side.value()
+        assert start >= 0                                             # each line begins in sight
+        if lines > room:
+            assert width < 420 and side.isVisible()                   # and says it goes on
+            at = side.value()
+            side.setValue(side.maximum())
+            assert preview_sheet.PAD + 72 * sheet._scale - side.value() + lines <= room + 1
+            side.setValue(at)                                         # back, as the writer would
+        else:
+            assert not side.isVisible()                               # nothing asks to be scrolled to
+            assert start + lines <= room + 1
+            assert abs(side.value() - side.maximum() / 2) <= 1        # the two margins are cut alike
 
 
 def test_text_can_be_selected_and_copied(app, window):  # noqa: F811

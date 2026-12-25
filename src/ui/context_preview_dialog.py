@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 def show_context_preview(parent,
@@ -156,7 +157,7 @@ def build_context_preview(parent,
                    + len(research_brief or ""))
     footer = QHBoxLayout()
     size_label = QLabel(
-        f"<span style='color:{COLORS['ink_faint']};font-size:11px;'>"
+        f"<span style='color:{COLORS['ink_soft']};font-size:11px;'>"
         f"Total payload: <b>{total_chars:,}</b> chars across all "
         f"tabs.</span>")
     footer.addWidget(size_label)
@@ -168,7 +169,7 @@ def build_context_preview(parent,
         f" border: 1px solid {COLORS['border_strong']}; border-radius: 4px; "
         f" background: {T['card']}; color: {T['text-body-strong']}; }}"
         f"QPushButton:hover {{ border-color: {COLORS['primary']}; "
-        f" color: {T['primary-text']}; }}")
+        f" color: {word_ink('primary-text')}; }}")
 
     def _copy_current_tab():
         current = tabs.currentWidget()

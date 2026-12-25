@@ -21,7 +21,7 @@ from src.ui import store_notice
 
 @pytest.fixture
 def app():
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

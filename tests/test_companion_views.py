@@ -197,7 +197,7 @@ def test_six_results_newest_open_two_folded_three_behind_earlier(app, tmp_path):
         assert cards[1].summary.text() == "Mara: anger"
         earlier = panel.tests_cards_box.findChild(QLabel, "testsEarlier")
         assert earlier is not None and "Earlier (3) ▸" in earlier.text()
-        assert panel.views.bar.tabText(2) == "Results (6)"  # D.19: the view is called Results
+        assert panel.views.bar.tabText(2) == "Reports (6)"  # LF.5: the view is called Reports
         # A click opens an older one; Earlier opens the rest (folded).
         cards[1]._toggle()
         cards = _cards(panel)
@@ -210,7 +210,7 @@ def test_six_results_newest_open_two_folded_three_behind_earlier(app, tmp_path):
         cards[0].link("dismiss")
         assert len(panel._tests) == 5 and len(_cards(panel)) == 5
         assert rs.load(p).get(ct.KEY) == stored
-        assert panel.views.bar.tabText(2) == "Results (5)"  # D.19
+        assert panel.views.bar.tabText(2) == "Reports (5)"  # LF.5
     finally:
         ed.close()
 
@@ -281,8 +281,8 @@ def test_the_three_views_hold_the_sections_of_their_group(app, tmp_path):
         panel = ed.companion.panel
         views = panel.views
         bar = views.bar
-        assert [bar.tabText(i) for i in range(3)] == ["This chapter", "Whole book", "Results"]  # D.19
-        assert not bar.isTabEnabled(2) and "Run a test from Write ▸ Tests" in bar.tabToolTip(2)
+        assert [bar.tabText(i) for i in range(3)] == ["This chapter", "Whole book", "Reports"]  # LF.5
+        assert not bar.isTabEnabled(2) and "More reports ▾" in bar.tabToolTip(2)
         assert views.current() == cv.CHAPTER
         chapter, book, tests = views.pages
         for key in ("left_off", "notes", "fixes", "overdescribed", "reader"):
@@ -352,7 +352,7 @@ def test_feedbacks_open_in_the_companion_goes_to_this_chapter(app, tmp_path):
         ed.close()
 
 
-def test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons(app, tmp_path):
+def test_the_harness_counts_the_sections_that_hold_something_and_no_more_buttons(app, tmp_path):
     import json
     import screen_harness as h
     p = _project(tmp_path)
@@ -365,13 +365,19 @@ def test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons(
                            / "screens_baseline.json").read_text())["screens"]["companion"]
         c = h.count_widget(panel)
         assert c["inner_tabs"] == 3 == base["inner_tabs"]
-        assert c["sections"] == 7 == base["sections"]
-        assert c["buttons"] <= base["buttons"] == 15
+        # LF.5: all seven are built; one with nothing in it is not drawn.
+        assert len(panel.sections) == 7 and base["sections"] == 5       # LF.10: the drawn ones
+        empty = {k for k in ("notes", "overdescribed", "reader") if panel.sections[k].isHidden()}
+        assert {"notes", "reader"} <= empty and c["sections"] == 7 - len(empty)
+        assert c["buttons"] <= base["buttons"] == 9
+        assert c["sections"] <= base["sections"] and c["menu_items"] == base["menu_items"] == 27
         from src.ai.companion import Note
         panel.set_notes([Note("pov", "A slip", 0, "w")])
         panel.notes_list.setCurrentRow(0)
-        panel.sections["reader"].set_open(True)                         # E.4b: empty, so shut
-        assert h.count_widget(panel)["buttons"] == 15                   # with a note, as before
+        now = h.count_widget(panel)
+        assert now["sections"] == c["sections"] + 1                     # the notes are drawn
+        assert c["buttons"] < now["buttons"] < 15                       # with their own buttons, and
+        #                                                                 fewer than before LF.5
         assert panel.views.current() == 0                               # counting put it back
     finally:
         ed.close()
@@ -379,17 +385,17 @@ def test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons(
 
 # ── 5. One name: Companion ──────────────────────────────────────────────
 
-def test_the_ribbon_button_is_called_companion_and_nothing_says_details(app, tmp_path):
+def test_the_ribbon_button_is_called_feedback_and_nothing_says_details(app, tmp_path):
     from PyQt6.QtWidgets import QAbstractButton, QLabel
     from src.ui import tests_tab
     p = _project(tmp_path)
     ed = _editor(app, p)
     try:
         btn = ed.write_ribbon.details_btn
-        assert btn.text() == "Companion" and btn.objectName() == "writeRibbonDetails"
+        assert btn.text() == "Feedback" and btn.objectName() == "writeRibbonDetails"
         assert ed.findChild(type(btn), "writeRibbonDetails") is btn       # its old name
-        assert tests_tab.TIPS["emotion"][1].endswith("in the Companion; your text is not "
-                                                     "changed.")
+        assert tests_tab.TIPS["emotion"][1].endswith("in Feedback, under Reports; your "
+                                                     "text is not changed.")
         for w in ed.findChildren((QAbstractButton, QLabel)):
             if not w.isVisibleTo(ed):
                 continue

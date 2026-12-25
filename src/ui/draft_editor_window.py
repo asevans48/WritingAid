@@ -171,7 +171,7 @@ class DraftEditorPanel(QWidget):
         meta_row.addWidget(self.chapter_title_label)
         meta_row.addStretch()
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         meta_row.addWidget(self.status_label)
         outer.addLayout(meta_row)
 
@@ -204,7 +204,7 @@ class DraftEditorPanel(QWidget):
         top_bar.addWidget(self.draft_combo)
 
         self.draft_info_label = QLabel("")
-        self.draft_info_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic;")
+        self.draft_info_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-style: italic;")
         top_bar.addWidget(self.draft_info_label)
         top_bar.addStretch()
 
@@ -267,7 +267,7 @@ class DraftEditorPanel(QWidget):
 
         status_row = QHBoxLayout()
         self.status_label = QLabel("Ready")
-        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         status_row.addWidget(self.status_label)
         status_row.addStretch()
         ed_layout.addLayout(status_row)

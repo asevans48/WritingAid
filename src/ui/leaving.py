@@ -49,7 +49,8 @@ def not_kept(mw: Any) -> List[str]:
 def for_checkpoints(mw: Any) -> bool:
     """Before the checkpoints open: everything in the window is on disk, or
     the writer has said to go on without it."""
-    from src.ui import project_screens
+    from src.ui import deleted_erasing, project_screens
+    deleted_erasing.stop(mw)                      # LF.26: nothing goes while a copy is made or put back
     missed = project_screens.finish(mw)
     try:
         mw._collect_project_data()

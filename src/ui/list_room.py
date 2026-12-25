@@ -83,7 +83,7 @@ def settle(main_window: Any, opened: Optional[str] = None) -> None:
                     from src.ui import list_strip
                     list_strip.set_open(me, False)
                     return
-                side.hide_chat()
+                side.hide_chat(for_room=True)   # LF.12: not closed by the writer
         from src.ui.soon import soon
         soon(lambda: _share(mw), mw, splitter)   # once the splitter has laid them out
     except Exception as e:                       # both stay: nothing is lost

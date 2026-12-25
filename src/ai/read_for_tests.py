@@ -44,7 +44,7 @@ SCENE_KINDS = (ct.TONE, ct.PACE, ct.SETUPS)
 KINDS = CHAPTER_KINDS + SCENE_KINDS
 #: Book readings kept per chapter (all models together), the oldest first to go.
 MAX_BOOK_PER_CHAPTER = 60
-NAME = "Read for the Tests tab"                 # the job's name (status line, notices)
+NAME = "Read for the tests in Feedback"                 # the job's name (status line, notices)
 
 
 # ── What a chapter is read for ─────────────────────────────────────────

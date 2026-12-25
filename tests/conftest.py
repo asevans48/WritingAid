@@ -8,6 +8,20 @@ from pathlib import Path
 import pytest
 
 
+def _a_home_of_its_own() -> None:
+    """LF.29: first of all, before anything of the app is imported. Every
+    process of a run was given the same scratch home (``tests/own_home.py``)."""
+    import sys
+    root = str(Path(__file__).resolve().parent.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from tests import own_home
+    own_home.take()
+
+
+_a_home_of_its_own()
+
+
 def _keep_qsettings_out_of_the_writers_preferences() -> None:
     """On macOS a ``QSettings("WritingAid", "…")`` is a plist in the real
     ``~/Library/Preferences`` whatever HOME says, so tests were changing the
@@ -259,12 +273,28 @@ def _close_windows(every: bool) -> None:
         app.sendPostedEvents(window, later)
 
 
+@pytest.fixture(autouse=True, scope="session")
+def _one_application():
+    """LF.15: made before the first test and never let go, as in the app
+    (``tests/one_app.py``). The tests made and ended one for each file or
+    test. Where one was last held in a ring, Python might let it go in a
+    thread (a stand-in server's), and PyQt then asks Qt to delete it later:
+    the next test to run such deletions was left with no application, and
+    its worker ended (24 Dec, two tests)."""
+    from tests import one_app
+    return one_app.one_app()
+
+
 @pytest.fixture(autouse=True, scope="module")
 def _no_window_outlives_its_file():
     """Shared, so set up before the file's own fixtures and put away after
-    them: none can still want a window."""
+    them: none can still want a window. Then the application's look (sheet,
+    font, colours) is taken off, which used to go with the application."""
     yield
     _close_windows(every=True)
+    from tests import one_app
+    one_app.finish_deleting()
+    one_app.as_made()
 
 
 @pytest.fixture(autouse=True)
@@ -272,6 +302,19 @@ def _windows_let_go_are_closed():
     """After the test file's own fixtures have put their windows away."""
     yield
     _close_windows(every=False)
+
+
+@pytest.fixture(autouse=True)
+def _panel_width_forgotten():
+    """LF.13: the app remembers the width the panel was dragged to. A test
+    starts as an app whose panel was never dragged. ``QSettings`` is taken
+    before the test: one that puts a broken one in its place still has it
+    there when this clears up (LF.14)."""
+    from PyQt6.QtCore import QSettings
+    yield
+    import sys
+    if "src.ui.panel_width" in sys.modules:
+        QSettings("WritingAid", "WindowGeometry").remove("write_panel")
 
 
 @pytest.fixture(autouse=True)
@@ -403,15 +446,11 @@ def _drop_deleted_tasks() -> None:
 
 @pytest.fixture(autouse=True)
 def _no_deleted_background_tasks():
-    """Some fixtures make the QApplication as a local
-    (``QApplication.instance() or QApplication([])``) and drop it at
-    teardown. When such a file runs first, the application is destroyed
-    after each test, and with it any finished background Task still held in
-    ``background._RUNNING`` (its "finished, let go" message never
-    delivered, as no events ran). A later test that waits on ``_RUNNING``
-    then failed with "wrapped C/C++ object of type Task has been deleted".
-    The app keeps one QApplication for its whole life, so this happens only
-    in tests: forget such tasks before and after every test."""
+    """A finished background Task is held in ``background._RUNNING`` until
+    its "finished, let go" message is delivered, which needs events to run.
+    A test that ran none, and whose Task went with its owner, left a later
+    test that waits on ``_RUNNING`` with "wrapped C/C++ object of type Task
+    has been deleted": forget such tasks before and after every test."""
     _drop_deleted_tasks()
     yield
     _drop_deleted_tasks()

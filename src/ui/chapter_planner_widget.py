@@ -13,9 +13,13 @@ import threading
 import uuid
 
 from src.ui.styles import SYSTEM_FONT, T  # N.7: the Chapter Arc's tokens
-from src.ui.ui_kit import ARC_COLOURS, PALETTE, PRIMARY_BUTTON, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
+from src.ui.ui_kit import ARC_COLOURS, PALETTE, compact_button, plain_look, text_style  # shared parts (U.1, D.8)
 from src.ui import notify  # D.9: messages that need no click
+from src.ui import seen  # LF.8b: what is drawn can be read
 from src.ui import planner_deletes  # D.14: a question before each delete
+from src.ui import fonts
+from src.ui import planner_fit  # LF.3: it fits the panel at its narrowest
+from src.ui import planner_plain  # LF.7: the Events tab, More ▾ and Ask about this plan
 from src.ui import planner_outline  # D.17: the chapter outline's beats are the Events list
 from src.ui.theme import color as _tc, qcolor as _tq
 
@@ -180,9 +184,7 @@ class TodoItemWidget(QWidget):
         self.checkbox = QCheckBox()
         self.checkbox.setChecked(completed)
         self.checkbox.setStyleSheet(
-            "QCheckBox::indicator { width: 16px; height: 16px; border-radius: 3px; }"
-            f" QCheckBox::indicator:unchecked {{ border: 2px solid {PALETTE['ink_disabled']}; background-color: {PALETTE['surface']}; }}"
-            f" QCheckBox::indicator:checked {{ border: 2px solid {ARC_COLOURS['rising']}; background-color: {ARC_COLOURS['rising']}; }}")
+            seen.tick(16))   # LF.8b
         self.checkbox.stateChanged.connect(self._on_changed)
         layout.addWidget(self.checkbox)
 
@@ -190,7 +192,7 @@ class TodoItemWidget(QWidget):
         self.priority_combo = QComboBox()
         self.priority_combo.addItems(["low", "normal", "high"])
         self.priority_combo.setCurrentText(priority)
-        self.priority_combo.setMaximumWidth(65)
+        self.priority_combo.setMaximumWidth(80)   # LF.3: "normal" is whole
         self.priority_combo.setStyleSheet("font-size: 10px;")
         self.priority_combo.currentTextChanged.connect(self._on_changed)
         layout.addWidget(self.priority_combo)
@@ -198,6 +200,7 @@ class TodoItemWidget(QWidget):
         # Text
         self.text_edit = QLineEdit(text)
         self.text_edit.setPlaceholderText("Enter task...")
+        planner_fit.from_the_start(self.text_edit)   # LF.3
         self.text_edit.setStyleSheet("font-size: 11px;")
         self.text_edit.textChanged.connect(self._on_changed)
         layout.addWidget(self.text_edit)
@@ -222,7 +225,7 @@ class TodoItemWidget(QWidget):
     def _update_style(self):
         base_style = "font-size: 11px; "
         if self.checkbox.isChecked():
-            self.text_edit.setStyleSheet(base_style + f"text-decoration: line-through; color: {PALETTE['ink_disabled']};")
+            self.text_edit.setStyleSheet(base_style + f"text-decoration: line-through; color: {seen.read('ink_disabled', 'field')};")
         else:
             priority = self.priority_combo.currentText()
             if priority == "high":
@@ -355,8 +358,8 @@ class StoryEventWidget(QWidget):
         ai_btn.setMinimumWidth(24)
         ai_btn.setMaximumWidth(28)
         ai_btn.setToolTip(
-            "Ask Chat to help with this beat "
-            "(opens outline mode focused on this beat).")
+            "Ask Chat to help with this event "
+            "(opens Chat at Drafting, on this event).")
         ai_btn.setStyleSheet("QPushButton { font-size: 12px; padding: 2px; border: none; background: transparent; }"
                              f" QPushButton:hover {{ background-color: {PALETTE['violet_tint']}; border-radius: 3px; }}")
         compact_button(ai_btn)  # narrow: show its symbol
@@ -445,7 +448,7 @@ class StoryEventWidget(QWidget):
         base_style = (f"QLineEdit {{ border: 1px solid {PALETTE['border']}; border-radius: 4px; padding: 4px 8px; }}"
                       f" QLineEdit:hover, QLineEdit:focus {{ border-color: {PALETTE['primary']}; }}")
         if self.checkbox.isChecked():
-            self.text_edit.setStyleSheet(base_style + f"QLineEdit {{ text-decoration: line-through; color: {PALETTE['ink_disabled']}; }}")
+            self.text_edit.setStyleSheet(base_style + f"QLineEdit {{ text-decoration: line-through; color: {seen.read('ink_disabled', 'field')}; }}")
             self.order_label.setStyleSheet(text_style("ink_disabled", bold=True))
         else:
             stage = self.stage_combo.currentData()
@@ -594,7 +597,7 @@ class ChapterArcWidget(QWidget):
         )
 
         # Draw arc line
-        pen = QPen(QColor(T["arc-line"]), 3)
+        pen = QPen(QColor(seen.read("arc-line", "surface_soft", least=seen.MARK)), 3)
         painter.setPen(pen)
         painter.drawPath(path)
 
@@ -606,9 +609,9 @@ class ChapterArcWidget(QWidget):
         painter.fillPath(fill_path, QBrush(QColor(T["arc-fill"])))
 
         # Draw stage labels - abbreviated for compact display
-        painter.setPen(QPen(QColor(PALETTE["ink_disabled"])))
+        painter.setPen(QPen(QColor(seen.read("ink_disabled", "surface_soft"))))
         font = painter.font()
-        font.setPointSize(7)  # Smaller font for small screens
+        font.setPixelSize(fonts.px("chip"))  # LF.8b: the type scale's smallest
         painter.setFont(font)
 
         labels = [
@@ -656,20 +659,20 @@ class ChapterArcWidget(QWidget):
                 y = (1 - t) * (1 - t) * p0y + 2 * (1 - t) * t * p1y + t * t * p2y
 
             # Draw marker
-            color = stage_colors.get(stage, QColor(PALETTE["primary"]))
+            color, on_it = (QColor(c) for c in seen.disc(stage_colors.get(stage, QColor(PALETTE["primary"])).name()))
             if completed:
                 color = QColor(PALETTE["ink_disabled"])
 
             painter.setPen(QPen(color.darker(120), 2))
             painter.setBrush(QBrush(color if not completed else QColor(PALETTE["border_strong"])))
 
-            radius = 7 if not completed else 5  # Slightly smaller for compact arc
+            radius = 7                          # LF.8b: its number fits
             painter.drawEllipse(QPointF(x, y), radius, radius)
 
             # Draw event number
             order = event.get('order', 0)
-            painter.setPen(QPen(QColor(_tc("on-primary") if not completed else PALETTE["ink_faint"])))
-            font.setPointSize(6)  # Smaller font for compact markers
+            painter.setPen(QPen(on_it if not completed else QColor(PALETTE["ink"])))
+            font.setPixelSize(fonts.px("chip"))
             font.setBold(True)
             painter.setFont(font)
             painter.drawText(int(x - 8), int(y - 8), 16, 16,
@@ -704,7 +707,7 @@ class ChapterPlannerWidget(QWidget):
     # so the receiver can route to outline-mode chat with focused
     # beat context.
     beat_ai_help_requested = pyqtSignal(str, str, str, str)
-    # Emitted when the user clicks "Clear Plot Arc" and confirms.
+    # Emitted when the user clicks "Clear all events…" and confirms.
     # The receiver (MainWindow) is responsible for wiping the
     # current chapter's planning.events + planning.outline AND
     # blanking the AI-Assistant outline panel — the planner widget
@@ -745,14 +748,9 @@ class ChapterPlannerWidget(QWidget):
         upper_layout.setContentsMargins(0, 0, 0, 0)
         upper_layout.setSpacing(4)
 
-        # Header
-        header = QLabel("Chapter Planning")
-        header.setStyleSheet(text_style("ink", 14, extra="font-weight: 600; padding: 4px;"))
-        upper_layout.addWidget(header)
-
         # Info label
         info_label = self.info_label = QLabel("Plan your chapter here. Planning data is NOT exported with your manuscript.")
-        info_label.setStyleSheet(text_style("ink_faint", 11, italic=True, extra="padding: 2px;"))
+        info_label.setStyleSheet(text_style("ink_soft", 11, italic=True, extra="padding: 2px;"))
         info_label.setWordWrap(True)
         upper_layout.addWidget(info_label)
 
@@ -761,110 +759,11 @@ class ChapterPlannerWidget(QWidget):
         self.tab_widget.setDocumentMode(True)
 
         # === TAB 1: Events (Story Arc) ===
-        events_tab = QWidget()
-        events_layout = QVBoxLayout(events_tab)
-        events_layout.setSpacing(8)
-
-        # Arc visualization
-        arc_group = QGroupBox("Chapter Arc")
-        arc_group.setStyleSheet("QGroupBox { font-weight: bold; }")
-        arc_layout = QVBoxLayout(arc_group)
-
         self.arc_widget = ChapterArcWidget()
         self.arc_widget.event_clicked.connect(self._on_arc_event_clicked)
-        arc_layout.addWidget(self.arc_widget)
+        self.tab_widget.addTab(planner_plain.events_tab(self, self.arc_widget), "Events")   # LF.7
 
-        events_layout.addWidget(arc_group)
-
-        # Events list
-        events_list_group = QGroupBox("Story Events (in order)")
-        events_list_layout = QVBoxLayout(events_list_group)
-
-        # Events header with add button - compact for small screens
-        events_header = QHBoxLayout()
-        events_header.setSpacing(4)
-        events_label = QLabel("Chapter events:")
-        events_label.setStyleSheet(text_style("ink_faint", 11))
-        events_header.addWidget(events_label)
-        events_header.addStretch()
-
-        add_event_btn = self.add_event_btn = QPushButton("+ Add")
-        add_event_btn.setStyleSheet(plain_qss(pad="2px 6px"))
-        add_event_btn.clicked.connect(lambda: planner_outline.add_clicked(self))   # D.17: a beat
-        events_header.addWidget(add_event_btn)
-
-        events_list_layout.addLayout(events_header)
-
-        # Scroll area for events
-        events_scroll = QScrollArea()
-        events_scroll.setWidgetResizable(True)
-        events_scroll.setFrameShape(QFrame.Shape.NoFrame)
-        events_scroll.setMinimumHeight(150)
-
-        self.events_container = QWidget()
-        self.events_list_layout = QVBoxLayout(self.events_container)
-        self.events_list_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        self.events_list_layout.setSpacing(2)
-
-        events_scroll.setWidget(self.events_container)
-        events_list_layout.addWidget(events_scroll)
-
-        events_layout.addWidget(events_list_group)
-        planner_outline.install(self, events_header, events_list_layout, events_scroll)   # D.17
-
-        # Quick actions for events - compact buttons for small screens
-        events_actions = QHBoxLayout()
-        events_actions.setSpacing(4)
-
-        self.generate_events_btn = QPushButton("AI Generate")
-        self.generate_events_btn.setToolTip(
-            "Generate story events with AI (from the chapter's prose, "
-            "description or project context). Replaces any existing outline.")
-        self.generate_events_btn.setStyleSheet(plain_qss(pad="3px 6px"))
-        self.generate_events_btn.clicked.connect(self._generate_events)
-        events_actions.addWidget(self.generate_events_btn)
-
-        self.outline_from_text_btn = QPushButton("From Text")
-        self.outline_from_text_btn.setToolTip(
-            "Build this chapter's outline from the chapter text — every beat "
-            "comes from what's actually written, start to finish (or from the "
-            "selected passage, if you've selected text in the editor).\n"
-            "If an outline already exists it is erased first and replaced.")
-        self.outline_from_text_btn.setStyleSheet(plain_qss(pad="3px 6px"))
-        self.outline_from_text_btn.clicked.connect(self._populate_outline_from_text)
-        events_actions.addWidget(self.outline_from_text_btn)
-
-        self.reorder_events_btn = QPushButton("Auto-Order")
-        self.reorder_events_btn.setToolTip("Reorder events by arc position")
-        self.reorder_events_btn.setStyleSheet(plain_qss(pad="3px 6px"))
-        self.reorder_events_btn.clicked.connect(self._reorder_events_by_arc)
-        events_actions.addWidget(self.reorder_events_btn)
-
-        events_actions.addStretch()
-
-        # Clear Plot Arc — destructive: drops every beat AND blanks
-        # the AI-Assistant outline panel for this chapter. Lives at
-        # the right of the row + uses red styling so the user can't
-        # confuse it with the additive "Generate" / "Auto-Order"
-        # actions on the left.
-        self.clear_events_btn = QPushButton("Clear Plot Arc")
-        self.clear_events_btn.setToolTip(
-            "Remove every beat from this chapter's plot arc and "
-            "drop the matching outline. The chapter prose is left "
-            "untouched.")
-        self.clear_events_btn.setStyleSheet(   # destructive: plain, in the error colours
-            f"QPushButton {{ font-size: 11px; padding: 3px 8px; color: {PALETTE['error_ink']}; border: 1px solid {PALETTE['error_border']};"
-            f" border-radius: 3px; background: {PALETTE['error_tint']}; }} QPushButton:hover {{ border-color: {PALETTE['error']}; }}"
-            f" QPushButton:disabled {{ color: {PALETTE['ink_disabled']}; background: transparent; border-color: {PALETTE['border']}; }}")
-        self.clear_events_btn.clicked.connect(
-            self._on_clear_events_clicked)
-        events_actions.addWidget(self.clear_events_btn)
-
-        events_layout.addLayout(events_actions)
-
-        self.tab_widget.addTab(events_tab, "Events")
-
-        # === TAB 2: Description ===
+        # === TAB 2: About ===
         description_tab = QWidget()
         description_layout = QVBoxLayout(description_tab)
         description_layout.setSpacing(4)
@@ -883,7 +782,7 @@ class ChapterPlannerWidget(QWidget):
         description_layout.addWidget(self.description_editor)
 
         # POV and Timeline - compact layout
-        meta_layout = QHBoxLayout()
+        meta_layout = planner_fit.Row()
         meta_layout.setSpacing(4)
 
         pov_label = QLabel("POV:")
@@ -907,7 +806,7 @@ class ChapterPlannerWidget(QWidget):
         description_layout.addLayout(meta_layout)
 
         # Characters and Locations - compact layout
-        chars_locs_layout = QHBoxLayout()
+        chars_locs_layout = planner_fit.Row()
         chars_locs_layout.setSpacing(4)
 
         chars_group = QGroupBox("Characters")
@@ -964,7 +863,7 @@ class ChapterPlannerWidget(QWidget):
         style_layout.setSpacing(4)
 
         # Tone and Voice row
-        tone_voice_layout = QHBoxLayout()
+        tone_voice_layout = planner_fit.Row()
         tone_voice_layout.setSpacing(4)
 
         tone_label = QLabel("Tone:")
@@ -990,7 +889,7 @@ class ChapterPlannerWidget(QWidget):
         style_layout.addLayout(tone_voice_layout)
 
         # Style and Pacing row
-        style_pacing_layout = QHBoxLayout()
+        style_pacing_layout = planner_fit.Row()
         style_pacing_layout.setSpacing(4)
 
         prose_label = QLabel("Style:")
@@ -1018,9 +917,9 @@ class ChapterPlannerWidget(QWidget):
         description_layout.addWidget(style_group)
         description_layout.addStretch()
 
-        self.tab_widget.addTab(description_tab, "Description")
+        self.tab_widget.addTab(description_tab, "About")
 
-        # === TAB 3: Todo List ===
+        # === TAB 3: To do ===
         todo_tab = QWidget()
         todo_layout = QVBoxLayout(todo_tab)
         todo_layout.setSpacing(4)
@@ -1032,7 +931,7 @@ class ChapterPlannerWidget(QWidget):
         todo_header.addWidget(todo_label)
 
         add_todo_btn = QPushButton("+ Add")
-        add_todo_btn.setStyleSheet(plain_qss(pad="2px 6px"))
+        add_todo_btn.setStyleSheet(plain_look(pad="2px 6px"))
         add_todo_btn.clicked.connect(lambda: self._add_todo_item())
         todo_header.addWidget(add_todo_btn)
 
@@ -1052,7 +951,7 @@ class ChapterPlannerWidget(QWidget):
         scroll.setWidget(self.todo_container)
         todo_layout.addWidget(scroll)
 
-        self.tab_widget.addTab(todo_tab, "Todo List")
+        self.tab_widget.addTab(todo_tab, "To do")
 
         # === TAB 4: Notes (organized by subject, collapsible) ===
         notes_tab = QWidget()
@@ -1061,7 +960,7 @@ class ChapterPlannerWidget(QWidget):
         notes_layout.setContentsMargins(2, 4, 2, 2)
 
         # Top toolbar: subject selector + add/remove buttons
-        toolbar = QHBoxLayout()
+        toolbar = planner_fit.Row()
         toolbar.setSpacing(4)
 
         toolbar.addWidget(QLabel("Subject:"))
@@ -1104,7 +1003,7 @@ class ChapterPlannerWidget(QWidget):
 
         self.add_note_btn = QPushButton("+ Note")
         self.add_note_btn.setFixedHeight(24)
-        self.add_note_btn.setStyleSheet(plain_qss(pad="2px 8px"))
+        self.add_note_btn.setStyleSheet(plain_look(pad="2px 8px"))
         self.add_note_btn.clicked.connect(self._add_note_entry)
         toolbar.addWidget(self.add_note_btn)
 
@@ -1145,7 +1044,7 @@ class ChapterPlannerWidget(QWidget):
 
         add_subplot_btn = QPushButton("+ Subplot")
         add_subplot_btn.setFixedHeight(24)
-        add_subplot_btn.setStyleSheet(plain_qss(pad="2px 8px"))
+        add_subplot_btn.setStyleSheet(plain_look(pad="2px 8px"))
         add_subplot_btn.clicked.connect(self._add_subplot_note)
         subplots_header.addWidget(add_subplot_btn)
 
@@ -1170,6 +1069,7 @@ class ChapterPlannerWidget(QWidget):
         self.tab_widget.addTab(subplots_tab, "Subplots")
 
         upper_layout.addWidget(self.tab_widget)
+        planner_plain.own_heights(self.tab_widget)   # LF.7
 
         # Wrap upper portion in a scroll area so it scrolls when AI panel is expanded
         upper_scroll = QScrollArea()
@@ -1179,52 +1079,30 @@ class ChapterPlannerWidget(QWidget):
         upper_scroll.setStyleSheet("QScrollArea { border: none; background: transparent; }")
         layout.addWidget(upper_scroll, 1)  # stretch factor 1 — takes remaining space
 
-        # === COLLAPSIBLE AI ASSISTANT PANEL ===
-        self.ai_panel = QFrame()
-        self.ai_panel.setStyleSheet(f"QFrame#ai_panel {{ border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;"
-                                    f" background-color: {PALETTE['surface_soft']}; }}")
-        self.ai_panel.setObjectName("ai_panel")
-        ai_panel_layout = QVBoxLayout(self.ai_panel)
-        ai_panel_layout.setContentsMargins(4, 4, 4, 4)
-        ai_panel_layout.setSpacing(4)
-
-        # Collapsible header bar
+        # === The Planner's own conversation, a section at the foot (LF.7) ===
+        ai_content_layout = planner_plain.ask_section(self).body_layout
+        self.ai_content = self.ai_panel.body
         ai_header = QHBoxLayout()
         ai_header.setSpacing(4)
-
-        self.ai_toggle_btn = QPushButton("🤖 Ask about the plan ▶")   # D.17: not the sidebar's Chat
-        self.ai_toggle_btn.setStyleSheet(plain_qss(pad="4px 8px", bold=True) + "QPushButton { text-align: left; }")
-        self.ai_toggle_btn.clicked.connect(self._toggle_ai_panel)
-        from src.ui import planner_main_button; planner_main_button.install(self)   # the one coloured button (D.8)
-        ai_header.addWidget(self.ai_toggle_btn)
-        ai_header.addStretch()
 
         # Clear button — wipes the visible chat history AND the
         # tracked _ai_history list (so the model isn't fed
         # already-discarded turns next time). Doesn't touch the
         # chapter's actual planning data; only the conversation.
         self.clear_chat_btn = QPushButton("🗑 Clear")
-        self.clear_chat_btn.setStyleSheet(plain_qss(pad="4px 11px"))
+        self.clear_chat_btn.setStyleSheet(plain_look(pad="4px 11px"))
         self.clear_chat_btn.setToolTip(
             "Clear the AI chat history (transcript + tracked "
             "context). Your planning data is unaffected.")
         self.clear_chat_btn.clicked.connect(
             self._clear_ai_conversation)
-        ai_header.addWidget(self.clear_chat_btn)
-        planner_outline.fold_clear(self)   # D.17: shown with the conversation it clears
-        ai_panel_layout.addLayout(ai_header)
-
-        # Collapsible content container
-        self.ai_content = QWidget()
-        ai_content_layout = QVBoxLayout(self.ai_content)
-        ai_content_layout.setContentsMargins(0, 4, 0, 0)
-        ai_content_layout.setSpacing(4)
-
         # Model info label - model is now configured in Settings
         info_label = QLabel("💡 Using model from Settings > Model Configuration")
-        info_label.setStyleSheet(text_style("ink_faint", 10, extra=f"padding: 4px; background-color: {PALETTE['info_tint']}; border-radius: 4px;"))
+        info_label.setStyleSheet(text_style("ink_soft", 10, extra=f"padding: 4px; background-color: {PALETTE['info_tint']}; border-radius: 4px;"))
         info_label.setWordWrap(True)
-        ai_content_layout.addWidget(info_label)
+        ai_header.addWidget(info_label, 1)
+        ai_header.addWidget(self.clear_chat_btn)
+        ai_content_layout.addLayout(ai_header)
 
         # Chat history
         self.chat_history = QTextEdit()
@@ -1260,7 +1138,7 @@ class ChapterPlannerWidget(QWidget):
         input_layout.addWidget(self.chat_input)
 
         self.send_btn = QPushButton("Send")
-        self.send_btn.setStyleSheet(plain_qss())
+        self.send_btn.setStyleSheet(plain_look())
         self.send_btn.clicked.connect(self._send_chat_message)
         input_layout.addWidget(self.send_btn)
 
@@ -1274,28 +1152,8 @@ class ChapterPlannerWidget(QWidget):
         self.progress_bar.setMaximumHeight(8)
         ai_content_layout.addWidget(self.progress_bar)
 
-        ai_panel_layout.addWidget(self.ai_content)
-
-        # Start collapsed
-        self.ai_content.setVisible(False)
-        self._ai_expanded = False
-
         layout.addWidget(self.ai_panel)
-
-        # Consistency check section at bottom - compact for small screens
-        check_frame = QFrame()
-        check_frame.setStyleSheet(f"background-color: {PALETTE['warning_tint']}; border-radius: 3px;")
-        check_layout = QHBoxLayout(check_frame)
-        check_layout.setContentsMargins(6, 3, 6, 3)
-
-        self.check_plan_btn = QPushButton("Check vs Chapter")
-        self.check_plan_btn.setToolTip("Verify if chapter content follows the plan")
-        self.check_plan_btn.clicked.connect(self._check_plan_consistency)
-        self.check_plan_btn.setStyleSheet(plain_qss())
-        check_layout.addWidget(self.check_plan_btn)
-
-        check_layout.addStretch()
-        layout.addWidget(check_frame)
+        planner_fit.install(self)   # LF.3
 
     def _on_plan_changed(self):
         """Handle any planning content change."""
@@ -1485,7 +1343,7 @@ class ChapterPlannerWidget(QWidget):
 
         toggle_btn = QPushButton("\u25b6" if collapsed else "\u25bc")
         toggle_btn.setFixedSize(18, 18)
-        toggle_btn.setStyleSheet(text_style("ink_faint", 9, extra="border: none; padding: 0;"))
+        toggle_btn.setStyleSheet(text_style("ink_soft", 9, extra="border: none; padding: 0;"))
         compact_button(toggle_btn)  # narrow: show its symbol
         toggle_btn.setToolTip("Collapse/expand")
         toggle_btn.setAttribute(wa_no_activate)
@@ -1497,7 +1355,7 @@ class ChapterPlannerWidget(QWidget):
         title_edit.setPlaceholderText("Note title...")
         title_edit.setStyleSheet(
             f"font-weight: 600; font-size: 11px; color: {PALETTE['ink_soft']}; background: transparent;"
-            "border: none; padding: 0px 2px;"
+            f"border: none; padding: 0px 2px;{seen.placeholder('surface_muted')}"
         )
         title_edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         header_layout.addWidget(title_edit)
@@ -1506,7 +1364,7 @@ class ChapterPlannerWidget(QWidget):
         del_btn.setFixedSize(20, 18)
         del_btn.setToolTip("Remove note")
         del_btn.setAttribute(wa_no_activate)
-        del_btn.setStyleSheet(text_style("ink_disabled", 13, bold=True, extra="border: none; padding: 0;"))
+        del_btn.setStyleSheet(text_style("ink_faint", 13, bold=True, extra="border: none; padding: 0;"))
         compact_button(del_btn)  # narrow: show its symbol
         del_btn.clicked.connect(lambda _, idx=index: self._remove_note_entry(idx))
         header_layout.addWidget(del_btn)
@@ -1650,7 +1508,7 @@ class ChapterPlannerWidget(QWidget):
         title_edit.setPlaceholderText("Subplot name...")
         title_edit.setStyleSheet(
             f"font-weight: 600; font-size: 11px; color: {PALETTE['violet_ink']}; background: transparent;"
-            "border: none; padding: 0px 2px;"
+            f"border: none; padding: 0px 2px;{seen.placeholder('violet_tint')}"
         )
         title_edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         header_layout.addWidget(title_edit)
@@ -1661,14 +1519,14 @@ class ChapterPlannerWidget(QWidget):
         status_combo.addItems(["active", "resolved", "dormant"])
         status_combo.setCurrentText(status)
         status_combo.setFixedWidth(70)
-        status_combo.setStyleSheet(f"font-size: 9px; padding: 0px 2px; border: 1px solid {PALETTE['violet_tint']}; border-radius: 2px;")
+        status_combo.setStyleSheet(f"font-size: 10px; padding: 0px 2px; border: 1px solid {PALETTE['violet_tint']}; border-radius: 2px;")
         header_layout.addWidget(status_combo)
 
         del_btn = QPushButton("\u00d7")
         del_btn.setFixedSize(20, 18)
         del_btn.setToolTip("Remove subplot note")
         del_btn.setAttribute(wa_no_activate)
-        del_btn.setStyleSheet(text_style("violet", 13, bold=True, extra="border: none; padding: 0;"))
+        del_btn.setStyleSheet(text_style("violet_ink", 13, bold=True, extra="border: none; padding: 0;"))
         compact_button(del_btn)  # narrow: show its symbol
         del_btn.clicked.connect(lambda _, idx=index: self._remove_subplot_note(idx))
         header_layout.addWidget(del_btn)
@@ -1722,18 +1580,13 @@ class ChapterPlannerWidget(QWidget):
 
     def _toggle_ai_panel(self):
         """Toggle the Planner's own conversation (Ask about the plan)."""
-        self._ai_expanded = not self._ai_expanded
-        self.ai_content.setVisible(self._ai_expanded)
-        if self._ai_expanded:
-            self.ai_toggle_btn.setText("🤖 Ask about the plan ▼")
-        else:
-            self.ai_toggle_btn.setText("🤖 Ask about the plan ▶")
-        planner_outline.fold_clear(self)   # D.17
+        self.ai_panel.set_open(not self._ai_expanded)
 
     def _update_arc_widget(self):
         """Update the arc visualization with current events."""
         events = [widget.get_data() for widget in self._event_widgets]
         self.arc_widget.set_events(events)
+        planner_plain.arc_follows(self)   # LF.7
 
     def add_event_from_external(
         self,
@@ -1901,14 +1754,12 @@ class ChapterPlannerWidget(QWidget):
         if not self._event_widgets:
             notify.empty(
                 self, "Nothing to clear",
-                "This chapter has no plot arc beats yet.")
+                "This chapter has no events yet.")
             return
         reply = QMessageBox.question(
-            self, "Clear plot arc?",
-            "Remove every beat from this chapter's plot arc and "
-            "drop the matching outline?\n\n"
-            "The chapter's prose stays untouched. This can't be "
-            "undone — re-generate or rebuild beats afterwards.",
+            self, "Clear all events?",
+            "Take every event out of this chapter's plan?\n\n"
+            "The chapter's text is not changed. This can't be undone.",
             QMessageBox.StandardButton.Yes
             | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No)
@@ -2423,13 +2274,14 @@ class ChapterPlannerWidget(QWidget):
 
         cursor = self.chat_history.textCursor()
         cursor.movePosition(QTextCursor.MoveOperation.End)
+        start = cursor.position()
 
         if role == "assistant":
             # Convert markdown to HTML for AI responses
             html_content = self._markdown_to_html(message)
             cursor.insertHtml(
                 f'<div style="margin: 6px 0;">'
-                f'<b style="color: {PALETTE["success_ink"]};">AI:</b>'
+                f'<b style="color: {seen.read("success_ink", "surface_soft")};">AI:</b>'
                 f'<div style="color: {PALETTE["ink"]}; margin-top: 4px;">{html_content}</div>'
                 f'</div>'
             )
@@ -2447,6 +2299,7 @@ class ChapterPlannerWidget(QWidget):
         self.chat_history.setTextCursor(cursor)
         self.chat_history.ensureCursorVisible()
 
+        planner_plain.show_ask(self, start)   # LF.7: what a button writes here is seen
         print(f"[ChapterPlanner] _append_to_chat completed")
 
     def _markdown_to_html(self, text: str) -> str:
@@ -2490,7 +2343,7 @@ class ChapterPlannerWidget(QWidget):
                     in_list = False
                 title = html_mod.escape(stripped[4:])
                 html_lines.append(
-                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 11px; '
+                    f'<div style="color: {T["accent-ink"]}; font-weight: bold; font-size: 11px; '
                     f'margin-top: 8px; margin-bottom: 2px;">{title}</div>')
                 continue
             if stripped.startswith('## '):
@@ -2499,7 +2352,7 @@ class ChapterPlannerWidget(QWidget):
                     in_list = False
                 title = html_mod.escape(stripped[3:])
                 html_lines.append(
-                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 12px; '
+                    f'<div style="color: {T["accent-ink"]}; font-weight: bold; font-size: 12px; '
                     f'margin-top: 10px; margin-bottom: 2px;">{title}</div>')
                 continue
             if stripped.startswith('# '):
@@ -2601,7 +2454,7 @@ class ChapterPlannerWidget(QWidget):
         if not self._has_existing_outline():
             return []
         n = len(self._event_widgets)
-        what = f"{n} beat{'s' if n != 1 else ''}" if n else "the saved outline"
+        what = f"{n} event{'s' if n != 1 else ''}" if n else "the saved outline"
         reply = QMessageBox.question(
             self, "Replace the outline?",
             f"This chapter already has an outline ({what}).\n\n"
@@ -2652,7 +2505,7 @@ class ChapterPlannerWidget(QWidget):
             QMessageBox.warning(self, "AI Not Available", "AI handler not configured.")
             return False
 
-        snapshot = self._confirm_and_erase_outline("Re-generating")
+        snapshot = self._confirm_and_erase_outline("Suggesting an outline")
         if snapshot is None:
             return False
 
@@ -2772,11 +2625,11 @@ and scene details — never generic craft advice."""
                 # deliberately didn't fabricate.
                 ok = (f"Events recognized from the chapter. The AI noted that "
                       f"these arc stages aren't yet present in the prose: "
-                      f"**{gaps}**. Add beats for those manually when you "
+                      f"**{gaps}**. Add events for those manually when you "
                       f"write them.")
             else:
                 ok = "Events generated! Review and adjust as needed."
-            self._finish_replacement(added, snapshot, ok, "Failed to generate events.")
+            self._finish_replacement(added, snapshot, ok, planner_plain.why(self, "Failed to generate events."))
 
         self._run_ai_request(prompt, context, on_response)
         return True
@@ -2886,10 +2739,13 @@ RULES:
             got = model_job() or ""
             return got if got.strip() else plain_results.scene_outline(text)
 
+        def ask(prompt: str) -> str:   # LF.7: words about there being no model are no reply
+            return planner_plain.answer(handler(prompt, "Auto"), whole=True)
+
         def model_job() -> str:
             if len(sections) == 1:
                 prompt = self._from_text_prompt(title, sections[0], merged_beats=False)
-                return extract(handler(prompt, "Auto") or "", prompt, prompt)
+                return extract(ask(prompt), prompt, prompt)
             # Read section by section, then merge into one arc.
             found = []
             for i, sec in enumerate(sections, 1):
@@ -2898,20 +2754,20 @@ RULES:
                     f"of the chapter \"{title}\", in the order they happen. One "
                     f"line each: '- <who does what, where>'. Only what is in the "
                     f"text; 2-5 lines; no commentary.\n\nSECTION TEXT:\n{sec}")
-                reply = extract(handler(prompt, "Auto") or "", prompt, prompt)
+                reply = extract(ask(prompt), prompt, prompt)
                 lines = [l.strip() for l in reply.splitlines()
                          if l.strip().startswith(("-", "*", "•")) or l.strip()[:2].rstrip(".").isdigit()]
                 found.append(f"Section {i}:\n" + "\n".join(lines or [reply.strip()[:600]]))
             prompt = self._from_text_prompt(title, "\n\n".join(found), merged_beats=True)
-            return extract(handler(prompt, "Auto") or "", prompt, prompt)
+            return extract(ask(prompt), prompt, prompt)
 
         def on_response(response):
             gaps = self._parse_ai_events_response(response) if response else ""
             added = len(self._event_widgets)
-            ok = (f"Outline built from {scope}: {added} beat"
+            ok = (f"Outline built from {scope}: {added} event"
                   f"{'s' if added != 1 else ''}. Review and adjust as needed."
                   + (f" Stages not reached in the text: **{gaps}**." if gaps else "")
-                  + (" No model answered, so each beat is where a part of the text begins."
+                  + (" No model answered, so each event is where a part of the text begins."
                      if response and response.startswith("(Built without a model") else ""))
             self._finish_replacement(added, snapshot, ok,
                                      "Couldn't build an outline from the text.")
@@ -3201,7 +3057,7 @@ RULES:
             self._set_processing(False)
             if not reply_text:
                 self._append_to_chat(
-                    "error", "Failed to get response.")
+                    "error", planner_plain.why(self, "Failed to get response."))
                 return
             # Strip event suggestions first, then theme suggestions
             # from the same reply so the user-visible text never
@@ -3330,7 +3186,7 @@ RULES:
         v.setSpacing(4)
 
         kind_label = QLabel(
-            f"<span style='background:{PALETTE['primary_tint']};color:{PALETTE['primary_dark']};"
+            f"<span style='background:{PALETTE['primary_tint']};color:{T['accent-ink']};"
             "padding:1px 6px;border-radius:3px;font-size:10px;"
             "font-weight:600;'>+ EVENT</span> suggestion")
         kind_label.setStyleSheet("font-size: 11px;")
@@ -3338,7 +3194,7 @@ RULES:
 
         data = suggestion.get('data')
         if data:
-            text = (data.get('text') or '(unnamed beat)').strip()
+            text = (data.get('text') or '(unnamed event)').strip()
             description = (data.get('description') or '').strip()
             stage = (data.get('stage') or '').lower()
             arc = data.get('arc_position', '?')
@@ -3348,7 +3204,7 @@ RULES:
                 badge_bits.append(stage)
             if isinstance(arc, (int, float)):
                 badge_bits.append(f"arc {int(arc)}")
-            badge = (f" <span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
+            badge = (f" <span style='color:{PALETTE['ink_soft']};font-size:10px;'>"
                      f"({' • '.join(badge_bits)})</span>"
                      if badge_bits else "")
             summary_html = (
@@ -3360,7 +3216,7 @@ RULES:
                     f"{self._html_escape(description)}</span>")
             if why:
                 summary_html += (
-                    f"<br/><span style='color:{PALETTE['ink_disabled']};"
+                    f"<br/><span style='color:{seen.read('ink_disabled', 'info_tint', 'surface_soft')};"
                     f"font-size:10px;font-style:italic;'>"
                     f"why: {self._html_escape(why)}</span>")
             summary = QLabel(summary_html)
@@ -3391,11 +3247,11 @@ RULES:
         action_row.addStretch()
 
         skip_btn = QPushButton("✕ Skip")
-        skip_btn.setStyleSheet(plain_qss(pad="5px 13px"))
+        skip_btn.setStyleSheet(plain_look(pad="5px 13px"))
         action_row.addWidget(skip_btn)
 
         add_btn = QPushButton("➕ Add to chapter")
-        add_btn.setStyleSheet(PRIMARY_BUTTON)
+        add_btn.setStyleSheet(plain_look(pad="5px 13px", bold=True))
         add_btn.setEnabled(bool(data))
         if not data:
             add_btn.setToolTip(
@@ -3429,7 +3285,7 @@ RULES:
             text = (data.get('text') or '').strip()
             if not text:
                 _replace_with_banner(
-                    "✗ Skipped: beat name was empty.",
+                    "✗ Skipped: the event had no name.",
                     PALETTE["error_ink"])
                 return
             try:
@@ -3445,14 +3301,14 @@ RULES:
                 _replace_with_banner(
                     f"✓ <b>Added</b> — "
                     f"{self._html_escape(text)}",
-                    PALETTE["success_ink"])
+                    seen.read("success_ink", "info_tint", "surface_soft"))
             except Exception as e:
                 _replace_with_banner(
                     f"✗ Couldn't add — {self._html_escape(str(e))}",
                     PALETTE["error_ink"])
 
         def on_skip():
-            _replace_with_banner("— Skipped —", PALETTE["ink_faint"])
+            _replace_with_banner("— Skipped —", PALETTE["ink_soft"])
 
         add_btn.clicked.connect(on_add)
         skip_btn.clicked.connect(on_skip)
@@ -3506,7 +3362,7 @@ RULES:
                     str(m) for m in motifs[:6] if m)
                 if motif_text:
                     summary_html += (
-                        f"<br/><span style='color:{PALETTE['ink_disabled']};"
+                        f"<br/><span style='color:{seen.read('ink_disabled', 'info_tint', 'surface_soft')};"
                         f"font-size:10px;'>"
                         f"motifs: {self._html_escape(motif_text)}</span>")
             summary = QLabel(summary_html)
@@ -3536,11 +3392,11 @@ RULES:
         action_row.addStretch()
 
         skip_btn = QPushButton("✕ Skip")
-        skip_btn.setStyleSheet(plain_qss(pad="5px 13px"))
+        skip_btn.setStyleSheet(plain_look(pad="5px 13px"))
         action_row.addWidget(skip_btn)
 
         add_btn = QPushButton("➕ Add to chapter")
-        add_btn.setStyleSheet(PRIMARY_BUTTON)
+        add_btn.setStyleSheet(plain_look(pad="5px 13px", bold=True))
         add_btn.setEnabled(bool(data))
         if not data:
             add_btn.setToolTip(
@@ -3578,14 +3434,14 @@ RULES:
                     _replace_with_banner(
                         f"✓ Already in chapter: "
                         f"<b>{self._html_escape(title)}</b>",
-                        PALETTE["success_ink"])
+                        seen.read("success_ink", "info_tint", "surface_soft"))
                     return
                 existing.append(title)
                 self.themes_edit.setText(", ".join(existing))
                 _replace_with_banner(
                     f"✓ <b>Added theme</b> — "
                     f"{self._html_escape(title)}",
-                    PALETTE["success_ink"])
+                    seen.read("success_ink", "info_tint", "surface_soft"))
             except Exception as e:
                 _replace_with_banner(
                     f"✗ Couldn't add — "
@@ -3593,7 +3449,7 @@ RULES:
                     PALETTE["error_ink"])
 
         def on_skip():
-            _replace_with_banner("— Skipped —", PALETTE["ink_faint"])
+            _replace_with_banner("— Skipped —", PALETTE["ink_soft"])
 
         add_btn.clicked.connect(on_add)
         skip_btn.clicked.connect(on_skip)
@@ -3652,9 +3508,8 @@ ANALYSIS REQUESTED:
 
 Provide specific, constructive feedback."""
 
-        self._append_to_chat("system", "Checking plan consistency...")
+        self._append_to_chat("system", "Comparing the events with the chapter…")
         self._set_processing(True)
-        self.tab_widget.setCurrentIndex(4)  # Switch to AI tab
 
         def on_response(response: str):
             self._set_processing(False)
@@ -3662,7 +3517,7 @@ Provide specific, constructive feedback."""
                 self._append_to_chat("assistant", response)
                 self.check_requested.emit(plan, chapter_content)
             else:
-                self._append_to_chat("error", "Failed to check consistency.")
+                self._append_to_chat("error", planner_plain.why(self, "Failed to check consistency."))
 
         self._run_ai_request(prompt, context, on_response)
 
@@ -3794,7 +3649,7 @@ Provide specific, constructive feedback."""
 
                 # Use configured model from settings (no model selection needed)
                 # The handler in manuscript_editor.py will route to appropriate model
-                result = self._ai_handler(full_prompt, "Auto")
+                result = planner_plain.answer(self._ai_handler(full_prompt, "Auto"))   # LF.7
 
                 print(f"\n[ChapterPlanner] AI request completed in background thread")
                 print(f"[ChapterPlanner] Result length: {len(result) if result else 0} chars")

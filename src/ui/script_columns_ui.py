@@ -1,7 +1,7 @@
 """The two-column script on the Write screen (piece G.3).
 
-For a **Video series** script, the 🎬 Cue or speaker menu (the Insert tab's
-📝 arrow, right-click ▸ More, Ctrl+Shift+K) has **Two columns…** under
+For a **Video series** script, the 🎬 Cue or speaker menu (in
+Insert ▾, right-click ▸ More, Ctrl+Shift+K) has **Two columns…** under
 Cue list: a read-only window beside Write with what is said on the left
 and what is shown on the right, each cue beside the words it sits in or
 before, and the running time down the side (F.3). A click on a row goes to

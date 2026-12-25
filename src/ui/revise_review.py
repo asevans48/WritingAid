@@ -421,7 +421,7 @@ class Review:
         if not self.old_main:
             return False
         if not self.ask(ce, "Delete the old draft",
-                        f"Delete draft #{self.old_main}, the main draft before the revision? "
+                        f"Delete version #{self.old_main}, the main draft before the revision? "
                         "This cannot be undone."):
             return False
         ok = revise_draft.delete(ce.chapter, self.old_main, _project_dir(ce))

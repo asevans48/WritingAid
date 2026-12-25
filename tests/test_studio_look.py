@@ -33,7 +33,7 @@ def _run(code: str, theme: str = "nocturne"):
 
 def test_light_studio_look_does_nothing_but_the_fix():
     from PyQt6.QtWidgets import QApplication, QListWidget
-    app = QApplication.instance() or QApplication([])          # kept: a dropped app aborts
+    app = QApplication.instance()
     assert app is not None
     from src.ui import studio_look
     lst = QListWidget()

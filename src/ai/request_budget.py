@@ -184,7 +184,7 @@ LEAST: Dict[str, Least] = {
     "model_for_plot": Least("the Plot assistant", "plot tab: discuss", 3350, 1500, 810,
                             fixed=False),
     "model_for_worldbuilding": Least("World check", "world check", 580, 300, 612),
-    "model_for_character": Least("the Tests tab's readings", "tests tab: narration",
+    "model_for_character": Least("the tests in Feedback", "tests tab: narration",
                                  1770, 700, 470),
     "model_for_critique": Least("the critique reports", "critique: pacing", 2810, 1700, 1720),
     "model_for_book": Least("loose threads", "loose threads", 3620, 0, 800),

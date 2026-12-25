@@ -119,7 +119,7 @@ class SocialUploadDialog(QDialog):
         info_v = QVBoxLayout(info_box)
         self._source_label = QLabel(
             f"<b>{self._video_path.name}</b>"
-            f"<br><span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
+            f"<br><span style='color:{PALETTE['ink_soft']};font-size:11px;'>"
             f"{self._video_path}</span>")
         self._source_label.setWordWrap(True)
         info_v.addWidget(self._source_label)
@@ -154,7 +154,7 @@ class SocialUploadDialog(QDialog):
         platform_v.addLayout(plat_row)
         self._platform_status_label = QLabel("")
         self._platform_status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         self._platform_status_label.setWordWrap(True)
         platform_v.addWidget(self._platform_status_label)
         outer.addWidget(platform_box)
@@ -225,7 +225,7 @@ class SocialUploadDialog(QDialog):
         outer.addWidget(self._progress)
         self._status_label = QLabel("")
         self._status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         self._status_label.setWordWrap(True)
         outer.addWidget(self._status_label)
         buttons = QDialogButtonBox(
@@ -317,7 +317,7 @@ class SocialUploadDialog(QDialog):
             help_label = QLabel(p.install_instructions())
             help_label.setWordWrap(True)
             help_label.setStyleSheet(
-                f"color: {PALETTE['ink_faint']}; font-size: 11px; "
+                f"color: {PALETTE['ink_soft']}; font-size: 11px; "
                 f"background: {PALETTE['surface_muted']}; padding: 6px; "
                 "border-radius: 4px;")
             v.addWidget(help_label)

@@ -82,7 +82,7 @@ def test_the_set_has_about_eighty_cases_over_every_task():
 @pytest.fixture(scope="module")
 def measured(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("retrieval")

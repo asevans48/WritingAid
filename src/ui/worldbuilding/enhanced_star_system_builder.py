@@ -119,7 +119,7 @@ class PlanetEditorDialog(QDialog):
 
         help_label = QLabel("Define climate zones for this planet (e.g., Tropical, Temperate, Arctic)")
         help_label.setWordWrap(True)
-        help_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_label)
 
         # Climate zones list with buttons
@@ -165,7 +165,7 @@ class PlanetEditorDialog(QDialog):
         flora_layout = QVBoxLayout(flora_group)
 
         flora_help = QLabel("Select flora species native to this planet")
-        flora_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        flora_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         flora_layout.addWidget(flora_help)
 
         self.flora_list = QListWidget()
@@ -185,7 +185,7 @@ class PlanetEditorDialog(QDialog):
         fauna_layout = QVBoxLayout(fauna_group)
 
         fauna_help = QLabel("Select fauna species native to this planet")
-        fauna_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        fauna_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         fauna_layout.addWidget(fauna_help)
 
         self.fauna_list = QListWidget()
@@ -458,7 +458,7 @@ class EnhancedStarSystemEditor(QDialog):
 
         help_label = QLabel("Manage the stars in this system. For binary/trinary systems, add multiple stars.")
         help_label.setWordWrap(True)
-        help_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_label)
 
         # Stars list with buttons
@@ -494,7 +494,7 @@ class EnhancedStarSystemEditor(QDialog):
 
         help_label = QLabel("Manage the planets orbiting in this system.")
         help_label.setWordWrap(True)
-        help_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_label)
 
         # Planets list with buttons
@@ -530,7 +530,7 @@ class EnhancedStarSystemEditor(QDialog):
 
         help_label = QLabel("Key facts about this system (distances between planets, notable features, etc.)")
         help_label.setWordWrap(True)
-        help_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_label)
 
         self.key_facts_edit = QTextEdit()
@@ -736,7 +736,7 @@ class EnhancedStarSystemBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Manage complete star systems with stars, planets, and astronomical data")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)

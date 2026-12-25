@@ -183,15 +183,17 @@ class TunedRow(QWidget):
     def _quiet(self) -> str:
         from src.ui import fonts
         from src.ui.styles import T
-        return f"color:{T['text-soft']}; font-size:{fonts.px('hint')}px;"
+        return f"color:{T['ink_soft']}; font-size:{fonts.px('hint')}px;"
 
     def _link(self) -> str:
         from src.ui import fonts
         from src.ui.ui_kit import PALETTE
         colour = PALETTE["primary"]
         try:
-            from src.ui import look_over
-            colour = look_over._ink(colour)
+            from src.ui import look_over, theme
+            from src.ui.seen import word_ink
+            # Nocturne's page here is a step lighter than its window (LF.20).
+            colour = word_ink(colour) if theme.is_nocturne() else look_over._ink(colour)
         except Exception:                                    # noqa: BLE001
             pass
         return f"color:{colour}; text-decoration:none; font-size:{fonts.px('hint')}px;"

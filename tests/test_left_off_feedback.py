@@ -35,7 +35,7 @@ TEXT = ("Rain fell on the harbor all night. Mara watched the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -108,8 +108,8 @@ def test_details_is_kept_and_the_blue_line_is_gone(app, tmp_path):
     assert editor_lay.indexOf(banner) < 0                # the line above the text is gone
     btn = ribbon.details_btn
     # D.15 (the writer, 29 Nov): the button is called Companion, as the panel's tab is
-    assert btn.text() == "Companion" and btn.toolTip().startswith("Companion")
-    assert btn.accessibleName() == "Companion" and btn.accessibleDescription()
+    assert btn.text() == "Feedback" and btn.toolTip().startswith("Feedback")     # LF.8: the tab's name
+    assert btn.accessibleName() == "Feedback" and btn.accessibleDescription()
     assert btn.objectName() == "writeRibbonDetails"        # found by its old name still
     # E.3: built, and not drawn: ◧ Panel opens the same panel and is drawn as
     # on while it is open.
@@ -296,15 +296,19 @@ def test_feedback_tab_keeps_its_own_and_lists_three_sources(app, tmp_path):
     w = _editor(app, p)
     ce, view = _feedback(app, w)
     fw = ce.feedback_widget
-    assert fw.add_feedback_btn.isVisible() and fw.analyze_btn.isVisible()
+    readers = ce.feedback_one_way.readers                # LF.5: the writer's own are From readers
+    assert readers.add_btn.isVisible() and not fw.analyze_btn.isVisible()     # no card to ask it of
     titles = [s.title for s in view.sections.values()]
-    assert titles == ["From the Companion", "From the Critique", "From the Improve window"]
-    fw._add_feedback_entry()                             # the writer's own stays first
+    assert titles == ["Notes and Reader's eye", "From the Critique", "Saved from Improve"]
+    fw._add_feedback_entry()
     _settle(app)
     entry = fw._entry_widgets[0]["frame"]
-    assert entry.mapTo(fw.container, entry.rect().topLeft()).y() < \
-        view.mapTo(fw.container, view.rect().topLeft()).y()
-    assert [s.isVisible() for s in view.sections.values()] == [False, True, True]
+    assert readers.isAncestorOf(entry) and fw.analyze_btn.isVisible()
+    assert entry.mapTo(fw.container, entry.rect().topLeft()).y() > \
+        view.mapTo(fw.container, view.rect().topLeft()).y()                  # the foot, whole
+    assert [s.isVisible() for s in view.sections.values()] == [False, False, False]   # nothing in them
+    view.show_items({fs.CRITIQUE: [fs.Item(fs.CRITIQUE, "Check", "a finding")]})
+    assert [s.isVisible() for s in view.sections.values()] == [False, True, False]
     assert ce.companion.panel.isVisible()                # E.4: the Companion itself is there
     _done(app, w)
 
@@ -321,7 +325,7 @@ def test_companion_notes_and_readers_eye_with_go_to_and_open(app, tmp_path):
     view.refresh()
     _settle(app)
     # E.4: they are in the Companion's own sections, in this tab, and not
-    # listed a second time under "From the Companion".
+    # listed a second time under "Notes and Reader's eye".
     assert not [i for i in view.items if i.source == fs.COMPANION]
     assert "(2)" in panel.sections["notes"].header.text() and panel.notes_list.isVisible()
     assert "Rushed." in panel.reader_view.toPlainText() and panel.reader_view.isVisible()
@@ -502,7 +506,10 @@ def test_feedback_tab_fits_1024_by_600(app, tmp_path):
     scroll = ce.feedback_widget.scroll
     assert scroll.viewport().width() >= view.minimumSizeHint().width() - 2   # no sideways cut
     assert scroll.height() >= ce.feedback_widget.height() // 3            # the lists get room
+    ce.feedback_widget._add_feedback_entry()              # LF.5: it is there with a card
+    _settle(app)
     assert ce.feedback_widget.analyze_btn.isVisible()
+    assert scroll.viewport().width() >= ce.feedback_widget.container.minimumSizeHint().width() - 2
     _done(app, w)
 
 

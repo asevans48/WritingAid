@@ -19,12 +19,13 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from src.ai.training_insights import DatasetReport, analyze_dataset, tasks_label
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.seen import word_ink
 
 _STATUS_STYLE = {
-    "insufficient": (PALETTE['error_ink'], "🛑 Not enough"),
-    "workable": (PALETTE['warning_ink'], "⚠️ Workable"),
-    "good": (PALETTE['success_ink'], "✅ Good"),
-    "strong": (PALETTE['success_ink'], "✅ Strong"),
+    "insufficient": (word_ink('error_ink'), "🛑 Not enough"),
+    "workable": (word_ink('warning_ink'), "⚠️ Workable"),
+    "good": (word_ink('success_ink'), "✅ Good"),
+    "strong": (word_ink('success_ink'), "✅ Strong"),
 }
 
 
@@ -35,7 +36,7 @@ def readiness_html(report: DatasetReport) -> str:
     """Rich-text summary of dataset size, quality and task coverage."""
     color, verdict = _STATUS_STYLE.get(report.readiness, (PALETTE['ink'], ""))
     q = report.quality_score
-    q_color = PALETTE['success_ink'] if q >= 0.8 else PALETTE['warning_ink'] if q >= 0.6 else PALETTE['error_ink']
+    q_color = word_ink('success_ink') if q >= 0.8 else word_ink('warning_ink') if q >= 0.6 else word_ink('error_ink')
     rows = []
     for c in report.coverage:
         c_color, c_label = _STATUS_STYLE.get(c.status, (PALETTE['ink'], c.status))
@@ -48,7 +49,7 @@ def readiness_html(report: DatasetReport) -> str:
             f"<td align='right'>{c.effective:,.0f}</td>"
             f"<td align='right'>{c.minimum:,} / {c.recommended:,} / {c.strong:,}</td>"
             f"<td style='color:{c_color}'>{c_label}</td>"
-            f"<td style='color:{PALETTE['ink_faint']}'>{need}</td></tr>")
+            f"<td style='color:{PALETTE['ink_soft']}'>{need}</td></tr>")
     combo = ""
     if len(report.coverage) > 1:
         combo = (f"<br>Combined target for {html.escape(tasks_label(report.tasks))}: "
@@ -58,7 +59,7 @@ def readiness_html(report: DatasetReport) -> str:
     notes = f"<ul style='margin:4px 0 0 -20px'>{notes}</ul>" if notes else ""
     copyedit_note = ""
     if "copyedit" in report.tasks:
-        copyedit_note = (f"<p style='color:{PALETTE['ink_faint']};font-size:11px'>Copyediting "
+        copyedit_note = (f"<p style='color:{PALETTE['ink_soft']};font-size:11px'>Copyediting "
                          "examples are rewrite pairs (rephrase / agent / "
                          "writing-chat) whose output keeps ≥75% of the input's "
                          "wording.</p>")
@@ -70,12 +71,12 @@ def readiness_html(report: DatasetReport) -> str:
         f"<b style='color:{q_color}'>{q:.2f}</b>, ~{report.eval_rows:,} held out "
         f"for validation.{combo}</p>"
         "<table cellspacing='0' cellpadding='3' style='margin-top:6px'>"
-        f"<tr style='color:{PALETTE['ink_faint']}'><td>Task</td><td align='right'>Rows</td>"
+        f"<tr style='color:{PALETTE['ink_soft']}'><td>Task</td><td align='right'>Rows</td>"
         "<td align='right'>Effective</td>"
         "<td align='right'>Min / Rec / Strong</td><td>Status</td><td></td></tr>"
         + "".join(rows) + "</table>"
         + copyedit_note + notes
-        + f"<p style='color:{PALETTE['ink_disabled']};font-size:10px;margin-top:4px'>Effective = "
+        + f"<p style='color:{word_ink('ink_disabled')};font-size:10px;margin-top:4px'>Effective = "
           "unique rows × quality (ratings, empty/identical/too-short/truncated "
           "outputs). Targets are rules of thumb for LoRA fine-tunes of 1-8B "
           "instruction models.</p>")

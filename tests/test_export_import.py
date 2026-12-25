@@ -201,7 +201,7 @@ def test_round_trip_through_standard_format_keeps_the_prose(tmp_path, standard):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_importing_into_a_chapter_is_one_undo_step(app, tmp_path):
@@ -237,7 +237,7 @@ def test_import_asks_before_replacing_text_and_defaults_to_cancel(app, monkeypat
 def test_the_route_s_format_comes_first(monkeypatch):
     from types import SimpleNamespace as NS
     from PyQt6.QtWidgets import QApplication, QMenu
-    app = QApplication.instance() or QApplication([])   # kept: a dropped one is freed at once
+    app = QApplication.instance()
     from src.ui import export_route
     menu = QMenu()
     for t in export_route.FORMATS:

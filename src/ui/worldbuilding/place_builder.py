@@ -280,7 +280,7 @@ class PlaceBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Manage cities, landmarks, and points of interest")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)

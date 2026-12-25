@@ -54,8 +54,8 @@ def button(grader: Any, row: Any) -> QPushButton:
     """The call line in ``grader_widget`` after **Export to File** is built."""
     btn = ReviseButton()
     try:
-        from src.ui.ui_kit import plain_qss
-        btn.setStyleSheet(plain_qss(size=13, pad="6px 12px"))
+        from src.ui.ui_kit import plain_look
+        btn.setStyleSheet(plain_look(size=13, pad="6px 12px"))
     except Exception:                                       # noqa: BLE001
         pass
     btn.setEnabled(False)

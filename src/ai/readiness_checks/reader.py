@@ -27,7 +27,7 @@ def _depends(ctx: CheckContext) -> str:
 
 
 NEEDS = ("Needs a model: tick “And read it with a reader's eye” in “Check the book with the "
-         "model…”, or press Reader's eye in the Companion.")
+         "model…”, or choose As a reader ▸ Read as a reader in Feedback's More reports ▾.")
 
 
 def _item(ctx: CheckContext, x: dict, kind: str, reason: str) -> Item:
@@ -44,7 +44,7 @@ def _item(ctx: CheckContext, x: dict, kind: str, reason: str) -> Item:
        judge=False, version=1, weight=0, display="marks", depends=_depends,
        description="Where a reader is hooked (▲) and where they may put the book down (▼), "
                    "with how the chapter leaves them, as one model reader read it (the "
-                   "Companion's Reader's eye, kept for each chapter). Information only: one "
+                   "Reader's eye of Feedback, kept for each chapter). Information only: one "
                    "reader's view, never a prediction of where real readers stop, and "
                    "never counted.")
 def reader_eye_row(ctx: CheckContext) -> CheckOutput:

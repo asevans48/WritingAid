@@ -4,8 +4,7 @@ Since E.4 the Companion itself is in the Feedback tab (``feedback_whole``), so
 the first of the three headings below, "From the Companion", is neither read
 nor shown there (``leave_out``).
 
-Under the writer's own feedback (+ Feedback, Analyze: unchanged and first),
-the side panel's Feedback tab lists, for the open chapter, what three other
+Under the Companion's sections the side panel's Feedback tab lists, for the open chapter, what three other
 places have said about it, read-only, each under a small heading that folds
 (with its count) and each item naming where it came from:
 
@@ -16,7 +15,7 @@ places have said about it, read-only, each under a small heading that folds
   (needing work or a problem; read from the project's readiness file,
   ``readiness_state``), and the Critique's reports, the newest of each kind
   (read from ``critique_history``).
-* **From the Improve window:** what each Improve window opened on a
+* **Saved from Improve:** what each Improve window opened on a
   passage of this chapter said (its critique and its versions), kept for
   the project when the window closes (D.14b: appended to
   ``<project>.improve_notes.json``, ``src/data/improve_notes.py``; in
@@ -57,12 +56,12 @@ from src.ui.ui_kit import PALETTE, CollapsibleSection, text_style
 # The words for the writer (decision 18: one place, so F.1 can change them).
 CHAPTER = "chapter"
 COMPANION, CRITIQUE, IMPROVE = SOURCES = ("companion", "critique", "improve")
-TITLES = {COMPANION: "From the Companion", CRITIQUE: "From the Critique",
-          IMPROVE: "From the Improve window"}
-OPEN_WORDS = {COMPANION: "Open in the Companion", CRITIQUE: "Open in the Critique",
+TITLES = {COMPANION: "Notes and Reader's eye", CRITIQUE: "From the Critique",
+          IMPROVE: "Saved from Improve"}
+OPEN_WORDS = {COMPANION: "Open under This chapter", CRITIQUE: "Open in the Critique",
               IMPROVE: "Open in Improve"}
 EMPTY = {
-    COMPANION: f"Nothing yet. The Companion's notes appear as you write; Reader's eye "
+    COMPANION: f"Nothing yet. Notes appear as you write; Reader's eye "
                f"shows here once you run it on this {CHAPTER}.",
     CRITIQUE: f"Nothing yet for this {CHAPTER}. Revise ▸ Critique checks it and keeps its "
               "reports.",
@@ -571,13 +570,23 @@ class SourcesView(QWidget):
         self._timer.timeout.connect(self.refresh)
         _VIEWS.add(self)
         self.left_out: tuple = ()
+        self.only_held = False                   # LF.5: a heading with nothing in it is not drawn
         self.leave_out(getattr(ce, "feedback_left_out", ()))
 
     def leave_out(self, sources: tuple) -> None:
         """Headings built and not shown (E.4: From the Companion)."""
         self.left_out = tuple(sources)
+        self._draw_headings()
+
+    def draw_only_held(self, on: bool) -> None:
+        self.only_held = on
+        self._draw_headings()
+
+    def _draw_headings(self) -> None:
+        from src.ui import empty_shut
         for source, section in self.sections.items():
-            section.setVisible(source not in self.left_out)
+            section.setVisible(source not in self.left_out
+                               and not (self.only_held and empty_shut.is_empty(section)))
 
     def showEvent(self, event) -> None:          # noqa: N802
         super().showEvent(event)
@@ -618,6 +627,7 @@ class SourcesView(QWidget):
             want = source not in closed and not empty_shut.is_empty(section)
             if section.is_open() != want:
                 section.set_open(want)
+        self._draw_headings()
 
     def _fill(self, found: Dict[str, List[Item]]) -> None:
         n = 0
@@ -655,7 +665,7 @@ class SourcesView(QWidget):
         if item.dismiss:
             links.append(f"<a href='dismiss:{n}'>{DISMISS}</a>")
         label = KeptWords(
-            f"<div style='color:{c['ink_faint']};font-size:10px'>{head}</div>"
+            f"<div style='color:{c['ink_soft']};font-size:10px'>{head}</div>"
             f"<div style='color:{c['ink']}'>{html.escape(_short(item.text, 400))}</div>"
             f"<div style='font-size:11px'>{' · '.join(links)}</div>")
         label.setTextFormat(Qt.TextFormat.RichText)
@@ -703,7 +713,7 @@ class SourcesView(QWidget):
 def _note(text: str) -> QLabel:
     label = KeptWords(text)
     label.setTextFormat(Qt.TextFormat.RichText)
-    label.setStyleSheet(text_style("ink_faint", 10))
+    label.setStyleSheet(text_style("ink_soft", 10))
     from src.ui import empty_shut; return empty_shut.standing(label)   # E.4b
 
 

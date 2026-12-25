@@ -31,6 +31,7 @@ from src.ai import character_tests as ct
 from src.ai import passage_pace as pp
 from src.ai import prompts_pace as ppr
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 LINKS = frozenset({"pacecurve", "pacemap", "paceask"})
 OPEN_CURVE = "Open the tension curve"
@@ -145,13 +146,13 @@ def _strip_lines(m: Dict[str, Any], res: Dict[str, Any]) -> List[str]:
     sent = "".join(pp.sentence_block(v) for v in marks)
     mono = "font-family:monospace; font-size:13px"
     cells = [f"<tr><td>{e('Sentence length')}&nbsp;</td>"
-             f"<td style='{mono}; color:{PALETTE['primary']}'>{e(sent)}</td></tr>"]
+             f"<td style='{mono}; color:{word_ink('primary')}'>{e(sent)}</td></tr>"]
     tension = _tension_by_paragraph(res, rows)
     if tension and any(v is not None for v in tension):
         tmarks, _per = pp.cells(tension)
         row = "".join(pp.tension_block(v) for v in tmarks)
         cells.append(f"<tr><td>{e('Tension')}&nbsp;</td>"
-                     f"<td style='{mono}; color:{PALETTE['warning']}'>{e(row)}</td></tr>")
+                     f"<td style='{mono}; color:{word_ink('warning')}'>{e(row)}</td></tr>")
     each = (f"each mark is {per} paragraphs" if per > 1 else "a mark for each paragraph")
     out = [faint(e(f"Paragraph by paragraph ({len(rows)}; {each}): taller is longer sentences, "
                    "slower; shorter reads faster."

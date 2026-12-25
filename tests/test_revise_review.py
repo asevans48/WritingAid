@@ -15,7 +15,7 @@ import drafting_project as dp  # noqa: E402
 def app():
     from PyQt6.QtWidgets import QApplication
     from src.ui.styles import get_modern_style
-    a = QApplication.instance() or QApplication([])
+    a = QApplication.instance()
     before = a.styleSheet()
     a.setStyleSheet(get_modern_style())
     yield a

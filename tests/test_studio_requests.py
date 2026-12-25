@@ -124,7 +124,7 @@ def test_the_passage_in_the_middle_of_a_long_chapter_is_found():
 
 def test_the_cards_chat_drops_the_oldest_turns_and_says_so():
     from PyQt6.QtWidgets import QApplication
-    _app = QApplication.instance() or QApplication([])
+    _app = QApplication.instance()
     from src.ui.video_studio.conversation_panel import _ConversationWorker
     turns = [{"role": "user" if i % 2 == 0 else "assistant", "content": f"turn{i} " * 150}
              for i in range(20)]

@@ -5,7 +5,7 @@ yet. Each draws with today's look for its job in Light and with DESIGN.md's
 in Nocturne:
 
 * ``Segmented`` / ``segmented(options)``: a choice of two to four views of
-  the same thing ("This chapter · Whole book · Results"). Light: today's
+  the same thing ("This chapter · Whole book · Reports"). Light: today's
   small tab row (a ``QTabBar``). Nocturne: a canvas well with the chosen
   segment raised to a card. Arrow keys move the choice either way.
 * ``stat_tile(label, figure, note)``: a card holding one figure.
@@ -32,6 +32,7 @@ from PyQt6.QtWidgets import (
 from src.ui import fonts, theme
 from src.ui.styles import COLORS, T
 from src.ui.ui_kit import GAP, PANEL_MARGIN, card
+from src.ui.seen import word_ink
 
 TALL_ENOUGH = 900          # the line under a screen's title shows from this height
 
@@ -72,7 +73,7 @@ class Segmented(QWidget):
             f"QWidget#segmented {{ background: {T['canvas']}; border: 1px solid {T['border-subtle']};"
             f" border-radius: {T['radius-md']}px; }}"
             f"QWidget#segmented QPushButton {{ background: transparent; border: 1px solid transparent;"
-            f" border-radius: {T['radius-sm']}px; color: {T['text-soft']}; padding: 3px 10px;"
+            f" border-radius: {T['radius-sm']}px; color: {T['ink_soft']}; padding: 3px 10px;"
             f" min-height: 0; font-size: {fonts.px('inner-tab')}px; font-weight: 500; }}"
             f"QWidget#segmented QPushButton:hover {{ color: {T['text']}; }}"
             f"QWidget#segmented QPushButton:checked {{ background: {T['card']}; color: {T['text']};"
@@ -132,7 +133,7 @@ def stat_tile(label: str, figure: str, note: str = "",
     tile = card(parent)
     lay = tile.layout()
     head = QLabel(label)
-    fonts.give(head, "eyebrow", f"color: {COLORS['ink_faint']};")
+    fonts.give(head, "eyebrow", f"color: {COLORS['ink_soft']};")
     value = QLabel(figure)
     figure_role = "metric" if theme.is_nocturne() else "subheading"
     fonts.give(value, figure_role, f"color: {COLORS['text_dark']};")
@@ -142,7 +143,7 @@ def stat_tile(label: str, figure: str, note: str = "",
     lay.addWidget(value)
     under = QLabel(note)
     under.setWordWrap(True)
-    fonts.give(under, "hint", f"color: {COLORS['ink_faint']};")
+    fonts.give(under, "hint", f"color: {COLORS['ink_soft']};")
     under.setVisible(bool(note))
     lay.addWidget(under)
     tile.label, tile.figure, tile.note = head, value, under
@@ -189,7 +190,7 @@ class ScreenHeading(QWidget):
         outer.addLayout(top)
         self.description = QLabel(description)
         self.description.setWordWrap(True)
-        fonts.give(self.description, "body", f"color: {COLORS['ink_faint']};")
+        fonts.give(self.description, "body", f"color: {COLORS['ink_soft']};")
         self.description.setVisible(bool(description))
         outer.addWidget(self.description)
         self._watch: Optional[_WatchHeight] = None
@@ -232,7 +233,7 @@ def progress_line(done: int, of: int, parent: Optional[QWidget] = None) -> QWidg
     if theme.is_nocturne():
         bar.setFixedHeight(4)                                    # a line, not a box of text
     figure = QLabel(f"{done:,} / {of:,}")
-    fonts.give(figure, "metric", f"color: {COLORS['text_secondary']};")
+    fonts.give(figure, "metric", f"color: {word_ink('text_secondary')};")
     row.addWidget(bar, 1)
     row.addWidget(figure)
     line.bar, line.figure = bar, figure

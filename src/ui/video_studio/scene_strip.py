@@ -188,7 +188,7 @@ class SceneChip(QWidget):
         p.setFont(mono)
         mode = "slides" if (getattr(self.scene, "mode", "") or "") in ("slideshow", "slides") \
             else "video"
-        p.setPen(QColor(_c("text-soft")))
+        p.setPen(QColor(_c("ink_soft")))
         n_clips = len(getattr(self.scene, "clips", None) or [])
         status = f"{mode} · {n_clips} clip{'s' if n_clips != 1 else ''}"
         p.drawText(QRectF(8, 84, CARD_W - 60, 14),
@@ -258,7 +258,7 @@ class AddChip(QWidget):
         p.setPen(QPen(QColor(_c("border-strong")), 1, Qt.PenStyle.DashLine))
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 8, 8)
-        p.setPen(QColor(_c("text-soft")))
+        p.setPen(QColor(_c("ink_soft")))
         f = QFont(self.font())
         f.setPixelSize(22)
         p.setFont(f)
@@ -324,7 +324,7 @@ class SceneStrip(QWidget):
         head.addStretch(1)
         self.total = QLabel("")
         from src.ui import fonts
-        fonts.give(self.total, "metric", f"color: {_c('text-soft')};")
+        fonts.give(self.total, "metric", f"color: {_c('ink_soft')};")
         head.addWidget(self.total)
         outer.addLayout(head)
         self.scroll = QScrollArea()

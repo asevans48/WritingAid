@@ -486,7 +486,7 @@ def test_a_project_from_before_opens_and_saves_unchanged_after_an_offer(tmp_path
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _big_source(tmp_path):

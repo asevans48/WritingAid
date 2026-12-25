@@ -47,10 +47,11 @@ def can_ask(chat: Any) -> bool:
 
 
 def question_html(i: int, lead: str, words: List[str], yes: str, no: str) -> str:
+    from src.ui import seen
     from src.ui.ui_kit import PALETTE
     items = "".join(f"<li>{html.escape(w)}</li>" for w in words)
-    link = (f"color:{PALETTE['primary']}; text-decoration:none; font-weight:600;")
-    quiet = f"color:{PALETTE['ink_faint']}; text-decoration:none;"
+    link = (f"color:{seen.read('primary', 'surface_soft', 'card')}; text-decoration:none; font-weight:600;")
+    quiet = f"color:{PALETTE['ink_soft']}; text-decoration:none;"
     return (f"<div><p>{html.escape(lead)}</p><ul>{items}</ul>"
             f"<p><a style='{link}' href='{SCHEME}{i}:yes'>{html.escape(yes)}</a>"
             f" &nbsp;·&nbsp; <a style='{quiet}' href='{SCHEME}{i}:no'>{html.escape(no)}</a></p>"
@@ -79,9 +80,10 @@ def offer(chat: Any, lead: str, words: List[str], on_yes: Callable[[], str],
 
 
 def choices_html(i: int, lead: str, labels: List[str]) -> str:
+    from src.ui import seen
     from src.ui.ui_kit import PALETTE
-    link = (f"color:{PALETTE['primary']}; text-decoration:none; font-weight:600;")
-    quiet = f"color:{PALETTE['ink_faint']}; text-decoration:none;"
+    link = (f"color:{seen.read('primary', 'surface_soft', 'card')}; text-decoration:none; font-weight:600;")
+    quiet = f"color:{PALETTE['ink_soft']}; text-decoration:none;"
     links = " &nbsp;·&nbsp; ".join(
         f"<a style='{link if k == 0 else quiet}' href='{SCHEME}{i}:{k}'>{html.escape(w)}</a>"
         for k, w in enumerate(labels))

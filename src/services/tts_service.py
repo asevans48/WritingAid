@@ -772,6 +772,21 @@ class TTSService:
         self._on_error = on_error
         self._on_progress = on_progress
 
+    _failed = False                         # has this reading's voice failed (LF.19)
+
+    def _tell_failed(self, message: str) -> None:
+        """The voice failed: said once for a reading, however many paragraphs
+        it has, and not at all when the writer stopped it."""
+        if self._failed or self._stop_requested:
+            return
+        self._failed = True
+        if self._on_error:
+            self._on_error(message)
+
+    @staticmethod
+    def _has_words(text: str) -> bool:
+        return any(c.isalnum() for c in text or "")
+
     @property
     def is_speaking(self) -> bool:
         """Check if currently speaking."""
@@ -839,7 +854,7 @@ class TTSService:
             if self._is_speaking:
                 self.stop()
 
-            self._stop_requested = False
+            self._stop_requested = self._failed = False
             self._is_paused = False
             self._is_speaking = True
 
@@ -899,6 +914,11 @@ class TTSService:
         and fire it once at the end. ``_is_speaking`` is re-set
         between chunks so external observers (UI status text) keep
         seeing "speaking" through the pauses.
+
+        A voice that fails ends the reading: the next paragraph would
+        fail too, each with its message (LF.19). A paragraph with no
+        words in it (a scene break's stars) is a silence; some voices
+        fail when they are given one.
         """
         pause_ms = int(self._paragraph_pause_ms)
         chunks = (self._split_paragraphs(text)
@@ -913,12 +933,13 @@ class TTSService:
         self._on_end = None
         try:
             for i, chunk in enumerate(chunks):
-                if self._stop_requested:
+                if self._stop_requested or self._failed:
                     break
-                engine_fn(chunk)
+                if self._has_words(chunk):
+                    engine_fn(chunk)
                 # Engine cleared _is_speaking in its finally; re-set
                 # so external observers don't flicker between chunks.
-                if i < len(chunks) - 1 and not self._stop_requested:
+                if i < len(chunks) - 1 and not (self._stop_requested or self._failed):
                     self._is_speaking = True
                     import time as _time
                     _time.sleep(pause_ms / 1000.0)
@@ -958,8 +979,7 @@ class TTSService:
             self._pyttsx3_engine.runAndWait()
 
         except Exception as e:
-            if self._on_error:
-                self._on_error(str(e))
+            self._tell_failed(str(e))
         finally:
             self._is_speaking = False
             if self._on_end:
@@ -1340,6 +1360,8 @@ class TTSService:
                 err_msg = stderr.decode(errors='replace') if stderr else ''
                 print(f"[TTS/say] ERROR: audio too small ({file_size} bytes). "
                       f"stderr: {err_msg}")
+                if self._has_words(text):
+                    self._tell_failed(err_msg.strip() or f"The Mac's voice {voice_name} made no sound.")
                 return
 
             if self._stop_requested:
@@ -1359,8 +1381,10 @@ class TTSService:
 
         except subprocess.TimeoutExpired:
             print(f"[TTS/say] Generation timed out")
+            self._tell_failed(f"The Mac's voice {voice_name} took too long.")
         except Exception as e:
             print(f"[TTS/say] Error: {e}")
+            self._tell_failed(str(e))
         finally:
             self._macos_say_proc = None
             for f in (text_file, audio_file):
@@ -1398,8 +1422,7 @@ class TTSService:
                 pass
 
         except Exception as e:
-            if self._on_error:
-                self._on_error(str(e))
+            self._tell_failed(str(e))
         finally:
             self._is_speaking = False
             if self._on_end:
@@ -1508,8 +1531,6 @@ class TTSService:
             if self._stop_requested:
                 return
 
-            report_progress("Playing audio...")
-
             # Play the audio
             self._play_audio_file(temp_path)
 
@@ -1520,11 +1541,9 @@ class TTSService:
                 pass
 
         except subprocess.TimeoutExpired:
-            if self._on_error:
-                self._on_error("VibeVoice timed out generating speech")
+            self._tell_failed("VibeVoice timed out generating speech")
         except Exception as e:
-            if self._on_error:
-                self._on_error(str(e))
+            self._tell_failed(str(e))
         finally:
             self._is_speaking = False
             if self._on_end:
@@ -1579,16 +1598,14 @@ class TTSService:
 
         except ImportError as e:
             missing = str(e)
-            if self._on_error:
-                self._on_error(
-                    f"Chatterbox Turbo requires the mlx-audio package.\n"
-                    f"Missing: {missing}\n\n"
-                    f"Install with:\n"
-                    f"  pip install mlx-audio soundfile"
-                )
+            self._tell_failed(
+                f"Chatterbox Turbo requires the mlx-audio package.\n"
+                f"Missing: {missing}\n\n"
+                f"Install with:\n"
+                f"  pip install mlx-audio soundfile"
+            )
         except Exception as e:
-            if self._on_error:
-                self._on_error(f"Chatterbox Turbo error: {e}")
+            self._tell_failed(f"Chatterbox Turbo error: {e}")
         finally:
             self._is_speaking = False
             if self._on_end:
@@ -1668,16 +1685,14 @@ class TTSService:
                 self._play_audio_file(temp_path)
 
         except ImportError:
-            if self._on_error:
-                self._on_error(
-                    "Kokoro TTS not installed.\n\n"
-                    "Install with:\n"
-                    "  pip install kokoro-onnx soundfile\n\n"
-                    "The model (~200MB) downloads automatically on first use."
-                )
+            self._tell_failed(
+                "Kokoro TTS not installed.\n\n"
+                "Install with:\n"
+                "  pip install kokoro-onnx soundfile\n\n"
+                "The model (~200MB) downloads automatically on first use."
+            )
         except Exception as e:
-            if self._on_error:
-                self._on_error(f"Kokoro error: {e}")
+            self._tell_failed(f"Kokoro error: {e}")
         finally:
             self._is_speaking = False
             if self._on_end:
@@ -1688,6 +1703,8 @@ class TTSService:
 
         Uses subprocess with Popen (non-blocking) so stop() can kill it.
         """
+        if self._on_progress:
+            self._on_progress("Playing audio...")
         try:
             import subprocess
             import platform
@@ -1704,8 +1721,7 @@ class TTSService:
 
         except Exception as e:
             print(f"Error playing audio: {e}")
-            if self._on_error:
-                self._on_error(f"Audio playback error: {e}")
+            self._tell_failed(f"Audio playback error: {e}")
         finally:
             self._audio_proc = None
 

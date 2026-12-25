@@ -22,7 +22,7 @@ def _one_app():
     """One QApplication for the whole file: a test that made its own and
     dropped it left the next window test with none (it aborted)."""
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 
@@ -153,7 +153,7 @@ def test_a_token_kept_only_in_writes_file_reaches_the_launcher(homes):
 
 def test_the_launchers_window_shows_writes_token_and_does_not_lose_it(homes, monkeypatch):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     launcher, write = homes
     _put(launcher, {"local_model_id": "mlx-community/gemma-4-31b-it-4bit"})
     credential_manager.get_credential_manager().store_huggingface_token("hf_from_write")

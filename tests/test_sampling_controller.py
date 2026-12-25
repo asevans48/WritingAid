@@ -545,7 +545,7 @@ def test_trying_and_unsure_reach_the_questions(server, tmp_path, limits):
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 

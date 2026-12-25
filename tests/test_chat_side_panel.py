@@ -37,7 +37,7 @@ OUTLINE = ("## [ ] Beat 1: Arrival\n\nMara counts the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -167,7 +167,8 @@ def test_write_has_four_tabs_and_chat_holds_every_control(app, window):
         assert part.isVisibleTo(ce.chat_page), part
     chat.more_btn.menu().aboutToShow.emit()                             # E.5: the rest are its entries
     entries = [a.text() for a in chat.more_btn.menu().actions() if a.text()]
-    assert {"Clear", "📌 Remember", "👁 Preview what is sent"} <= set(entries)
+    assert "Clear" not in entries                                       # LF.8: New chat does it
+    assert {"New chat", "📌 Remember", "👁 Preview what is sent"} <= set(entries)
     assert entries[-1].startswith("Prompt height")
     sends = [b for b in chat.findChildren(type(chat.clear_btn)) if b.text() == "Send"]
     assert len(sends) == 1 and sends[0].isVisible()

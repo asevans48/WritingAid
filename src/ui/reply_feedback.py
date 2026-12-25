@@ -182,12 +182,11 @@ def _own_answers(chat: Any) -> bool:
 # ── the line ───────────────────────────────────────────────────────────
 
 def _style() -> Tuple[str, str, str]:
-    from src.ui import fonts
+    from src.ui import fonts, seen
     from src.ui.styles import T
-    from src.ui.ui_kit import PALETTE
     size = f"font-size:{fonts.px('hint')}px;"
     quiet = f"color:{T['text-soft']}; {size}"
-    link = f"color:{PALETTE['primary']}; text-decoration:none; {size}"
+    link = f"color:{seen.read('primary', 'surface_soft', 'card')}; text-decoration:none; {size}"
     soft = f"color:{T['text-soft']}; text-decoration:none; {size}"
     return quiet, link, soft
 

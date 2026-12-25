@@ -17,6 +17,7 @@ from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.9)
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class GovernmentBranchEditor(QWidget):
@@ -199,7 +200,7 @@ class GovernmentTreeWidget(QWidget):
                 padding: 8px;
             }}
             QTreeWidget::item:selected {{
-                background-color: {PALETTE['primary']};
+                background-color: {word_ink('primary', 'on-primary')};
                 color: {_tc('on-primary')};
             }}
         """)

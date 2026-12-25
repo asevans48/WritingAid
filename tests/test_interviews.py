@@ -62,7 +62,7 @@ def _fresh():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _copy(tmp_path, root=BEFORE_Z, name="journalism"):

@@ -223,7 +223,7 @@ def start(tree: Any, ids: Sequence[str], target: Any) -> Optional["AdaptationDia
     where = project.scope_label(target)
     tree.announce(f"Made {word} {ch.number} “{ch.title}” in {where}, adapted from "
                   + ", ".join(ad.source_label(project, c) for c in ids)
-                  + ". Its outline is in the side panel; the original is unchanged."
+                  + ". Its outline is in the Planner; the original is unchanged."
                   + ("" if linked else " (The Adapted from link could not be saved.)"),
                   undo=False)
     old = getattr(me, "_adaptation_dialog", None)
@@ -299,7 +299,7 @@ class AdaptationDialog(QDialog):
             + ". The original is never changed.")
         lay.addWidget(self.what)
         self.status = self._label(
-            f"The outline below is the {self.word}'s plan (the side panel's outline in Write). "
+            f"The outline below is the {self.word}'s plan (the Planner's Events, on Write). "
             "Draft it asks your model for a first draft, one section at a time.")
         lay.addWidget(self.status)
         self.view = QTextBrowser()

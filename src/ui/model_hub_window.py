@@ -52,6 +52,7 @@ from src.data.model_registry import (
 )
 from src.ai.model_cache import get_default_cache
 from src.ui.ui_kit import PALETTE, make_main  # one look (D.8)
+from src.ui.seen import word_ink
 
 
 # Agent-prompt presets — what users probe a model with on first load.
@@ -328,7 +329,7 @@ class ModelHubWindow(QMainWindow):
         self.hidden_btn.clicked.connect(self._open_hidden_models)
         actions.addWidget(self.hidden_btn)
         self.delete_btn = QPushButton("🗑 Delete…")
-        self.delete_btn.setStyleSheet(f"color: {PALETTE['error_ink']};")
+        self.delete_btn.setStyleSheet(f"color: {word_ink('error_ink')};")
         self.delete_btn.clicked.connect(self._on_delete_clicked)
         actions.addWidget(self.delete_btn)
         left_layout.addLayout(actions)
@@ -409,7 +410,7 @@ class ModelHubWindow(QMainWindow):
         # place loads/test runs report their progress.
         self.status_label = QLabel("")
         self.status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; padding: 4px;")
+            f"color: {PALETTE['ink_soft']}; padding: 4px;")
         right_layout.addWidget(self.status_label)
         splitter.addWidget(right)
         splitter.setStretchFactor(0, 3)
@@ -467,7 +468,7 @@ class ModelHubWindow(QMainWindow):
         loaded = cache.loaded_summary()
         if not loaded:
             self.loaded_label.setText(
-                f"<i style='color:{PALETTE['ink_disabled']}'>(none — load a model from the "
+                f"<i style='color:{word_ink('ink_disabled')}'>(none — load a model from the "
                 "list)</i>")
         else:
             lines = []
@@ -475,7 +476,7 @@ class ModelHubWindow(QMainWindow):
                 ts = datetime.fromtimestamp(e["last_used"]).strftime("%H:%M:%S")
                 lines.append(
                     f"<b>{e['id']}</b> &nbsp;"
-                    f"<span style='color:{PALETTE['ink_faint']}'>"
+                    f"<span style='color:{PALETTE['ink_soft']}'>"
                     f"({e['ram_gb']}GB · used {ts})"
                     f"</span>")
             self.loaded_label.setText("<br>".join(lines))

@@ -92,7 +92,7 @@ def test_answers(tmp_path):
 def qapp():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _save_as(tmp_path, monkeypatch, answer):

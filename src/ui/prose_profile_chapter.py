@@ -26,6 +26,7 @@ from PyQt6.QtCore import QObject, QEvent, Qt, QTimer
 from PyQt6.QtWidgets import QFrame, QLabel, QVBoxLayout
 
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 _MARK = {"on target": ("✓", "success"), "above": ("▲", "warning"), "below": ("▼", "warning")}
 
@@ -55,8 +56,8 @@ class ChapterProfilePanel(QFrame):
             "<a href='chat'>Send the summary to the chat</a> · "
             "<a href='refresh'>Refresh</a>")
         self.links.setToolTip(
-            "Full review: Analyze ▸ Prose for this chapter, read against the tone, style and "
-            "voice above (needs a model). The measures here need none.")
+            "Full review: Feedback's More reports ▾ ▸ Reports ▸ Prose for this chapter, read against "
+            "the tone, style and voice above (needs a model). The measures here need none.")
         self.links.linkActivated.connect(self._on_link)
         lay.addWidget(self.links)
         self._timer = QTimer(self)
@@ -125,7 +126,7 @@ class ChapterProfilePanel(QFrame):
         rows = []
         for r in snap.rows:
             mark, tone = _MARK.get(r.verdict, ("·", "text_muted"))
-            colour = PALETTE.get(tone, muted)
+            colour = word_ink(tone) if tone in PALETTE else muted
             target = f"target {html.escape(r.target)}" if r.target else "no target"
             source = f" <span style='color:{muted}'>({html.escape(r.source)})</span>" if r.source else ""
             rows.append(f"<tr><td style='color:{colour}; padding-right:6px'>{mark}</td>"
@@ -201,7 +202,8 @@ def run_chat(main_window, intent: dict, message: str) -> bool:
         started = analysis_menu.run(ce, "prose")
         text += ("\n\nThe full review (tone, style and voice against the profile) is running "
                  "in the Critique as the **Prose profile fit** report." if started else
-                 "\n\nThe full review could not start just now; Analyze ▸ Prose in Write runs it.")
+                 "\n\nThe full review could not start just now; Prose, in Feedback's More reports ▾ on "
+                 "Write, runs it.")
     chat.add_message("Assistant", text)
     try:
         main_window._record_chat_turn(message, text)

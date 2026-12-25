@@ -20,7 +20,7 @@ Q = "Where does the harbour subplot stall, and what should happen in chapter 13?
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(scope="module")

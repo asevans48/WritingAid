@@ -41,7 +41,7 @@ class Fake:
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    yield QApplication.instance() or QApplication([])
+    yield QApplication.instance()
 
 
 @pytest.fixture

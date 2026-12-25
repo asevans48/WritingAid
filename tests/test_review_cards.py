@@ -2,7 +2,7 @@
 
 The six Analyze ▾ reports still run in the Critique (kept and rated there,
 D.5) while the writer stays on Write, with a card under way and then the
-report's card in the Companion's Results view. Style issues panel… and
+report's card in the Companion's Reports view. Style issues panel… and
 Check consistency… show their first findings as a card, the old panel and
 box one click away (and Shift on the entry). No model is run: a fake model
 answers; nothing new is stored.
@@ -51,8 +51,8 @@ TABLE = {
                "🧹 Final sweep of the book…": COMPANION},
     "read": {"⏹ Stop reading": SWITCH, "👂 Listen and mark": COMPANION,
              "Marks in this chapter": COMPANION, "Read chapters…": SWITCH,
-             "🎙 Export audio file…": SWITCH},
-    "analyze": {"Critique this chapter (all reports)": DEEP,
+             "🎙 Export text for a speech program…": SWITCH},
+    "analyze": {"Critique this chapter…": DEEP,
                 "Promises && character consistency": CARD, "Prose — tone, style && voice": CARD,
                 "Characters": CARD, "Worldbuilding": CARD, "Plot && pacing": CARD,
                 "Writing hints": CARD, "Check consistency (names, spellings)…": CARD},
@@ -75,7 +75,7 @@ class FakeLLM:
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -369,11 +369,11 @@ def test_right_on_the_card_and_in_the_critique_are_one_count(app, window, model,
                for tab in window.grader_widget._report_tabs.values())
 
 
-def test_critique_this_chapter_all_reports_opens_the_critique_as_before(app, window, monkeypatch):
+def test_critique_this_chapter_opens_the_critique_as_before(app, window, monkeypatch):
     ran = []
     monkeypatch.setattr(window.grader_widget, "_run_reports", lambda: ran.append(1))
     ce = _ce(window)
-    _action(ce.analyze_btn.menu(), "Critique this chapter (all reports)").trigger()
+    _action(ce.analyze_btn.menu(), "Critique this chapter…").trigger()
     _settle(app)
     assert window.tab_widget.currentWidget() is window.grader_widget and ran == [1]
     assert not _cards(ce.companion.panel)
@@ -505,11 +505,9 @@ def _dialog_rows(win):
     return out
 
 
-@pytest.mark.parametrize("menu", ["checks", "analyze"])
-def test_consistency_card_matches_the_boxs_first_rows(app, window, menu):
-    ce = _ce(window)
-    btn = ce.checks_btn if menu == "checks" else ce.analyze_btn
-    _action(btn.menu(), "Check consistency (names, spellings)…").trigger()
+def test_consistency_card_matches_the_boxs_first_rows(app, window):
+    ce = _ce(window)                          # its one entry is Checks ▾'s (LF.6)
+    _action(ce.checks_btn.menu(), "Check consistency (names, spellings)…").trigger()
     _settle(app)
     dlg = getattr(window, "_consistency_dialog", None)
     assert _on_write(window) and (dlg is None or not dlg.isVisible())   # no box
@@ -547,20 +545,20 @@ def test_nothing_found_says_so_never_an_empty_card(app, window):
     assert _rows_text(card) == ["No style issues in this chapter with the checks that are on."]
 
 
-# ── The Results view ──────────────────────────────────────────────────
+# ── The Reports view ──────────────────────────────────────────────────
 
-def test_the_view_is_called_results_and_counts_reviews_cards(app, window):
+def test_the_view_is_called_reports_and_counts_reviews_cards(app, window):
     from src.ui import companion_views as cv, review_cards
-    assert cv.TESTS_NAME == "Results" and cv.NAMES[2] == "Results"
+    assert cv.TESTS_NAME == "Reports" and cv.NAMES[2] == "Reports"
     ce = _ce(window)
     bar = ce.companion.panel.views.bar
-    assert bar.tabText(2) == "Results" and not bar.isTabEnabled(2)
-    assert "Review" in bar.tabToolTip(2)
+    assert bar.tabText(2) == "Reports" and not bar.isTabEnabled(2)
+    assert "More reports ▾" in bar.tabToolTip(2)              # LF.5: where to ask for one
     review_cards.style_issues(ce)
-    assert bar.tabText(2) == "Results (1)" and bar.isTabEnabled(2)
+    assert bar.tabText(2) == "Reports (1)" and bar.isTabEnabled(2)
     card = _cards(ce.companion.panel)[0]
     card.link("dismiss")
-    assert bar.tabText(2) == "Results" and not _cards(ce.companion.panel)
+    assert bar.tabText(2) == "Reports" and not _cards(ce.companion.panel)
 
 
 def test_a_kept_report_current_for_the_chapter_comes_back_folded(app, window, model):

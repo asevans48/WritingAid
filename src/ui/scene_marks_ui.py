@@ -77,7 +77,7 @@ def row_html(issues: Any, chapter_report: Any, text: str, scene: Any, resolved=N
         return ""
     for f in resolved.found:
         if f.para > 0 and f.offset <= scene.start and not text[f.offset:scene.start].strip():
-            return (f" <span style='color:{PALETTE['ink_faint']}'>· marked</span> "
+            return (f" <span style='color:{PALETTE['ink_soft']}'>· marked</span> "
                     f"<a href='{issues._link('marks', ('remove', f.para))}' "
                     f"title='Remove this scene marker (your text is not changed)'>✕</a>")
     return ""

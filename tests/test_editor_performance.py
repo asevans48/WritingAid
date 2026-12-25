@@ -159,7 +159,7 @@ def test_spell_checkers_share_dictionary_but_not_custom_words():
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_chapter_load_highlights_each_block_once(qapp, monkeypatch):

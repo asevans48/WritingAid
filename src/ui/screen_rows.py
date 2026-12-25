@@ -130,6 +130,7 @@ class ProjectRows(QTreeWidget):
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.customContextMenuRequested.connect(self._menu)
         self.itemClicked.connect(lambda item, _c: rows.open_item(item))
+        from src.ui import seen
         from src.ui.styles import T
         from src.ui.ui_kit import PALETTE
         self.setStyleSheet(
@@ -138,7 +139,7 @@ class ProjectRows(QTreeWidget):
             " QTreeWidget#projectRows::item { padding: 5px 4px; border: none;"
             f" color: {PALETTE['text_dark']}; }}"
             " QTreeWidget#projectRows::item:selected { background: "
-            f"{T['primary-fill']}; color: {T['on-primary']}; }}"
+            f"{T[seen.FILL]}; color: {T['on-primary']}; }}"
             f" QTreeWidget#projectRows::item:hover:!selected {{ background: {T['hover-wash']}; }}")
 
     def fill(self, tops: List[Row], under: List[Row]) -> None:
@@ -229,9 +230,10 @@ def _paint(delegate: Any, painter: QPainter, option: Any, index: Any) -> bool:
     opt = QStyleOptionViewItem(option)
     chosen = index.data(scope) == rows.front
     if chosen:
+        from src.ui import seen
         from src.ui.styles import T
         opt.state |= QStyle.StateFlag.State_Selected
-        painter.fillRect(0, opt.rect.y(), opt.rect.x(), opt.rect.height(), QColor(T["primary-fill"]))
+        painter.fillRect(0, opt.rect.y(), opt.rect.x(), opt.rect.height(), QColor(T[seen.FILL]))
     QStyledItemDelegate.paint(delegate, painter, opt, index)
     chosen = bool(opt.state & QStyle.StateFlag.State_Selected)
     if index.data(OUT):

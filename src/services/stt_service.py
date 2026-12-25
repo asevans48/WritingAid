@@ -3,6 +3,7 @@
 Engines (in preference order):
 - Whisper (local, via faster-whisper or openai-whisper)
 - Moonshine (local, ultra-fast edge model)
+- The computer's own dictation (LF.31: macOS listens, not this service; own_speech.py)
 - Google Speech Recognition (online, via speech_recognition)
 
 Only ONE local model is loaded at a time. Switching engine or model size
@@ -10,10 +11,13 @@ unloads the previous model first to avoid overrunning memory.
 """
 
 import gc
+import importlib.util
 import threading
 import logging
 from enum import Enum
 from typing import Optional, Callable
+
+from src.services import own_speech
 
 logger = logging.getLogger(__name__)
 
@@ -28,26 +32,59 @@ class STTEngine(str, Enum):
     AUTO = "auto"
     WHISPER_LOCAL = "whisper_local"
     MOONSHINE = "moonshine"
+    COMPUTER = "computer"
     GOOGLE = "google"
 
 
+def _installed(name: str) -> bool:
+    """Looked for, not imported: this is asked on the window's thread, and
+    importing a speech engine can take seconds."""
+    try:
+        return importlib.util.find_spec(name) is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def _detect_best_engine() -> STTEngine:
-    try:
-        import faster_whisper
+    if _installed("faster_whisper") or _installed("whisper"):
         return STTEngine.WHISPER_LOCAL
-    except ImportError:
-        pass
-    try:
-        import whisper
-        return STTEngine.WHISPER_LOCAL
-    except ImportError:
-        pass
-    try:
-        import moonshine
+    if _installed("moonshine"):
         return STTEngine.MOONSHINE
-    except ImportError:
-        pass
+    if own_speech.has():
+        return STTEngine.COMPUTER
     return STTEngine.GOOGLE
+
+
+def engine_for(chosen: str) -> STTEngine:
+    """The engine that Settings' choice comes to on this computer. "computer"
+    where there is none, and a word not known here, are Auto-detect."""
+    try:
+        engine = STTEngine(chosen)
+    except ValueError:
+        engine = STTEngine.AUTO
+    if engine == STTEngine.AUTO or (engine == STTEngine.COMPUTER and not own_speech.has()):
+        return _detect_best_engine()
+    return engine
+
+
+class _Stopped(Exception):
+    """Listening was stopped while the microphone was open."""
+
+
+class _UntilStopped:
+    """The microphone's sound, a small piece at a time, until listening is
+    stopped: ``listen`` alone would hold the microphone up to 70 s more."""
+
+    def __init__(self, stream, stop: threading.Event):
+        self._stream, self._stop = stream, stop
+
+    def read(self, size):
+        if self._stop.is_set():
+            raise _Stopped()
+        return self._stream.read(size)
+
+    def close(self):
+        self._stream.close()
 
 
 class STTService:
@@ -56,7 +93,8 @@ class STTService:
     def __init__(self):
         self._recognizer = sr.Recognizer() if _SR_AVAILABLE else None
         self._listening = False
-        self._stop_event = threading.Event()
+        self._stop_event = threading.Event()      # one for each listening
+        self._ending = threading.RLock()          # stopped, or finished: whichever is first
         self._thread: Optional[threading.Thread] = None
 
         # Engine config
@@ -98,6 +136,8 @@ class STTService:
             engines.append(("Moonshine (edge)", STTEngine.MOONSHINE, True))
         except ImportError:
             engines.append(("Moonshine (not installed)", STTEngine.MOONSHINE, False))
+        if own_speech.has():                      # LF.33: named only where the computer has it
+            engines.append(("The computer's own dictation", STTEngine.COMPUTER, True))
         engines.append(("Google (online)", STTEngine.GOOGLE, _SR_AVAILABLE))
         return engines
 
@@ -105,7 +145,7 @@ class STTService:
         if engine != self._engine:
             self._engine = engine
             # Unload current model if switching away from it
-            if engine == STTEngine.GOOGLE:
+            if engine in (STTEngine.GOOGLE, STTEngine.COMPUTER):
                 self._unload_model()
 
     def set_whisper_model_size(self, size: str):
@@ -140,43 +180,44 @@ class STTService:
             return
 
         self._listening = True
-        self._stop_event.clear()
+        self._stop_event = threading.Event()
+        before = self._thread
         if self.on_listening:
             self.on_listening(True)
 
-        self._thread = threading.Thread(target=self._listen, daemon=True)
+        self._thread = threading.Thread(target=self._listen, args=(self._stop_event, before), daemon=True)
         self._thread.start()
 
     def stop(self):
         """Stop listening immediately."""
-        self._listening = False
-        self._stop_event.set()
-        if self.on_listening:
-            self.on_listening(False)
+        with self._ending:
+            self._listening = False
+            self._stop_event.set()
+            if self.on_listening:
+                self.on_listening(False)
 
     def shutdown(self):
         """Clean shutdown — stop listening and unload model."""
         self.stop()
-        self._unload_model()
         # Wait briefly for thread to exit
         if self._thread and self._thread.is_alive():
             self._thread.join(timeout=2)
+        self._unload_model()
 
-    def _listen(self):
+    def _listen(self, stop: threading.Event, before: Optional[threading.Thread]):
+        """In its own thread. ``before`` is the listening before this one."""
         try:
             mic = sr.Microphone()
             with mic as source:
+                source.stream = _UntilStopped(source.stream, stop)
                 self._recognizer.adjust_for_ambient_noise(source, duration=0.5)
-
-                if self._stop_event.is_set():
-                    return
-
-                # Use shorter timeout so stop() can interrupt between retries
                 audio = self._recognizer.listen(
                     source, timeout=10, phrase_time_limit=60
                 )
 
-            if self._stop_event.is_set():
+            if before is not None:      # stopped while it transcribed: one model at a time
+                before.join()
+            if stop.is_set():
                 return
 
             engine = self._engine
@@ -189,37 +230,35 @@ class STTService:
                 text = self._transcribe_whisper(audio)
             elif engine == STTEngine.MOONSHINE:
                 text = self._transcribe_moonshine(audio)
+            elif engine == STTEngine.COMPUTER:      # never to Google in its place
+                raise RuntimeError("the computer's own dictation is not heard here")
             else:
                 text = self._transcribe_google(audio)
+            self._finish(stop, text=text)
 
-            if self._stop_event.is_set():
+        except _Stopped:
+            pass
+        except sr.WaitTimeoutError:
+            self._finish(stop, error="No speech detected. Try again.")
+        except sr.UnknownValueError:
+            self._finish(stop, error="Could not understand audio. Try again.")
+        except sr.RequestError as e:
+            self._finish(stop, error=f"Speech recognition service error: {e}")
+        except Exception as e:
+            self._finish(stop, error=f"Microphone error: {e}")
+
+    def _finish(self, stop: threading.Event, text: str = "", error: str = ""):
+        """Listening has ended, and what came of it. Nothing when it was stopped."""
+        with self._ending:
+            if stop.is_set():
                 return
-
             self._listening = False
             if self.on_listening:
                 self.on_listening(False)
-            if self.on_result and text:
+            if error and self.on_error:
+                self.on_error(error)
+            elif text and self.on_result:
                 self.on_result(text)
-
-        except sr.WaitTimeoutError:
-            if not self._stop_event.is_set():
-                self._finish_with_error("No speech detected. Try again.")
-        except sr.UnknownValueError:
-            if not self._stop_event.is_set():
-                self._finish_with_error("Could not understand audio. Try again.")
-        except sr.RequestError as e:
-            if not self._stop_event.is_set():
-                self._finish_with_error(f"Speech recognition service error: {e}")
-        except Exception as e:
-            if not self._stop_event.is_set():
-                self._finish_with_error(f"Microphone error: {e}")
-
-    def _finish_with_error(self, msg: str):
-        self._listening = False
-        if self.on_listening:
-            self.on_listening(False)
-        if self.on_error:
-            self.on_error(msg)
 
     def _ensure_whisper_model(self):
         """Load the whisper model if not already loaded (or if size changed).

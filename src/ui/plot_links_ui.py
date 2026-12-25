@@ -36,6 +36,7 @@ from typing import Any, Callable, Dict, List, Optional
 from src.data import plot_links
 from src.ui import subproject_words as sw
 from src.ui.kind_words import kids
+from src.ui.seen import word_ink
 
 BUTTON_NAME = "plotBringIn"
 HOST_NAME = "plotLinkedGroups"
@@ -436,7 +437,7 @@ def _event_card(mw: Any, project: Any, scope: Any, link: Any, ev: Any, index: in
     card = _EventCard(ev, index, False, False, actions=False)
     card.linked_from = link.owner
     card.badge.setStyleSheet(                    # the quiet tone: its own stand out
-        f"background-color: {color('text-faint')}; color: {color('on-primary')}; "
+        f"background-color: {word_ink('text-faint', 'on-primary')}; color: {color('on-primary')}; "
         "border-radius: 14px; font-weight: 600;")
     card.body.addLayout(_actions_row(mw, project, scope, link, "events", ev))
     return card

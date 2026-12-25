@@ -45,7 +45,7 @@ class AIDebugPanel(QDockWidget):
         header.addWidget(clear_btn)
 
         self.turn_label = QLabel("No turns yet")
-        self.turn_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
+        self.turn_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_soft']};")
         header.addWidget(self.turn_label)
         layout.addLayout(header)
 

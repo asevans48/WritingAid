@@ -113,7 +113,7 @@ class GroupPreviewWindow(QDialog):
         self._status = ElidedLabel(              # a long file name shortens with … (N.2)
             f"Source: {self._video_path.name}")
         self._status.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         controls.addWidget(self._status)
         v.addLayout(controls)
 

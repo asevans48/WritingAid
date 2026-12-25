@@ -573,7 +573,7 @@ def test_profiles_after_naming_only_with_a_voice_model(cfg, made, server):
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_every_task_picker_offers_a_server(qapp, cfg):

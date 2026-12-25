@@ -235,13 +235,16 @@ def mode(chat: Any) -> None:
     """``ChatWidget``'s call line, as it is built and at each change of mode."""
     try:
         from src.ui.chat_widget import CHAT_MODE_INFO, ChatMode
+        from src.ui.layout_words import WAS
         say = _say()
         info = CHAT_MODE_INFO[chat._current_mode]
-        chat.mode_combo.setToolTip(say(f"{info['subtitle']}\n{info['description']}"))
+        def tip(of: dict) -> str:                # LF.8: the name it had is at its head
+            was = WAS.format(name=of["was"])
+            return say(f"{was}\n{of['subtitle']}\n{of['description']}")
+        chat.mode_combo.setToolTip(tip(info))
         for i in range(chat.mode_combo.count()):
             each = CHAT_MODE_INFO[ChatMode(chat.mode_combo.itemData(i))]
-            chat.mode_combo.setItemData(i, say(f"{each['subtitle']}\n{each['description']}"),
-                                        Qt.ItemDataRole.ToolTipRole)
+            chat.mode_combo.setItemData(i, tip(each), Qt.ItemDataRole.ToolTipRole)
         chat.subtitle.setVisible(False)
         chat.mode_description.setVisible(chat._current_mode == ChatMode.INTERVIEW)
     except Exception as e:                       # the lines stay

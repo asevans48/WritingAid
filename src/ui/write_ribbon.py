@@ -1,8 +1,11 @@
 """Write's ribbon (pieces D.13 and D.13b).
 
-**Since E.3 the tab names are not drawn:** Home is always in view and the
-other four pages are menus (``write_line.dress``). This module still builds
-them and is still where a tool is added. Below is what it draws by itself.
+**Since E.3 the tab names are not drawn,** and since LF.6 the line reads
+Checks ▾ · Read aloud ▾ · Insert ▾ · Draft ▾ · Feedback (``write_line``).
+This module still builds the five pages and is still where a tool is added,
+with ``Ribbon.add(page, widget)``: Home is on the line; Insert and Draft are
+its menus; Review and Tests are in Feedback's More reports ▾. Below is what
+it draws by itself, when the line cannot be drawn.
 
 Five tabs over one row of controls, like Word's tab names, in D.8's one
 look (plain buttons)::
@@ -12,12 +15,11 @@ look (plain buttons)::
 
 * **Home:** font, size, B I U, heading style and ✨ Improve (Ctrl+R).
 * **Review:** ✓ Checks ▾, 🔊 Read Aloud and 🔍 Analyze ▾ (from the bottom row).
-* **Insert:** 📝 Annotation (click adds, Ctrl+Shift+N; its arrow lists them),
-  📋 View annotations, and 🎬 Scene break here / Remove scene break at the
+* **Insert:** 📝 Annotation here (Ctrl+Shift+N), 📋 View annotations, and 🎬 Scene break here / Remove scene break at the
   text cursor (7.4's marker; the right-click entry is unchanged). In a
-  Video series or a Podcast the 📝 arrow also has 🎬 Cue or speaker ▸
-  (F.4; Ctrl+Shift+K opens it at the cursor).
-* **Draft:** Editing: [manuscript or draft], 📚 Manuscript ▾ (was "Drafts
+  Video series or a Podcast also 🎬 Cue or speaker ▾ (F.4; Ctrl+Shift+K
+  opens it at the cursor).
+* **Draft:** ✍ Write a draft…, Editing: [manuscript or draft], 📚 Manuscript ▾ (was "Drafts
   ▾") and ⇅ Split View (the top row's), then 📄 Chapter ▾ (was "This
   chapter:" 📄 Draft ▾, the bottom row's). Same menus, same entries.
 * **Tests** (C.1, asked for by the writer on 28 Nov 2026): 🎭 Emotion,
@@ -68,7 +70,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget, QWidgetAction,
 )
 
-from src.ui import ui_kit
+from src.ui import layout_words, theme, ui_kit
+from src.ui.styles import ARROW_DOWN
 from src.ui.ui_kit import PALETTE, FlowLayout, plain, short_label
 from src.ui.kind_words import kids
 
@@ -79,7 +82,7 @@ TAB_KEY = "write/ribbon_tab"
 CHAPTER = "chapter"
 MANUSCRIPT = "manuscript"
 THIS_CHAPTER = f"This {CHAPTER}:"            # D.13's label; gone since D.13b named the menu
-ANNOTATION = "📝 Annotation"
+ANNOTATION = "📝 Annotation here"
 VIEW_ANNOTATIONS = "📋 View annotations"
 # D.13b: icons with words (the app's emoji style), and the two renames.
 IMPROVE = "✨ Improve"
@@ -101,26 +104,27 @@ TIPS = {
     "improve": ("Improve", "Open the Improve window on the selected text: rephrasings, "
                 "suggestions and an over-description check."),
     "checks": ("Checks", "Choose which writing checks underline the text, and when they run."),
-    "read": ("Read Aloud", "Read the chapter aloud, or the selection; click again to pause. "
-             "The arrow has Stop, Read chapters… and Export audio file…"),
+    "read": ("Read aloud", "Read the chapter aloud, or the selection; click again to pause. "
+             "The arrow has Stop, Read chapters… and Export text for a speech program…"),
     "analyze": ("Analyze", f"Run a critique or a report on this {CHAPTER} (shown in the "
                 "Critique), or check names and spellings."),
-    "annotation": ("Annotation", "Add a note at the current line; the arrow lists every "
-                   "annotation."),
+    "annotation": ("Annotation here", "Add a note at the current line."),
     "view": ("View annotations", f"List every annotation in this {CHAPTER}."),
     "editing": ("Editing", f"Switch between the main {MANUSCRIPT} and a saved draft of it; "
                 "edits are kept separately for each draft."),
-    "manuscript": (MANUSCRIPT.capitalize(), f"Save the {MANUSCRIPT} as a new draft, drop this "
-                   "draft, or open a draft in its own window."),
+    "manuscript": (MANUSCRIPT.capitalize(), "Choose the draft to work on, save the "
+                   f"{MANUSCRIPT} as a new draft, drop this draft, or open a draft in its own "
+                   "window."),
     "split": ("Split View", "Show another draft beside this one, in this window."),
-    "chapter": (CHAPTER.capitalize(), f"Save or view this {CHAPTER}'s drafts, import from or "
-                "export to Word, or clean up its formatting."),
+    "chapter": (CHAPTER.capitalize(), f"Save a version of this {CHAPTER}, look at earlier ones, "
+                "import from or export to Word, or clean up its formatting."),
 }
 TAB_TIPS = {
     HOME: "Home: font, size, bold, italic, underline, heading style and Improve.",
-    REVIEW: "Review: writing checks, Read Aloud and Analyze.",
+    REVIEW: "Review: writing checks, Read aloud and Analyze.",
     INSERT: "Insert: annotations and scene breaks.",
-    DRAFT: f"Draft: the {MANUSCRIPT}'s drafts, Split View, and this {CHAPTER}'s drafts.",
+    DRAFT: f"Draft: write a draft, the {MANUSCRIPT}'s drafts, Split View, and this "
+           f"{CHAPTER}'s versions.",
     TESTS: "Tests: what the characters feel, their personality and their voice, read from "
            "the highlighted words (C.1).",
 }
@@ -427,6 +431,8 @@ def _build(ce: Any) -> Ribbon:
     _from_bottom(bottom, ce.analyze_btn)
     ribbon.add(REVIEW, ce.analyze_btn, separate=True)
     plain(ce.analyze_btn, 12, "3px 9px")         # one look on every tab (D.13b)
+    # LF.6: Feedback's More reports ▾ reads its menu, and the Tests page's.
+    ce.analyze_btn.setVisible(getattr(ce, "feedback_one_way", None) is None)
     plain(ce.tts_speak_btn, 12, "3px 9px")
     _split_button(ce.tts_speak_btn)
     ce.tts_speak_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
@@ -441,12 +447,10 @@ def _build(ce: Any) -> Ribbon:
         annotations_btn.setText(ANNOTATION)
         annotations_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
         plain(annotations_btn, 12, "3px 9px")
-        _split_button(annotations_btn)
         describe(annotations_btn, "annotation", keys_of(add) if add is not None else "", tip=False)
         if add is not None:                      # its words stay when the action changes
             add.changed.connect(lambda b=annotations_btn: b.setText(ANNOTATION))
-        view = next((a for a in annotations_btn.menu().actions()
-                     if a.text().startswith("📋")), None)
+        view = getattr(toolbar, "view_annotations_action", None)
         if view is not None:
             vbtn = QToolButton()
             vbtn.setText(VIEW_ANNOTATIONS)
@@ -460,7 +464,7 @@ def _build(ce: Any) -> Ribbon:
     ribbon.add(INSERT, ce.scene_break_btn, separate=True)
     from src.ui import citation_ui; citation_ui.add_to_insert(ce, ribbon)   # Z.13: a paper only
     from src.ui import script_marks_ui              # F.4: cues and speakers (a script only)
-    script_marks_ui.add_to_insert(ce, annotations_btn.menu() if annotations_btn else None)
+    script_marks_ui.add_to_insert(ce, ribbon)
     script_marks_ui.install(ce)
 
     # Draft: this chapter's 📄 Chapter ▾ (was "📄 Draft ▾" after "This
@@ -474,7 +478,7 @@ def _build(ce: Any) -> Ribbon:
     plain(ce.draft_btn, 12, "3px 9px")
     describe(ce.draft_btn, "chapter")
     ribbon.rows[DRAFT].addWidget(ce.draft_btn)
-    from src.ui import draft_button; draft_button.install(ce, ribbon)   # A.61: ✍ Write a draft
+    from src.ui import draft_button; draft_button.install(ce, ribbon)   # A.61: ✍ Write a draft…
 
     # Tests (C.1, the writer's request of 28 Nov): Emotion, Personality,
     # Voice ▾, Interview ▾ and the Model line.
@@ -526,14 +530,16 @@ def _home_button(btn: QToolButton, act: Any) -> None:
         act.changed.connect(lambda b=btn: b.setText(IMPROVE))
 
 
-def _split_button(btn: QToolButton) -> None:
-    """A click-and-arrow button (Read Aloud, Annotation) in the plain look:
+def _split_button(btn: QToolButton, arrow: int = 15) -> None:
+    """A click-and-arrow button (Read aloud) in the plain look:
     the arrow in its own narrow part, inside the button's border."""
     c = PALETTE
-    rule = (f"QToolButton {{ padding-right: 18px; }}"
+    rule = (f"QToolButton {{ padding-right: {arrow + 3}px; }}"
             f" QToolButton::menu-button {{ border: none; border-left: 1px solid "
-            f"{c['border_strong']}; width: 15px; }}"
+            f"{c['border_strong']}; width: {arrow}px; }}"
             f" QToolButton::menu-button:hover {{ background: {c['surface_hover']}; }}")
+    if not theme.is_nocturne():                  # LF.8b: the pickers' chevron, in the same grey
+        rule += (f" QToolButton::menu-arrow {{ image: url({ARROW_DOWN}); width: 10px; height: 10px; }}")
     if rule not in (btn.styleSheet() or ""):
         btn.setStyleSheet((btn.styleSheet() or "") + " " + rule)
 
@@ -553,7 +559,10 @@ def _keep_checks_tip(ce: Any) -> None:
             if not now.startswith(name + ":"):
                 now = now.replace("Writing checks — ", "", 1)
                 now = "All are off" if now.startswith("all off") else "On: " + now
-                ce.checks_btn.setToolTip(f"{name}: {what} {now}.")
+                said = ce.checks_btn.text()       # LF.6: a small line says it only here
+                more = (" Drafting now: spelling and grammar." if layout_words.DRAFTING_MARK in said else ""
+                        ) + (" Highlights are hidden." if layout_words.HIDDEN in said else "")
+                ce.checks_btn.setToolTip(f"{name}: {what} {now}.{more}")
         except Exception as e:                   # never break the checks
             print(f"[write ribbon] checks hover text: {e}")
     ce._update_checks_button = checks_tip
@@ -707,6 +716,9 @@ def _name_manuscript_controls(me: Any) -> None:
             plain(drafts, 12, "3px 9px")         # one look with the ribbon's other menus
             describe(drafts, "manuscript")
         describe(me.draft_selector, "editing")
+        if drafts is not None:                   # LF.6: one entry in Draft ▾, the drafts first
+            drafts.setProperty("leadsWith", me.draft_selector)
+            me.draft_selector.setProperty("ledBy", drafts)
         describe(me.compare_drafts_btn, "split")
         plain(me.compare_drafts_btn, 12, "3px 9px")
         for w in kids(me.write_header, QLabel):
@@ -731,7 +743,9 @@ def attach(manuscript_editor: Any, ce: Any) -> None:
             return
         detach(me)
         row = ribbon.rows[DRAFT]
-        for n, w in enumerate(me._ribbon_draft):
+        lead = getattr(ce, "write_draft_btn", None)
+        first = row.indexOf(lead) + 1 if lead is not None else 0     # after ✍ Write a draft…
+        for n, w in enumerate(me._ribbon_draft, first):
             row.insertWidget(n, w)
         ribbon.draft_line.setVisible(True)
         bottom = ce.ribbon_bottom

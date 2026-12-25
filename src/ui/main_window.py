@@ -54,7 +54,6 @@ from src.ai.edit_insertion_tool import (
     strip_edit_calls, resolve_index,
 )
 from src.ui.rating_bar import LongFormRatingDialog
-from src.services.stt_service import get_stt_service
 
 
 # ── Writer-mode "Outline" output prompt block ───────────────────────
@@ -1822,6 +1821,7 @@ class MainWindow(QMainWindow):
         checkpoints_action.triggered.connect(
             self._open_project_checkpoints)
         file_menu.addAction(checkpoints_action)
+        from src.ui import deleted_things; deleted_things.add_to_file_menu(self, file_menu)   # LF.24
 
         file_menu.addSeparator()
 
@@ -2313,6 +2313,7 @@ class MainWindow(QMainWindow):
                 self._load_project_into_ui()
                 self.project_name_label.setText(self.current_project.name)
                 self.statusBar().showMessage(f"Loaded: {last_path}")
+                from src.ui import deleted_erasing; deleted_erasing.start(self)   # LF.26
                 return
             except Exception as e:
                 # Failed to load, will prompt for new project
@@ -2364,6 +2365,7 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage(f"Opened: {file_path}")
                 # Remember this project for next startup
                 self.ai_config.set_last_project_path(file_path)
+                from src.ui import deleted_erasing; deleted_erasing.start(self)   # LF.26: what was deleted 14 days ago
             except Exception as e:
                 project_screens.not_opened(self)
                 QMessageBox.critical(
@@ -2556,12 +2558,14 @@ class MainWindow(QMainWindow):
                 self._collect_project_data()
             except Exception as e:
                 print(f"Auto-save (collect) failed: {e}")
+                from src.ui import chapter_order; chapter_order.not_saved(self, e)   # LF.17
                 return
             try:
                 self.current_project.save_project(
                     self.current_project.project_path)
             except Exception as e:
                 print(f"Auto-save (write) failed: {e}")
+                from src.ui import chapter_order; chapter_order.not_saved(self, e)   # LF.17
                 try:
                     if (hasattr(self, "statusBar")
                             and self.statusBar()):
@@ -3365,9 +3369,9 @@ class MainWindow(QMainWindow):
         from src.ui import planner_outline; planner_outline.show_events(self)   # D.17: was the outline tab
         self.chat_widget.add_message(
             "Assistant",
-            f"**Outline panel {verb} {len(s['staging'])} staged "
+            f"**Planner ▸ Events {verb} {len(s['staging'])} staged "
             f"beats** — beats are written in plot order regardless "
-            f"of draft sequence. Edits in the panel autosave back "
+            f"of draft sequence. Edits there autosave back "
             f"to the chapter plan.")
         self._outline_set_phase(
             chapter_id, self._OUTLINE_PHASE_DONE,
@@ -3463,8 +3467,8 @@ class MainWindow(QMainWindow):
         if not audit:
             self.chat_widget.add_message(
                 "Assistant",
-                "This chapter has no planned beats. Add some in "
-                "the chapter planner before outlining/writing.")
+                "This chapter has no planned events. Add some in "
+                "Planner ▸ Events before outlining/writing.")
             return
         if not state.get("in_progress"):
             self.chat_widget.add_message(
@@ -4380,7 +4384,7 @@ class MainWindow(QMainWindow):
         self.chat_widget.add_message(
             "Assistant",
             f"_Pushed the AI-developed beat into **{beat_label}** "
-            "in your outline panel — autosaved._\n\n"
+            "in Planner ▸ Events — autosaved._\n\n"
             "If you want a different angle, say so and I'll "
             "rework it; or click ✨ on another beat to keep going.")
         # Clear the focused-beat session — done.
@@ -5736,69 +5740,15 @@ class MainWindow(QMainWindow):
 
     def _toggle_voice_input(self):
         """Toggle speech-to-text input."""
-        stt = get_stt_service()
-
-        # Apply STT settings
-        from src.services.stt_service import STTEngine
-        stt_engine = self.settings.get("stt_engine", "auto")
-        try:
-            stt.set_engine(STTEngine(stt_engine))
-        except (ValueError, KeyError):
-            stt.set_engine(STTEngine.AUTO)
-        stt.set_whisper_model_size(self.settings.get("stt_model_size", "base"))
-
-        if stt.is_listening():
-            stt.stop()
-            return
-
-        if not stt.is_available():
-            QMessageBox.warning(
-                self, "Voice Input",
-                "Speech recognition not available.\nInstall with: pip install SpeechRecognition pyaudio"
-            )
-            return
-
-        from src.ui.soon import soon
-
-        def on_result(text: str):
-            soon(lambda: self._handle_voice_result(text), self)
-
-        def on_error(msg: str):
-            soon(lambda: self._on_voice_error(msg), self)
-
-        def on_listening(active: bool):
-            soon(lambda: self._update_mic_state(active), self)
-
-        stt.on_result = on_result
-        stt.on_error = on_error
-        stt.on_listening = on_listening
-        stt.start()
+        from src.ui import voice_heard; voice_heard.toggle(self)   # LF.27
 
     def _handle_voice_result(self, text: str):
         """Route transcribed speech to editor or chat."""
-        stripped = text.strip()
-        lower = stripped.lower()
-
-        # "write ..." → insert into text editor
-        if lower.startswith("write "):
-            content = stripped[6:].strip()
-            if content and hasattr(self, 'manuscript_editor') and self.manuscript_editor.current_chapter_editor:
-                editor = self.manuscript_editor.current_chapter_editor.editor
-                cursor = editor.textCursor()
-                cursor.insertText(content)
-                editor.setTextCursor(cursor)
-                self.statusBar().showMessage("Voice: text inserted", 3000)
-            else:
-                self.statusBar().showMessage("Voice: no active chapter to write to", 3000)
-        else:
-            # Send to chat
-            from src.ui import chat_side; chat_side.show_chat(self)   # D.18
-            self.chat_widget.input_field.setText(stripped)
-            self.chat_widget._send_message()
+        from src.ui import voice_heard; voice_heard.land(self, text)   # LF.27
 
     def _on_voice_error(self, msg: str):
         """Show voice input error."""
-        self.statusBar().showMessage(f"Voice: {msg}", 4000)
+        from src.ui import voice_heard; voice_heard.show_error(self, msg)   # LF.27
 
     def _update_mic_state(self, active: bool):
         """Update mic button appearance based on listening state."""
@@ -5909,9 +5859,8 @@ class MainWindow(QMainWindow):
                 planner, "add_event_from_external"):
             QMessageBox.warning(
                 self, "Planner unavailable",
-                "Couldn't reach the chapter planner to add the "
-                "event. Try opening the chapter in the planner "
-                "first.")
+                "Couldn't reach the Planner to add the event. "
+                "Open the chapter on Write first, then try again.")
             return
         new_id = planner.add_event_from_external(
             text=text,
@@ -6118,7 +6067,7 @@ class MainWindow(QMainWindow):
             "placeholder.")
         if research_brief:
             intro += (
-                "  •  Writer mode runs a research pass before "
+                "  •  Drafting runs a research pass before "
                 "writing — the brief tab shows a deterministic "
                 "preview; the actual send uses an LLM-produced "
                 "brief that may be richer.")
@@ -6360,8 +6309,8 @@ class MainWindow(QMainWindow):
                 self.chat_widget.add_message(
                     "Assistant",
                     "No outline for this chapter yet — producing one "
-                    "beat by beat. Each beat will land in the Outline "
-                    "tab as it's generated; you can refine each one "
+                    "beat by beat. Each beat will land in Planner ▸ "
+                    "Events as it's generated; you can refine each one "
                     "before the next, just like writing prose. When "
                     "the model signals the outline is complete, ask "
                     "me to write the chapter and I'll switch to prose.")
@@ -8969,7 +8918,7 @@ class MainWindow(QMainWindow):
             if panel is None:
                 self.chat_widget.add_message(
                     "Assistant",
-                    "Outline panel is unavailable — outline output "
+                    "The Planner is unavailable — outline output "
                     "could not be routed.")
                 self._pending_chat_message = ""
                 return
@@ -9492,13 +9441,10 @@ class MainWindow(QMainWindow):
             existing_for_planner = existing_text  # planner sees what's there to know it's a rewrite
             # Auto-save existing content as a draft revision before
             # we start writing fresh, but only if there IS content.
-            if existing_text.strip() and params.get(
-                    "save_existing_as_draft", True):
+            # LF.8d: always, whatever the model's tag asks (rule 15).
+            if existing_text.strip():
                 if not self._snapshot_chapter_as_draft(chapter):
-                    self.chat_widget.add_message(
-                        "Assistant",
-                        "Could not save the current chapter as a draft "
-                        "revision. Aborting to protect your work.")
+                    from src.ui import before_rewrite; self.chat_widget.add_message("Assistant", before_rewrite.NOT_STARTED)
                     return
         elif tool == "append_plot_points":
             mode = WritingMode.APPEND_POINTS
@@ -9582,35 +9528,9 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage("Long-form writing: planning…", 5000)
 
     def _snapshot_chapter_as_draft(self, chapter) -> bool:
-        """Save the chapter's current content as a "Pre-rewrite draft" revision.
-
-        Then create a fresh blank revision so the AI's new prose lands
-        in a separate revision and the pre-rewrite draft is preserved.
-        Returns True on success.
-        """
-        from datetime import datetime
-        from pathlib import Path
-        try:
-            project_dir = None
-            if (self.current_project and self.current_project.project_path):
-                project_dir = Path(self.current_project.project_path).parent
-            stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-            chapter.add_revision(
-                notes=f"Pre-rewrite draft ({stamp}) — autosaved before AI rewrite",
-                project_dir=project_dir,
-            )
-            chapter.create_blank_revision(
-                project_dir=project_dir,
-                notes=f"AI rewrite ({stamp})",
-            )
-            self.statusBar().showMessage(
-                f"Saved current chapter as Pre-rewrite draft revision",
-                4000,
-            )
-            return True
-        except Exception as e:
-            print(f"[long_form] failed to snapshot chapter as draft: {e}")
-            return False
+        """What is there (the page's words, when it is the open one) as a
+        "Pre-rewrite draft" version; False when it could not be kept."""
+        from src.ui import before_rewrite; return before_rewrite.keep(self, chapter)   # LF.8d
 
     def _on_long_form_progress(self, msg: str):
         """Surface long-form writer progress via status bar."""
@@ -9659,6 +9579,9 @@ class MainWindow(QMainWindow):
             # Position the cursor at the right spot the FIRST time only.
             # Subsequent beats just continue from where we left off.
             mode = state["mode"]
+            from src.ui import before_rewrite
+            if mode == WritingMode.FULL_CHAPTER and not before_rewrite.kept_since(self, state):   # LF.8d
+                mode = WritingMode.APPEND_POINTS
             if mode == WritingMode.FULL_CHAPTER:
                 editor.setPlainText("")  # blank canvas
                 cursor = editor.textCursor()
@@ -10166,7 +10089,7 @@ class MainWindow(QMainWindow):
             "Assistant",
             f"Rebuilding the outline for “{ce.chapter.title}” {how}. The existing outline "
             f"is erased first and replaced (you'll be asked to confirm if one exists). "
-            f"Progress shows in the Planner panel.")
+            f"The new one shows in Planner ▸ Events.")
         started = (planner._populate_outline_from_text() if use_text
                    else planner._generate_events())
         if not started:
@@ -12003,30 +11926,9 @@ class MainWindow(QMainWindow):
                                     "No drafts to manage yet.")
             return
 
-        from PyQt6.QtWidgets import QInputDialog
-        choices = [f"{d.name} ({len(d.chapters)} chapters)"
-                   for d in self.current_project.drafts]
-        choices.append("(cancel)")
-        choice, ok = QInputDialog.getItem(
-            self, "Manage Drafts",
-            "Select a draft to delete (rename via Open Draft window):",
-            choices, 0, False)
-        if not ok or choice == "(cancel)":
-            return
-        idx = choices.index(choice)
-        if idx >= len(self.current_project.drafts):
-            return
-        draft = self.current_project.drafts[idx]
-        confirm = QMessageBox.question(
-            self, "Delete Draft?",
-            f"Delete draft '{draft.name}'? This cannot be undone.",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No)
-        if confirm == QMessageBox.StandardButton.Yes:
-            self.current_project.delete_draft(draft.id)
-            self._on_draft_saved()
-            QMessageBox.information(self, "Deleted",
-                                    f"Draft '{draft.name}' removed.")
+        from src.ui import drop_draft; draft = drop_draft.pick(self, self.current_project)   # LF.25: by its row
+        if draft is not None:
+            drop_draft.ask_and_drop(self.manuscript_editor, draft, self)   # LF.23
 
     def _toggle_debug_panel(self, checked: bool):
         """Toggle the AI debug panel."""
@@ -12838,13 +12740,10 @@ class MainWindow(QMainWindow):
             event.ignore()
         else:
             from src.ui import draft_worker; draft_worker.stop_all(self)   # A.24: a draft still running
+            from src.ui import deleted_erasing; deleted_erasing.stop(self)   # LF.26
             from src.ui import spare_editor; spare_editor.let_go_of(self)   # SP.17: the editor built ahead
             # Stop speech-to-text and unload model
-            try:
-                stt = get_stt_service()
-                stt.shutdown()
-            except Exception:
-                pass
+            from src.ui import voice_heard; voice_heard.closing(self)   # LF.27
 
             # Stop text-to-speech
             try:

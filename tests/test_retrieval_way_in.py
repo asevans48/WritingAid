@@ -26,7 +26,7 @@ X2_FIGURE = 0.5388          #: overall nDCG at 10 after X.2 (round 177)
 @pytest.fixture(scope="module")
 def bench(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("way_in")
@@ -407,7 +407,7 @@ def test_the_chats_search_keeps_what_it_found_for_x5(bench):
 @pytest.fixture(scope="module")
 def measured(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("way_in_score")
@@ -486,7 +486,7 @@ def test_with_old_way_each_moved_site_sends_what_it_sent_before(bench, monkeypat
 
 def test_with_old_way_the_score_is_x2s_exactly(tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     monkeypatch.setattr(retrieval, "OLD_WAY", True)
@@ -538,8 +538,8 @@ def test_a_project_opened_searched_and_saved_is_unchanged_and_holds_no_index(tmp
 
 if __name__ == "__main__":          # write the stored copies (made with OLD_WAY True)
     import tempfile
-    from PyQt6.QtWidgets import QApplication
-    _app = QApplication.instance() or QApplication([])
+    from tests.one_app import one_app
+    one_app()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     retrieval.OLD_WAY = True

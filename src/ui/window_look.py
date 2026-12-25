@@ -28,7 +28,7 @@ def page_list(lst: Any) -> None:
     lst.setStyleSheet(
         f"QListWidget {{ border: none; background: transparent; outline: 0; padding: 2px; }}"
         f" QListWidget::item {{ padding: 9px 12px; border-radius: {T['radius-md']}px;"
-        f" color: {T['text-soft']}; border-left: 3px solid transparent; }}"
+        f" color: {T['ink_soft']}; border-left: 3px solid transparent; }}"
         f" QListWidget::item:hover {{ background: {T['card']}; color: {T['text']}; }}"
         f" QListWidget::item:selected {{ background: {T['primary-tint']}; color: {T['text']};"
         f" border-left: 3px solid {T['primary']}; }}")
@@ -41,4 +41,4 @@ def launcher_title(title: Any, subtitle: Any) -> None:
         return
     from src.ui import fonts
     fonts.give(title, "screen-title", f"color: {T['text']};")
-    fonts.give(subtitle, "body", f"color: {T['text-soft']}; padding-left: 10px;")
+    fonts.give(subtitle, "body", f"color: {T['ink_soft']}; padding-left: 10px;")

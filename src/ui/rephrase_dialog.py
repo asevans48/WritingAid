@@ -15,6 +15,7 @@ from src.ai.rephrasing_agent import (
 )
 from src.ai.mlx_utils import can_use_mlx
 from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
+from src.ui import seen  # LF.8b
 
 
 class RephraseWorker(QThread):
@@ -149,6 +150,7 @@ class _MomentWorker(QThread):
 # Running workers are kept alive by the shared helper (R.2); the name stays
 # for existing imports.
 from src.ui import background  # noqa: E402
+from src.ui.seen import word_ink
 
 _RUNNING_MOMENTS = background._RUNNING
 
@@ -298,7 +300,7 @@ class RephraseDialog(QDialog):
             "You can edit the result before applying."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; margin-bottom: 6px; font-size: 11px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_soft']}; margin-bottom: 6px; font-size: 11px;")
         layout.addWidget(desc)
 
         # Original text display - more compact
@@ -318,7 +320,7 @@ class RephraseDialog(QDialog):
         if self.surrounding_before or self.surrounding_after:
             self.context_toggle = QPushButton("Show surrounding context")
             self.context_toggle.setStyleSheet(
-                f"font-size: 10px; color: {T['primary-text']}; border: none; text-align: left; padding: 0;"
+                f"font-size: 10px; color: {word_ink('primary-text')}; border: none; text-align: left; padding: 0;"
             )
             self.context_toggle.setCursor(Qt.CursorShape.PointingHandCursor)
             self.context_toggle.clicked.connect(self._toggle_surrounding_context)
@@ -335,7 +337,7 @@ class RephraseDialog(QDialog):
             self.context_display.setReadOnly(True)
             self.context_display.setMaximumHeight(80)
             self.context_display.setStyleSheet(
-                f"background-color: {COLORS['surface_soft']}; color: {COLORS['ink_faint']}; font-size: 10px;"
+                f"background-color: {COLORS['surface_soft']}; color: {COLORS['ink_soft']}; font-size: 10px;"
             )
             self.context_display.setVisible(False)
             layout.addWidget(self.context_display)
@@ -350,7 +352,7 @@ class RephraseDialog(QDialog):
         genre_row = QHBoxLayout()
         genre_row.setContentsMargins(0, 0, 0, 0)
         genre_label = QLabel("Genre:")
-        genre_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_faint']};")
+        genre_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_soft']};")
         genre_row.addWidget(genre_label)
         self.genre_combo = QComboBox()
         self.genre_combo.addItem("(use project default)", "")
@@ -399,7 +401,7 @@ class RephraseDialog(QDialog):
         scene_label.setStyleSheet("font-size: 10px; font-weight: bold;")
         scene_row.addWidget(scene_label)
         self.scene_status_label = QLabel("")
-        self.scene_status_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_faint']};")
+        self.scene_status_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_soft']};")
         scene_row.addWidget(self.scene_status_label, 1)
         self.scene_refresh_btn = QPushButton("↻ Refresh")
         self.scene_refresh_btn.setToolTip(
@@ -456,7 +458,7 @@ class RephraseDialog(QDialog):
         tone_inner.setSpacing(2)
 
         hint = QLabel("Select one or more emotions to blend")
-        hint.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-style: italic;")
+        hint.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 10px; font-style: italic;")
         tone_inner.addWidget(hint)
 
         self.tone_checkboxes: dict = {}
@@ -527,7 +529,7 @@ class RephraseDialog(QDialog):
 
         # Voice character — whose vocabulary/voice should the text use?
         char_label = QLabel("Character voice:")
-        char_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_faint']}; margin-top: 4px;")
+        char_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_soft']}; margin-top: 4px;")
         char_label.setToolTip(
             "Select the character whose voice the text should match.\n"
             "'Auto-detect' reads the surrounding text to identify the speaker."
@@ -544,7 +546,7 @@ class RephraseDialog(QDialog):
 
         self.detect_status_label = QLabel("")
         self.detect_status_label.setWordWrap(True)
-        self.detect_status_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_faint']}; font-style: italic;")
+        self.detect_status_label.setStyleSheet(f"font-size: 10px; color: {COLORS['ink_soft']}; font-style: italic;")
         self.detect_status_label.setVisible(False)
         pov_inner.addWidget(self.detect_status_label)
 
@@ -588,17 +590,17 @@ class RephraseDialog(QDialog):
         self.generate_btn = QPushButton("Generate Options")
         self.generate_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {T['primary-fill']};
+                background-color: {T[seen.FILL]};
                 color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: {T['primary-fill-hover']};
+                background-color: {T[seen.FILL_OVER]};
             }}
             QPushButton:disabled {{
-                background-color: {T['fill-disabled']};
+                background-color: {word_ink('fill-disabled', 'on-primary', least=3.0)};
             }}
         """)
         self.generate_btn.clicked.connect(lambda: self._generate_options())
@@ -637,7 +639,7 @@ class RephraseDialog(QDialog):
         preview_header.setContentsMargins(0, 0, 0, 0)
         preview_label = QLabel(
             "<b>Preview & Edit</b> "
-            f"<span style='color:{T['text-faint']};font-size:11px;'>"
+            f"<span style='color:{word_ink('text-faint')};font-size:11px;'>"
             "— click in the box below to tweak before saving"
             "</span>")
         preview_header.addWidget(preview_label)
@@ -676,7 +678,7 @@ class RephraseDialog(QDialog):
         preview_layout.addWidget(self.preview_edit)
 
         self.style_label = QLabel("")
-        self.style_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-style: italic;")
+        self.style_label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-style: italic;")
         preview_layout.addWidget(self.style_label)
 
         splitter.addWidget(preview_widget)
@@ -717,7 +719,7 @@ class RephraseDialog(QDialog):
         rating_row = QHBoxLayout()
         rating_row.setContentsMargins(16, 4, 16, 4)
         rating_label = QLabel("Rate this suggestion:")
-        rating_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        rating_label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         rating_row.addWidget(rating_label)
 
         self._selected_rating: str = "neutral"
@@ -741,10 +743,10 @@ class RephraseDialog(QDialog):
             btn.clicked.connect(lambda: self._on_rating_clicked(value))
             return btn
 
-        self.rate_excellent_btn = _make_rating_btn("⭐", "Excellent", "excellent", f"{T['ok-fill']}")
-        self.rate_good_btn = _make_rating_btn("👍", "Good", "good", f"{T['info-fill']}")
-        self.rate_poor_btn = _make_rating_btn("👎", "Poor", "poor", f"{T['warn-fill']}")
-        self.rate_bad_btn = _make_rating_btn("✖", "Bad", "bad", f"{T['error-fill']}")
+        self.rate_excellent_btn = _make_rating_btn("⭐", "Excellent", "excellent", f"{word_ink('ok-fill', 'on-primary')}")
+        self.rate_good_btn = _make_rating_btn("👍", "Good", "good", f"{word_ink('info-fill', 'on-primary')}")
+        self.rate_poor_btn = _make_rating_btn("👎", "Poor", "poor", f"{word_ink('warn-fill', 'on-primary')}")
+        self.rate_bad_btn = _make_rating_btn("✖", "Bad", "bad", f"{word_ink('error-fill', 'on-primary')}")
         for b in (self.rate_excellent_btn, self.rate_good_btn,
                   self.rate_poor_btn, self.rate_bad_btn):
             rating_row.addWidget(b)
@@ -753,7 +755,7 @@ class RephraseDialog(QDialog):
         # of guessing.
         self._save_status_label = QLabel("")
         self._save_status_label.setStyleSheet(
-            f"color: {COLORS['ink_faint']}; font-size: 11px; font-style: italic;")
+            f"color: {COLORS['ink_soft']}; font-size: 11px; font-style: italic;")
         rating_row.addWidget(self._save_status_label)
         rating_row.addStretch()
         main_layout.addLayout(rating_row)
@@ -766,17 +768,17 @@ class RephraseDialog(QDialog):
         self.use_btn.clicked.connect(self._use_selected)
         self.use_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {T['ok-fill']};
+                background-color: {word_ink('ok-fill', 'on-primary')};
                 color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: {T['ok-fill-hover']};
+                background-color: {word_ink('ok-fill-hover', 'on-primary')};
             }}
             QPushButton:disabled {{
-                background-color: {T['fill-disabled']};
+                background-color: {word_ink('fill-disabled', 'on-primary', least=3.0)};
             }}
         """)
         button_layout.addWidget(self.use_btn)
@@ -1473,9 +1475,9 @@ class RephraseDialog(QDialog):
         if not hasattr(self, '_save_status_label'):
             return
         if pending:
-            color = f"{COLORS['ink_faint']}"
+            color = COLORS["ink_soft"]
         else:
-            color = f"{COLORS['success_ink']}" if ok else f"{COLORS['error_ink']}"
+            color = word_ink("success_ink" if ok else "error_ink")
         self._save_status_label.setText(text)
         self._save_status_label.setStyleSheet(
             f"color: {color}; font-size: 11px; font-style: italic;")

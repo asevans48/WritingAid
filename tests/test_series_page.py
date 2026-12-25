@@ -36,7 +36,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
     from src.ui import kind_words                    # F.9's fix: the filter goes with us
     f = kind_words._STATE.get("filter")

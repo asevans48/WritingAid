@@ -196,7 +196,7 @@ def test_a_server_never_takes_the_lock(lockdir, monkeypatch):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _pump(app, until, seconds=10.0):
@@ -363,35 +363,36 @@ def test_tests_use_their_own_lock_folder():
 
 # ── rule 11: nothing stored ─────────────────────────────────────────
 
-@pytest.mark.parametrize("kind", ["novel", "video_series", "podcast",
-                                  "editorial_series", "journalism"])
-def test_projects_and_settings_are_untouched(kind, lockdir, loader, tmp_path, monkeypatch):
-    """The lock stores nothing in a project or the settings: a project of
-    each kind opens and saves byte for byte around a model load."""
-    import shutil
+UNTOUCHED = textwrap.dedent("""
+    import shutil, sys
     from datetime import datetime
-    from src.models import project as model
-    from src.models.project import WriterProject
+    from pathlib import Path
+    kind, tmp_path, ROOT = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     sys.path.insert(0, str(ROOT / "scripts"))
     import kind_samples as ks
+    from src.ai import mlx_utils as mu
+    from src.models import project as model
+    from src.models.project import WriterProject
 
     class _Frozen(datetime):
         @classmethod
         def now(cls, tz=None):
             return datetime(2026, 11, 20, 9, 0, 0)
-    monkeypatch.setattr(model, "datetime", _Frozen)
+    model.datetime = _Frozen
+    mu._load_with_fallback = lambda model_id: (object(), f"tok:{model_id}")
+    mu.check_model_fits = lambda m: ""
     if kind == "novel":
         folder = tmp_path / "book"
         shutil.copytree(ROOT / "test_project", folder)
         path = folder / "project.json"
     else:
-        built = ks.build(kind, tmp_path / kind)
-        path = Path(built.project_path)
+        path = Path(ks.build(kind, tmp_path / kind).project_path)
     p = WriterProject.load_project(str(path))
     p.save_project(str(path))
     first = path.read_bytes()
     before = sorted(str(f) for f in path.parent.rglob("*"))
     settings = [Path.home() / ".creativeos", Path.home() / ".writer_platform"]
+    assert Path.home() == tmp_path / "home"
 
     def listing():
         return sorted(str(f) for d in settings if d.is_dir() for f in d.rglob("*"))
@@ -401,5 +402,21 @@ def test_projects_and_settings_are_untouched(kind, lockdir, loader, tmp_path, mo
     again.save_project(str(path))
     assert path.read_bytes() == first
     assert sorted(str(f) for f in path.parent.rglob("*")) == before
-    assert listing() == home
+    assert listing() == home, (home, listing())
+    print("untouched", flush=True)
+""")
+
+
+@pytest.mark.parametrize("kind", ["novel", "video_series", "podcast",
+                                  "editorial_series", "journalism"])
+def test_projects_and_settings_are_untouched(kind, lockdir, tmp_path):
+    """The lock stores nothing in a project or the settings: a project of
+    each kind opens and saves byte for byte around a model load. In a process
+    with a home of its own: the workers of a test run shared one home, and
+    another's test wrote there between the two looks (LF.21; since LF.29 each
+    worker has its own)."""
+    (tmp_path / "home").mkdir()
+    done = subprocess.run([PY, "-c", UNTOUCHED, kind, str(tmp_path), str(ROOT)], cwd=ROOT,
+                          env=_env(lockdir, tmp_path / "home"), capture_output=True, text=True)
+    assert done.returncode == 0 and "untouched" in done.stdout, done.stderr
     assert dl.lock_path().parent == lockdir

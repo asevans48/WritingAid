@@ -20,6 +20,7 @@ from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLayout, QWidget
 
 from src.ui import fonts, theme
 from src.ui.ui_kit import filter_parts      # S.24b: a filter looks first that it is whole
+from src.ui.seen import word_ink
 
 MEASURE = 720            # the longest line, in px (DESIGN.md, Layout)
 INSET = 6                # children sit inside the rounded edge
@@ -83,9 +84,9 @@ class PageHead(QWidget):
         row.setSpacing(6)
         from src.ui.ui_kit import ElidedLabel
         self.part = ElidedLabel()
-        fonts.give(self.part, "eyebrow", f"color: {theme.color('text-soft')};")
+        fonts.give(self.part, "eyebrow", f"color: {theme.color('ink_soft')};")
         self.slash = QLabel("/")
-        fonts.give(self.slash, "eyebrow", f"color: {theme.color('text-faint')};")
+        fonts.give(self.slash, "eyebrow", f"color: {word_ink('text-faint')};")
         self.chapter = ElidedLabel()
         fonts.give(self.chapter, "button", f"color: {theme.color('text')};")
         row.addWidget(self.part)

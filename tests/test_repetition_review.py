@@ -164,7 +164,7 @@ def test_judge_caches_by_the_sentences():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def editor(app, text):

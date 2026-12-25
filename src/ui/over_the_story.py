@@ -238,7 +238,7 @@ class Strip(QFrame):
         title = QLabel(cw.OVER_THE_STORY)
         title.setToolTip(cw.STRIP_TIP)
         from src.ui import fonts
-        fonts.give(title, "eyebrow", f"color: {_c('text-soft')};")
+        fonts.give(title, "eyebrow", f"color: {_c('ink_soft')};")
         lay.addWidget(title)
         self.scroll = QScrollArea()
         self.scroll.setObjectName("overTheStoryScroll")
@@ -323,7 +323,7 @@ class Strip(QFrame):
             label.setWordWrap(True)
             label.setMaximumHeight(34)                # one or two lines
             label.setToolTip(text)
-            fonts.give(label, role, f"color: {_c('text-soft')};")
+            fonts.give(label, role, f"color: {_c('ink_soft')};")
             lay.addWidget(label)
         lay.addStretch(1)
         return box

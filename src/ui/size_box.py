@@ -13,7 +13,7 @@ from __future__ import annotations
 from PyQt6.QtCore import QSize
 from PyQt6.QtWidgets import QSizePolicy, QSpinBox
 
-from src.ui.styles import _UI
+from src.ui.styles import ARROW_DOWN, ARROW_UP, T
 
 LEFT = 6        # px before the number
 ROOM = 4        # px between the number and the arrows
@@ -38,9 +38,9 @@ def sheet() -> str:
         "QSpinBox::up-button { subcontrol-position: top right; top: 4px; }\n"
         "QSpinBox::down-button { subcontrol-position: bottom right; bottom: 4px; }\n"
         "QSpinBox::up-button:hover, QSpinBox::down-button:hover {"
-        " background: rgba(148, 163, 184, 0.25); }\n"
-        f"QSpinBox::up-arrow {{ image: url({_UI}/arrow-up.svg); width: 10px; height: 10px; }}\n"
-        f"QSpinBox::down-arrow {{ image: url({_UI}/arrow-down.svg); width: 10px; height: 10px; }}\n"
+        f" background: {T['hover-wash']}; }}\n"
+        f"QSpinBox::up-arrow {{ image: url({ARROW_UP}); width: 10px; height: 10px; }}\n"
+        f"QSpinBox::down-arrow {{ image: url({ARROW_DOWN}); width: 10px; height: 10px; }}\n"
     )
 
 

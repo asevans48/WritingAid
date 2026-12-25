@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 #: name on the chat -> its entry's words
-ENTRY = {"new_chat_btn": "New chat", "clear_btn": "Clear", "delete_chat_btn": "Delete",
+ENTRY = {"new_chat_btn": "New chat", "delete_chat_btn": "Delete",
          "compact_btn": "Compact", "add_event_btn": "+ Arc event", "remember_btn": "📌 Remember",
          "preview_btn": "👁 Preview what is sent", "input_grow_btn": "Taller",
          "input_shrink_btn": "Shorter", "input_size_reset_btn": "Reset"}
@@ -27,7 +27,7 @@ ENTRY = {"new_chat_btn": "New chat", "clear_btn": "Clear", "delete_chat_btn": "D
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -65,9 +65,9 @@ def _in_view(chat):
 
 def test_three_buttons_are_in_view(chat):
     assert sorted(_in_view(chat)) == sorted(["More ▾", "Send", "🎤"])
-    for part in (chat.chats_combo, chat.mode_combo, chat.usage_label, chat.input_field,
-                 chat.chat_history):
+    for part in (chat.chats_combo, chat.mode_combo, chat.input_field, chat.chat_history):
         assert part.isVisible()
+    assert not chat.usage_label.isVisible()          # LF.8: a short chat has no count in view
     from PyQt6.QtWidgets import QLabel
     assert not [x.text() for x in chat.findChildren(QLabel)
                 if x.isVisible() and "Prompt height" in x.text()]
@@ -81,8 +81,11 @@ def test_each_button_put_away_has_one_entry_that_clicks_it(app, chat):
     for name in ENTRY:
         getattr(chat, name).clicked.connect(lambda _=False, n=name: clicked.append(n))
     entries = _open(chat)
-    assert list(entries)[:8] == [*list(ENTRY.values())[:7], "Prompt height · " +
+    names = list(ENTRY.values())
+    room = next(a for a in entries if a.startswith("Room used: "))        # LF.8
+    assert list(entries)[:8] == [*names[:3], room, *names[3:6], "Prompt height · " +
                                  chat.input_size_label.text()]
+    assert "Clear" not in entries
     for name, text in ENTRY.items():
         btn = getattr(chat, name)
         act = entries[text]
@@ -91,6 +94,92 @@ def test_each_button_put_away_has_one_entry_that_clicks_it(app, chat):
         btn.setEnabled(True)
         act.trigger() if act.isEnabled() else btn.click()
     assert clicked == list(ENTRY)
+
+
+def test_new_chat_is_the_way_to_start_again(chat):
+    """LF.8: Clear did what New chat does, so it has no entry; what it called
+    works as before, and code that asks for its button finds it."""
+    from PyQt6.QtWidgets import QPushButton
+    assert "New chat" in _open(chat) and "Clear" not in _open(chat)
+    assert isinstance(chat.clear_btn, QPushButton) and not chat.clear_btn.isVisible()
+    chat._clear_conversation()                       # with no window: the words go from the screen
+    assert "Count them twice." not in chat.chat_history.toPlainText()
+
+
+def test_the_room_is_a_line_of_more(chat):
+    """LF.8: right each time the menu opens, there to read and not to choose."""
+    from types import SimpleNamespace as NS
+    from PyQt6 import sip
+    from src.ai import chat_sessions as cs
+    from src.ui import layout_words as words
+    c = cs.Chat(used=0, room=200000, turns=[{"role": "user", "content": "How many boats?"}])
+    chat._sessions_host = NS(_chats=NS(chats=[c], active=c), _chat_history=[])
+    act = _open(chat)["Room used: 0 / 200,000"]
+    assert not act.isEnabled() and act.defaultWidget().text() == act.text()
+    assert act.toolTip() == words.CHAT_ROOM_TIP
+    assert sip.unwrapinstance(act.property("standsFor")) == sip.unwrapinstance(chat.usage_label)
+    label = act.defaultWidget()
+    c.used = 12345
+    assert "Room used: 12,345 / 200,000" in _open(chat)
+    assert not sip.isdeleted(label)                  # filled again, the same line: none is deleted
+    assert not any("tokens" in f"{a.text()} {a.toolTip()}" for a in _open(chat).values())
+
+
+def test_find_anything_leaves_the_figure_out(chat):
+    from src.ui import find_anything
+    out = []
+    find_anything._walk(chat.more_btn.menu(), (), out, None, None)
+    names = [e.name for e in out]
+    assert "New chat" in names and not any("Room used" in n for n in names)
+
+
+def test_help_with_shows_the_new_words_and_keeps_each_mode(chat):
+    """LF.8: only what is shown changed; what a mode is called in the code, a
+    chat and a message sent is as it was."""
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtWidgets import QLabel
+    from src.ui.chat_widget import CHAT_MODE_INFO, ChatMode
+    assert any(x.text() == "Help with:" for x in chat.findChildren(QLabel))
+    combo, sent = chat.mode_combo, []
+    now = {"Anything": ("general", "General Assistant"), "This chapter": ("chapter_focus", "Chapter Focus"),
+           "The plot": ("plot", "Discuss Plot"), "Drafting": ("writer", "Writer Mode"),
+           "The world": ("worldbuilding", "Worldbuilding"), "An interview": ("interview", "Interview")}
+    assert {combo.itemText(i) for i in range(combo.count())} == set(now)
+    assert [m.value for m in ChatMode] == [v for v, _old in now.values()]
+    for name, (value, old) in now.items():
+        combo.setCurrentIndex(combo.findText(name))
+        assert chat.get_current_mode() == value and chat._current_mode == ChatMode(value)
+        assert combo.toolTip().split("\n")[0] == f"Was “{old}”"
+        assert combo.itemData(combo.currentIndex(), Qt.ItemDataRole.ToolTipRole) == combo.toolTip()
+        assert CHAT_MODE_INFO[ChatMode(value)]["was"] == old
+    chat.set_mode("general")
+    chat.message_sent.connect(lambda *a: sent.append(a))
+    chat.set_mode("writer")                          # as Planner's ✨ and Write a draft do
+    assert combo.currentText() == "Drafting"
+    chat.set_mode("chapter_focus")
+    chat.input_field.setText("Is it slow?")
+    chat._send_message()
+    assert sent[-1][1] == "chapter_focus"
+
+
+def test_this_chapter_is_the_kinds_word(app, chat):
+    from src.models import project_kind as pk
+    from src.models.project import WriterProject
+    from src.ui import kind_words
+    p = WriterProject(name="Pier", project_kind="podcast")
+    try:
+        pk.set_current(p)
+        kind_words.relabel(chat)
+        i = chat.mode_combo.findData("chapter_focus")
+        assert chat.mode_combo.itemText(i) == "This episode"
+        chat.set_mode("chapter_focus")
+        assert chat.mode_combo.currentText() == "This episode"
+        assert chat.get_current_mode() == "chapter_focus"
+        assert chat.mode_combo.toolTip().startswith("Was “Chapter Focus”")
+    finally:
+        pk.set_current(None)
+        kind_words.relabel(chat)
+    assert chat.mode_combo.itemText(chat.mode_combo.findData("chapter_focus")) == "This chapter"
 
 
 def test_the_menu_says_what_the_buttons_say_when_it_opens(chat):
@@ -144,7 +233,8 @@ def test_a_conversation_works_from_the_box_and_send(app, chat):
 @pytest.mark.parametrize("width,scale", [(420, 1.0), (292, 1.0), (292, 1.5)])
 def test_the_head_fits(app, look, width, scale):
     """No button narrower than its words, in a process of its own with the
-    app's sheet on, as the harness draws it."""
+    app's sheet on, as the harness draws it; then with the chat nearly full
+    (LF.8), whose warning shortens and is never cut."""
     import json
     import subprocess
     import tempfile
@@ -164,7 +254,14 @@ chat.show()
 app.processEvents()
 more, head = chat.more_btn, chat.header_frame
 m = more.menu(); m.aboutToShow.emit()
-print(json.dumps([more.width() - more.fontMetrics().horizontalAdvance(more.text()),
+first = more.width() - more.fontMetrics().horizontalAdvance(more.text())
+room = chat.usage_label
+quiet = room.isVisible()
+room.show_room(150000, 200000)
+app.processEvents()
+warn = [quiet, room.text(), room.width() - room.fontMetrics().horizontalAdvance(room.text()),
+        room.isVisible(), more.geometry().left() - room.geometry().right(), first]
+print(json.dumps([warn, more.width() - more.fontMetrics().horizontalAdvance(more.text()),
                   head.width() - more.geometry().right(), chat.width(),
                   chat.remember_btn.text(), [a.text() for a in m.actions()]]))
 """
@@ -174,7 +271,11 @@ print(json.dumps([more.width() - more.fontMetrics().horizontalAdvance(more.text(
         out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True,
                              cwd=str(ROOT), timeout=120)
     assert out.returncode == 0, out.stderr[-2000:]
-    spare, right, got, remember, entries = json.loads(out.stdout.strip().splitlines()[-1])
+    warn, spare, right, got, remember, entries = json.loads(out.stdout.strip().splitlines()[-1])
+    quiet, said, room, shown, apart, first = warn
+    assert not quiet and shown and room >= 0 and apart >= 0 and first >= 4
+    assert said in ({"Nearly full: 150,000 / 200,000"} if width == 420 else
+                    {"Nearly full: 150,000 / 200,000", "Nearly full"})
     assert spare >= 4 and right >= 0 and got == width
     assert remember == "📌 Remember" and "📌 Remember" in entries      # never the short words
 
@@ -197,7 +298,8 @@ def test_if_the_menu_cannot_be_made_the_buttons_stay(app, monkeypatch):
 
 
 def test_the_lines_of_the_list_are_in_the_menu(app, chat):
-    """The ten lines of layout_capabilities.json marked E.5, and the counts."""
+    """The nine lines of layout_capabilities.json marked E.5 (Clear's is LF.8's
+    now, with the count's), and the counts."""
     import json
     import layout_capabilities as lc
     import screen_harness as sh

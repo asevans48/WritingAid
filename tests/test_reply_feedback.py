@@ -36,7 +36,7 @@ PROSE = (PLANTED + ". Nobody in the village knew, and the gulls kept the secret 
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 

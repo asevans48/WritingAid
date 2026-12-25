@@ -1,4 +1,4 @@
-"""**✍ Write a draft** on Write's ribbon, next to 🔍 Analyze ▾ (A.61, 8 Dec).
+"""**✍ Write a draft…**, the first entry of Write's Draft ▾ (A.61, 8 Dec; LF.6).
 
 The writer: "lets add a draft button to the write module which would do
 the same thing as the chat. it should actually open the chat if it is not
@@ -8,10 +8,10 @@ A click opens the side panel at Chat (``chat_side.show_chat``), puts the
 request in the chat as the writer's ("Write a draft of chapter 7"), and
 hands it to the drafting chat as if typed (``draft_chat.ask_for_draft``):
 beat by beat when the plan has beats, A.24's talk when it has none, and
-A.61's question first when the chapter has a draft already. It sits right
-after 🔍 Analyze ▾ on the Review tab (the writer, 8 Dec: "the buttons place
-should be next to the analyze button"), plain (one coloured button a
-screen), with its words (no icon-only buttons). The call line is in ``write_ribbon._build``.
+A.61's question first when the chapter has a draft already. It was beside
+🔍 Analyze ▾ until LF.6 took Review ▾ off the line; it heads Draft ▾ now
+(the writer, 23 Dec: "ill take the recommendations"). Plain (one coloured
+button a screen), with its words (no icon-only buttons). The call line is in ``write_ribbon._build``.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ TIP = ("Write a draft: opens the chat and writes a draft of this one with you, b
 
 
 def install(ce: Any, ribbon: Any) -> Any:
-    """The button on ``ribbon``, right after 🔍 Analyze ▾."""
+    """The button on ``ribbon``, first on its Draft page."""
     from PyQt6.QtWidgets import QToolButton
     from PyQt6.QtCore import Qt
     from src.ui import write_ribbon as wr
@@ -41,10 +41,7 @@ def install(ce: Any, ribbon: Any) -> Any:
     plain(btn, 12, "3px 9px")
     short_label(btn, BUTTON_SHORT)
     btn.clicked.connect(lambda _=False, c=ce: start(c))
-    analyze = getattr(ce, "analyze_btn", None)
-    row = ribbon.rows[wr.REVIEW]
-    at = row.indexOf(analyze) if analyze is not None else -1
-    row.insertWidget(at + 1 if at >= 0 else row.count(), btn)   # right after Analyze ▾
+    ribbon.rows[wr.DRAFT].insertWidget(0, btn)
     ce.write_draft_btn = btn
     return btn
 

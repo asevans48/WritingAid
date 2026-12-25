@@ -85,7 +85,7 @@ def _clean(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _hybrid(tmp_path, season_text=SCRIPT):

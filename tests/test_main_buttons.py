@@ -1,6 +1,6 @@
 """D.8, the writer's answers: every unstyled button is plain app-wide; the
-Critique's main button is Run Critique; the Planner's is "+ Add" without
-AI and the AI Assistant with it. Colour only: same buttons, same sizes."""
+Critique's main button is Run Critique; the Planner's is "+ Add an event",
+with AI or without (LF.7). Colour only: same buttons, same sizes."""
 
 import os
 
@@ -12,7 +12,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_app_wide_buttons_are_plain_and_keep_their_size():
@@ -37,15 +37,25 @@ def test_run_critique_is_the_main_button(app):
 
 
 @pytest.mark.parametrize("ai", [False, True])
-def test_planner_main_button_follows_ai(app, monkeypatch, ai):
-    import src.ui.planner_main_button as pmb
+def test_the_planners_one_coloured_button_adds_an_event_with_ai_or_without(app, monkeypatch, ai):
+    """LF.7: it was "Ask about the plan" with AI set up."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import harness_main_buttons
+    import harness_planner
+    from src.ui import planner_empty, scorecard_model_run
     from src.ui.chapter_planner_widget import ChapterPlannerWidget
-    monkeypatch.setattr(pmb, "_ai_on", lambda: ai)
+    monkeypatch.setattr(scorecard_model_run, "ai_available", lambda: ai)
+    monkeypatch.setattr(planner_empty, "model_set", lambda _planner: ai)
     p = ChapterPlannerWidget()
-    pmb.apply(p)
-    assert (p.ai_toggle_btn.styleSheet() == pmb.AI_MAIN) is ai
-    assert (p.add_event_btn.styleSheet() == pmb.ADD_MAIN) is (not ai)
-    monkeypatch.setattr(pmb, "_ai_on", lambda: not ai)      # AI switched in Settings
-    p.show(); app.processEvents()
-    assert (p.ai_toggle_btn.styleSheet() == pmb.AI_MAIN) is (not ai)
+    p.resize(400, 900)
+    p.show()
+    app.processEvents()
+    assert harness_main_buttons.measure(p) == [planner_empty.ADD]
+    p._toggle_ai_panel()
+    harness_planner.offer(p)                                # an event the conversation offers
+    p._add_theme_suggestion_card({"raw": "", "data": {"title": "Loyalty has a cost"}})
+    app.processEvents()
+    assert harness_main_buttons.measure(p) == [planner_empty.ADD]
     p.close()

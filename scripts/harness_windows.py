@@ -268,7 +268,7 @@ WINDOWS: Dict[str, Tuple[str, Callable]] = {
     "w_draft_editor": ("Write ▸ Draft ▸ 📚 Manuscript ▾ ▸ Edit drafts",
                        _w("src.ui.draft_editor_window", "DraftEditorWindow", _p)),
     "w_tts_settings": ("Write ▸ 🔊 Read Aloud ▸ Settings", lambda p, f: _tts_settings()),
-    "w_tts_document": ("Write ▸ 🔊 Read Aloud ▸ Make a script for a voice engine",
+    "w_tts_document": ("Write ▸ Read aloud ▾ ▸ Export text for a speech program",
                        _w("src.ui.enhanced_text_editor", "TTSDocumentGeneratorDialog", PROSE,
                           "Chapter 1")),
     "w_speaker": ("Write ▸ Read Aloud script ▸ edit a speaker", lambda p, f: _speaker()),
@@ -310,6 +310,7 @@ WINDOWS: Dict[str, Tuple[str, Callable]] = {
     "w_checkpoints": ("File ▸ Project checkpoints",
                       _w("src.ui.project_checkpoints_dialog", "ProjectCheckpointsDialog",
                          lambda p, f: f, project_name="Sample")),
+    "w_deleted": ("File ▸ Put Back Deleted…", lambda p, f: _deleted(f)),
     "w_llm_package": ("File ▸ Import an AI package",
                       _w("src.ui.llm_package_dialog", "LLMPackageImportDialog",
                          lambda p, f: f, _p)),
@@ -480,6 +481,61 @@ def _consistency(project):
     from src.ui.consistency_dialog import ConsistencyDialog
     return ConsistencyDialog(lambda scope: _triples(project), ["Mara Venn"],
                              lambda *a: None, lambda *a: 0)
+
+
+def _deleted(folder, empty=False):
+    """File ▸ Put Back Deleted… (LF.24), on a project of its own: a chapter with a
+    long name, a subproject's, a saved draft's, and one from before the piece; and
+    (LF.25) a dropped subproject, a dropped draft, and versions kept from another."""
+    import json
+    from types import SimpleNamespace
+    from src.models import deleted_store as store
+    from src.models import draft_versions
+    from src.models.project import Chapter, WriterProject
+    from src.ui.deleted_things import DeletedWindow
+    home = Path(folder) / ("empty" if empty else "deleted")
+    home.mkdir(parents=True, exist_ok=True)
+    p = WriterProject(name="Sample")
+    side = p.create_subproject("The Lighthouse Letters")
+    for ms, titles in ((p.manuscript, ("The Pier", LONG, "Low Water", "Dawn")), (side.manuscript, ("First Letter",))):
+        for i, title in enumerate(titles, 1):
+            ms.chapters.append(Chapter(id=f"{title[:5]}{i}", number=i, title=title, content=PROSE,
+                                       folder_root=ms.folder_root))
+    draft = p.create_draft_from_current("Second try")
+    p.save_project(str(home / "Sample.writerproj"))
+    if not empty and not (home / store.DELETED_DIR).exists():
+        main = p.manuscript.chapters
+        for order, chapter, extra in ((main, main[2], {}), (draft.chapters, draft.chapters[0], {"draft": draft}),
+                                      (side.manuscript.chapters, side.manuscript.chapters[0], {"scope": side.id}),
+                                      (main, main[1], {})):
+            store.keep(p, order, [chapter], home, **extra)
+            order.remove(chapter)
+        old = home / store.DELETED_DIR / "draft_20261217_110000" / "chapter_001"
+        old.mkdir(parents=True)                               # as LF.18 left a dropped draft's versions
+        (old / "revision_001.md").write_text(PROSE, encoding="utf-8")
+        gone = p.create_subproject("The Keeper's Daughter")
+        gone.manuscript.chapters.append(Chapter(id="kd1", number=1, title="Salt", content=PROSE,
+                                                folder_root=gone.manuscript.folder_root))
+        p.create_draft_from_current("First try", source=gone.manuscript)
+        p.save_project(p.project_path)
+        draft_versions.drop(p, draft, False)
+        p.save_project(p.project_path)
+        p.delete_subproject(gone.id, project_file=p.project_path)
+        days = {gone.name: 24, draft.name: 23, LONG: 22, "The Pier": 21, "First Letter": 20}
+        for record in list(home.glob(f"**/{store.DELETED_DIR}/*/{store.RECORD}")):
+            about = json.loads(record.read_text(encoding="utf-8"))   # the same days in every picture
+            day = f"2026-12-{days.get(about['title'], 19)}"
+            about["deleted_at"] = f"{day}T17:20:00"
+            record.write_text(json.dumps(about), encoding="utf-8")
+            named = record.parent.name                        # LF.26: the later of the two counts
+            record = record.parent.rename(record.parent.with_name(
+                f"{named[:named.rindex('_202')]}_{day.replace('-', '')}_172000")) / store.RECORD
+            if about["title"] == "Low Water":
+                record.unlink()                               # as LF.17 left it
+                record.parent.rename(record.parent.with_name("chapter_003_20261218_091500"))
+    window = DeletedWindow(SimpleNamespace(project=p))
+    window.rows.setCurrentRow(0)
+    return window
 
 
 class _Voices:

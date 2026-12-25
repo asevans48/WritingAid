@@ -165,7 +165,7 @@ def app():
     import os
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_outline_shows_each_scenes_tension(app, tmp_path):

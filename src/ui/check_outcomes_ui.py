@@ -135,7 +135,7 @@ def on_link(queue: Any, href: str) -> None:
             if act is not None:
                 act.setChecked(False)
         message = (f"{label} is switched off for this book. Tick it again in "
-                   "✓ Checks ▾ › Style checks." if kinds else "")
+                   "Checks ▾ ▸ Style checks." if kinds else "")
         gone = lambda e: e.item.kind in kinds   # noqa: E731
         if not kinds and _row_switch(project, check):   # S.1: the Checks row's box
             from src.data import kind_checks

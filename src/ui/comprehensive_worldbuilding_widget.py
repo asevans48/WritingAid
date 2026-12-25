@@ -72,7 +72,7 @@ class ComprehensiveWorldBuildingWidget(QWidget):
         header_layout.addWidget(self.strengthen_btn)
 
         subtitle = QLabel("Build your universe with interconnected systems")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         subtitle.setWordWrap(True)                 # U.3b: a detail, wraps in a narrow window
         header_layout.addWidget(subtitle)
 

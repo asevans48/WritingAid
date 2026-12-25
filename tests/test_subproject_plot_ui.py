@@ -28,7 +28,7 @@ from src.models.project import PlotEvent, StoryPlanning, WriterProject  # noqa: 
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -296,7 +296,7 @@ def test_a_novel_plot_screen_counts_are_the_baseline():
     base = json.loads((ROOT / "docs" / "publishing" / "screens_baseline.json").read_text())
     assert "plot" in json.dumps(base)
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])   # J.7: held, or it goes before the widget
+    app = QApplication.instance()
     from src.ui.story_planning_widget import StoryPlanningWidget
     from src.ui import subproject_plot_ui as spu
     w = StoryPlanningWidget()

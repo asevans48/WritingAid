@@ -146,7 +146,7 @@ def in_place(app_qt, tmp_path, monkeypatch):
 @pytest.fixture(scope="module")
 def app_qt():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _use(mw, app, ce, label):

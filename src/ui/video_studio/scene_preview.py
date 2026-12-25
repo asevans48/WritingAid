@@ -61,7 +61,7 @@ class ScenePreview(QWidget):
         self.empty.setWordWrap(True)
         self.empty.setTextFormat(Qt.TextFormat.RichText)
         self.empty.setStyleSheet(f"background: {_c('canvas')}; border-radius: 6px;"
-                                 f" color: {_c('text-soft')};")
+                                 f" color: {_c('ink_soft')};")
         self.empty.linkActivated.connect(self._on_empty_link)
         self.video_slot = QWidget()
         QVBoxLayout(self.video_slot).setContentsMargins(0, 0, 0, 0)
@@ -77,7 +77,7 @@ class ScenePreview(QWidget):
         self.position.sliderMoved.connect(self._seek)
         row.addWidget(self.position, 1)
         self.times = QLabel("0:00 / 0:00")
-        fonts.give(self.times, "metric", f"color: {_c('text-soft')};")
+        fonts.give(self.times, "metric", f"color: {_c('ink_soft')};")
         row.addWidget(self.times)
         self.mute_btn = QPushButton("Mute")
         self.mute_btn.setCheckable(True)
@@ -98,16 +98,16 @@ class ScenePreview(QWidget):
         self.stop()
         self.scene = scene
         if scene is None:
-            self.head.setText(f"<span style='color:{_c('text-soft')}'>No scene chosen</span>")
+            self.head.setText(f"<span style='color:{_c('ink_soft')}'>No scene chosen</span>")
             self.empty.setText("Choose a scene in the strip below, or add one with +.")
             self.stack.setCurrentWidget(self.empty)
             self.controls.setVisible(False)
             return
         mode = "slides" if (getattr(scene, "mode", "") or "") in ("slideshow", "slides") else "video"
         bits = [f"<b style='color:{_c('text')}'>{_esc(scene.name or '(unnamed)')}</b>",
-                f"<span style='color:{_c('text-soft')}'>· {mode}</span>"]
+                f"<span style='color:{_c('ink_soft')}'>· {mode}</span>"]
         if chapter_title:
-            bits.append(f"<span style='color:{_c('text-soft')}'>· {_esc(chapter_title)}</span>")
+            bits.append(f"<span style='color:{_c('ink_soft')}'>· {_esc(chapter_title)}</span>")
         self.head.setText(" ".join(bits))
         clip = clip or favourite(scene)
         path = (clip.file_path if clip is not None else "") or ""
@@ -229,7 +229,7 @@ class PromptCard(QWidget):
         lay.addWidget(self.prompt)
         self.description = QLabel("")
         self.description.setWordWrap(True)
-        self.description.setStyleSheet(f"color: {_c('text-soft')};")
+        self.description.setStyleSheet(f"color: {_c('ink_soft')};")
         lay.addWidget(self.description)
         self._save = QTimer(self)
         self._save.setSingleShot(True)

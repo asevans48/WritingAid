@@ -4,10 +4,10 @@ The AI sidebar's 📋 Chapter Outline tab and Write ▸ Planner ▸ Events
 showed the same chapter's beats twice. Now the Planner's Events tab shows
 them once, as the outline's beat cards (``OutlinePanel``): tick, edit the
 title and the text in place, ↑ ↓ or drag to move, × to remove (asked
-first), ✨ to ask Chat about one beat, click to select it, and 📝 Source
+first), ✨ to ask Chat about one beat, click to select it, and "Edit as text"
 for the outline's markdown. Each card also has the event's arc stage and
-place on the arc, as the Planner's own rows had. Generate, From Text,
-Auto-Order and Clear Plot Arc are where they were.
+place on the arc, as the Planner's own rows had. The buttons round the list
+are in ``planner_plain`` (LF.7).
 
 **What is stored is unchanged.** A chapter keeps ``planning.outline``
 (the beats as markdown, ``## [x] Beat 1: title``) and ``planning.events``
@@ -22,11 +22,11 @@ opens; an edit writes the same fields as before.
   is shown after them as a beat, from its own text: shown, not saved,
   until the plan is edited (``outline_for``).
 * **The Planner's rows stay as its record of the events** (hidden): its
-  arc drawing, Generate, From Text, Auto-Order, Clear Plot Arc, the
-  consistency check and the save read them, as before. They follow the
+  arc drawing, the outlining button, More ▾'s entries and the save read
+  them, as before. They follow the
   cards (``_rows_follow``); a renamed beat keeps its event (id, stage,
   arc, text). What the Planner changes itself (an event the chat or the
-  Planner's assistant adds, Auto-Order, a beat marked done in the
+  Planner's assistant adds, Put in order, a beat marked done in the
   Companion) is put into the cards (``push``).
 * **The chat keeps working with it.** The main window's
   ``outline_panel`` (and ``chat_widget.outline_panel``) is a
@@ -46,7 +46,8 @@ from typing import Any, List, Optional
 from PyQt6.QtCore import QObject, Qt, pyqtSignal
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QSlider
 
-from src.ui.outline_panel import OutlinePanel, _Beat, _BeatCard, _parse_beats, _serialize_beats
+from src.ui.outline_panel import SURFACES, OutlinePanel, _Beat, _BeatCard, _parse_beats, _serialize_beats
+from src.ui import seen
 from src.ui.styles import T  # the theme's tokens (N.4)
 
 STAGES = ("exposition", "rising", "climax", "falling", "resolution")
@@ -111,8 +112,8 @@ def outline_for(chapter: Any) -> str:
 
 # ── The Planner's Events tab ───────────────────────────────────────────
 
-def install(planner: Any, header: QHBoxLayout, list_layout: Any, old_list: Any) -> None:
-    """The call line in ``ChapterPlannerWidget._init_ui``: the beat cards
+def install(planner: Any, list_layout: Any, old_list: Any) -> None:
+    """The call line in ``planner_plain.events_tab``: the beat cards
     take the place of the event rows (kept, hidden, as the record)."""
     try:
         panel = OutlinePanel()
@@ -120,10 +121,10 @@ def install(planner: Any, header: QHBoxLayout, list_layout: Any, old_list: Any) 
         panel.show_add_button = False             # the Planner's + Add adds a beat
         panel.card_extras = partial(_card_extras, planner)
         panel.confirm_remove = partial(_confirm_remove, planner)
-        panel.header_frame.hide()                 # the Planner names the chapter
-        from src.ui.ui_kit import plain_qss
-        panel.mode_btn.setStyleSheet(plain_qss(pad="2px 6px"))
-        header.insertWidget(max(0, header.count() - 1), panel.mode_btn)   # before + Add
+        from src.ui import planner_empty, planner_plain   # LF.4: what it says with no events
+        panel.empty_state = partial(planner_empty.EmptyPlan, planner)
+        panel.drawn = partial(planner_plain.look, planner)
+        panel.header_frame.hide()                 # the Planner's More ▾ presses its button (LF.7)
         panel.setMinimumHeight(150)
         old_list.hide()
         list_layout.addWidget(panel, 1)
@@ -155,16 +156,18 @@ def load(chapter_editor: Any) -> None:
         from src.ui import part_form_ui; part_form_ui.planner_loaded(chapter_editor, panel)   # Z.2
     except Exception as e:                        # never break the Planner
         print(f"[planner] form link: {e}")
+    from src.ui import planner_empty; planner_empty.watch(chapter_editor)   # LF.4
     panel.load_chapter(getattr(chapter, "id", None), getattr(chapter, "title", "") or "",
                        outline_for(chapter))
 
 
 def add_clicked(planner: Any) -> None:
-    """The Planner's + Add: a new beat card (its title is typed in it)."""
+    """The Planner's + Add an event: a new beat card (its title is typed in it)."""
     panel = _panel(planner)
     if panel is None or not panel.isEnabled():
         planner._add_event_item()                 # no chapter: as before
         return
+    panel.show_list()                             # LF.7: added while it is text, it was lost
     panel.add_beat()
     cards = panel.cards()
     if cards:
@@ -214,15 +217,6 @@ def arc_clicked(planner: Any, event_id: str) -> bool:
     return False
 
 
-def fold_clear(planner: Any) -> None:
-    """🗑 Clear (the Planner's conversation's) shows with the conversation
-    it clears: folded with it, so the Events tab's new 📝 Source adds no
-    button (rule 13)."""
-    btn = getattr(planner, "clear_chat_btn", None)
-    if btn is not None:
-        btn.setVisible(bool(getattr(planner, "_ai_expanded", False)))
-
-
 # ── A card: the event's stage and place on the arc; renames keep it ────
 
 def _row_for(planner: Any, title: str) -> Any:
@@ -247,8 +241,7 @@ def _card_extras(planner: Any, card: _BeatCard, index: int, beat: _Beat) -> None
         return
     from src.ui.ui_kit import ARC_COLOURS
     stage = row.stage_combo.currentData() or "rising"
-    card.number_label.setStyleSheet(
-        f"color: {ARC_COLOURS.get(stage, f'{T["accent-ink"]}')}; font-size: 11px; font-weight: 600;")
+    card.colour_number(ARC_COLOURS.get(stage, T["accent-ink"]))
     line = QHBoxLayout()
     line.setSpacing(4)
     combo = QComboBox(card)
@@ -256,8 +249,9 @@ def _card_extras(planner: Any, card: _BeatCard, index: int, beat: _Beat) -> None
         combo.addItem(STAGE_SHORT[s], s)
     combo.setCurrentIndex(STAGES.index(stage) if stage in STAGES else 1)
     combo.setToolTip("Arc stage")
-    combo.setStyleSheet("font-size: 10px;")
-    combo.setMaximumWidth(70)                     # as the Planner's rows had it
+    combo.setStyleSheet("QComboBox { font-size: 10px; } QComboBox:!focus:!hover { border-color: "
+                        f"{seen.read('border-field', *SURFACES, least=seen.MARK)}; }}")   # LF.8b
+    combo.setMaximumWidth(84)                     # LF.3: "Climax" is whole
     slider = QSlider(Qt.Orientation.Horizontal, card)
     slider.setRange(0, 100)
     slider.setValue(row.arc_slider.value())
@@ -283,9 +277,7 @@ def _stage_changed(planner: Any, state: dict, card: _BeatCard, _i: int) -> None:
     card.arc_slider.setValue(row.arc_slider.value())   # the row moves it to the stage's place
     card.arc_slider.blockSignals(False)
     from src.ui.ui_kit import ARC_COLOURS
-    card.number_label.setStyleSheet(
-        f"color: {ARC_COLOURS.get(combo.currentData(), f'{T["accent-ink"]}')}; "
-        "font-size: 11px; font-weight: 600;")
+    card.colour_number(ARC_COLOURS.get(combo.currentData(), T["accent-ink"]))
     _rows_to_chapter(planner)
 
 
@@ -323,7 +315,7 @@ def _confirm_remove(planner: Any, _index: int, beat: _Beat) -> bool:
     from src.ui.ui_kit import confirm_delete
     title = bare_title(beat.title)
     body = "\n".join(beat.body_lines).strip()
-    ok = confirm_delete(planner, "beat", title, empty=not (title or body))
+    ok = confirm_delete(planner, "event", title, empty=not (title or body))
     if ok:
         planner._outline_removing = True          # the last one may go too
     return ok
@@ -356,7 +348,7 @@ def _rows_follow(planner: Any) -> None:
     """After the cards change: the rows hold the same beats, in the same
     order, ticked the same; a beat's event keeps its id, stage, arc and
     text. A beat with no event gets one; an event whose beat was removed
-    goes. An outline with no beats (a slip in 📝 Source) removes nothing,
+    goes. An outline with no beats (a slip in Edit as text) removes nothing,
     unless the last beat was removed with ×."""
     panel = _panel(planner)
     if panel is None:
@@ -377,7 +369,7 @@ def _rows_follow(planner: Any) -> None:
             match[i] = row
             free.remove(row)
     unmatched = [i for i, r in enumerate(match) if r is None]
-    if unmatched and len(unmatched) == len(free):     # renamed (by the chat or in Source)
+    if unmatched and len(unmatched) == len(free):     # renamed (by the chat or as text)
         for i, row in zip(unmatched, free):
             match[i] = row
         free = []
@@ -459,7 +451,7 @@ def beat_text_to_event(main_window: Any, chapter_id: str, index: int, title: str
 
 
 def push(planner: Any) -> None:
-    """What the Planner changed itself (an event added, Auto-Order, a beat
+    """What the Planner changed itself (an event added, Put in order, a beat
     marked done elsewhere) into the cards: the beats in the events' order,
     ticked as they are, an added event as a new beat. A beat's own text
     and any beat with no event are kept."""

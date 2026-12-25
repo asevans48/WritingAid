@@ -27,13 +27,14 @@ from PyQt6.QtWidgets import (
 )
 
 from src.data import writing_habit as wh
+from src.ui import seen
 from src.ui.ui_kit import DIALOG_MARGIN, GAP, PALETTE, fit_to_screen, scrollable, text_style
 
 DAILY_MAX, WEEKLY_MAX = 50_000, 250_000
 
 
 def _link(href: str, text: str) -> str:
-    return (f"<a href='{href}' style='color:{PALETTE['primary']}; text-decoration:none'>"
+    return (f"<a href='{href}' style='color:{seen.read('primary', seen.WINDOW, 'card')}; text-decoration:none'>"
             f"{text}</a>")
 
 
@@ -128,7 +129,7 @@ class GoalDialog(QDialog):
         note = QLabel("Goals count new words in every project. Any writing, cutting or "
                       "revising keeps your streak going. The week starts on Monday.")
         note.setWordWrap(True)
-        note.setStyleSheet(text_style("ink_faint", 11))
+        note.setStyleSheet(text_style("ink_soft", 11))
         v.addWidget(note)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
                                    | QDialogButtonBox.StandardButton.Cancel)
@@ -348,7 +349,7 @@ class HabitWindow(QDialog):
         hint = QLabel("Darker squares: more words added and cut. Click a day to see what "
                       "you worked on.")
         hint.setWordWrap(True)
-        hint.setStyleSheet(text_style("ink_faint", 11))
+        hint.setStyleSheet(text_style("ink_soft", 11))
         self.body.addWidget(hint)
         self.day_label = QLabel("")
         self.day_label.setWordWrap(True)
@@ -394,7 +395,7 @@ class HabitOption:
         note = QLabel("Shared by every project. Any writing, cutting or revising keeps your "
                       "streak going; the goals count new words. The week starts on Monday.")
         note.setWordWrap(True)
-        note.setStyleSheet(text_style("ink_faint", 11))
+        note.setStyleSheet(text_style("ink_soft", 11))
         form.addRow(note)
         group.setLayout(form)
         layout.addWidget(group)

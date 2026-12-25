@@ -77,7 +77,7 @@ def test_readability_scores():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _underlines(editor):
@@ -265,9 +265,9 @@ def test_checks_menu_show_highlights_toggle(app, monkeypatch):
     act = ed._show_highlights_action
     assert act.isChecked() and act.shortcut().toString() == "Ctrl+Shift+H"
     act.setChecked(False)
-    assert not ed.editor.highlights_visible() and ed.checks_btn.text().startswith("✓ Checks · hidden")
+    assert not ed.editor.highlights_visible() and ed.checks_btn.text().startswith("Checks · hidden")
     act.setChecked(True)
-    assert ed.editor.highlights_visible() and ed.checks_btn.text().startswith("✓ Checks · 3")
+    assert ed.editor.highlights_visible() and ed.checks_btn.text().startswith("Checks · 3")
 
 
 # ── Clickable suggestion card ─────────────────────────────────────

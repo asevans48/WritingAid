@@ -1,29 +1,38 @@
 """Write's one line of tools (E.3; docs/publishing/simple_layout.md, *One
 line of tools*)::
 
-    [Arial] [12] │ B I U │ [Normal] │ ✨ Improve │ Review ▾ Insert ▾ Draft ▾ Tests ▾
+    [Arial] [12] │ B I U │ [Normal] │ ✨ Improve │ Checks ▾ Read aloud ▾ Insert ▾ Draft ▾ Feedback
 
 The ribbon (``write_ribbon``) is built as it always was, so every button is
 alive under the name the code knows and its pages stay the place a tool is
 added (``Ribbon.rows``, ``Ribbon.add``). ``dress`` then draws it differently:
-the tab names are hidden, Home's page stays in front, and each other page is
-a menu with its tab's name.
+the tab names are hidden and Home's page stays in front. **One home each
+(LF.6):** Checks and Read aloud are the ribbon's own two buttons, taken from
+its Review page; Insert and Draft are menus of those pages; Feedback opens the
+panel at that tab, whose More reports ▾ holds what the Review and Tests pages
+have left (``feedback_one_way``). Without that menu the two pages are drawn as
+menus here, as before, so nothing is out of reach.
 
 * **A menu is read from its page each time it opens** (``Line.fill``): each
-  shown widget is one entry, in the page's order, so "✓ Checks · 3" reads as
+  shown widget is one entry, in the page's order, so it reads as
   the button does and a button added later is there by itself. A button with
   a menu is a submenu that is the button's own ``QMenu``; a split button's
   submenu starts with the button's click, then holds its own menu's entries;
-  a chooser is its choices; a label is an entry that is off, and one that
+  a chooser is its choices, or heads the menu of the button it leads
+  (``leadsWith``: the drafts, over what is done with one); a label is an entry that is off, and one that
   names a chooser is said by the chooser's entry; anything else comes up in a
   small box of its own (``_Box``), and goes back where it was.
-* **Narrow:** the line never wraps. The four menus fold into More ▾, then the
+* **Narrow:** the line never wraps. The menus and Feedback fold into More ▾, then the
   font and its size, then the heading style, then whatever is left but B, I, U.
 * **Spacing (S.26):** the gap between tools grows with the line's width and
   the body text (``gaps``): DESIGN.md's 6 px at a middling window, tighter
   but never under ``low`` when narrow, wider on a large screen; a divider
   between groups is as wide as a gap (``divider_width``). The gap shrinks to
   ``low`` before anything folds, so nothing goes into More ▾ sooner.
+* **Small (LF.6):** on a line under ``small_under`` px (a 1024 px window with
+  the list open) the same tools are drawn a size smaller, so that all of them
+  are on the line there; only narrower than that do they fold. While it
+  reads, ⏸ stays on the line beside More ▾.
 * **If it cannot be drawn** the tab names come back for that run
   (``fall_back``).
 """
@@ -54,6 +63,17 @@ GAP, HOME_GAP = 3, 2
 #: line's widths over which it goes from the one to the other.
 LOW_SHARE, HIGH_SHARE, LEAST_GAP = 0.3, 0.8, 4
 NARROW, WIDE = 600, 2000
+#: The room round the words of each button after Improve.
+PAD = "3px 6px"
+#: The same on a small line: DESIGN.md's size for small buttons, less room.
+SMALL_PAD = "3px"
+#: Under this width, for a body text of 13 px, the line is drawn small.
+SMALL = 950
+#: The font's box and the most it may be wide, on a wide line and a small one;
+#: its list stays as wide as the longest font's name.
+FONT_WIDE, FONT_SMALL, FONT_LIST = 100, 64, 150
+SMALL_BOX = ("QComboBox { font-size: 12px; padding: 6px 4px 6px 5px; }"
+             " QComboBox::drop-down { border: none; width: 16px; }")
 #: How far the line can fold; see ``Line._stays``.
 MOST = 4
 
@@ -112,6 +132,13 @@ def gaps(room: int, body: int = 13) -> Tuple[int, int]:
     return round(low + (high - low) * t), low
 
 
+def small_under(body: int = 13) -> int:
+    """The line's width under which its tools are drawn small (LF.6). By the
+    width alone, never by what the tools need: drawing them small changes
+    what they need, and the line would go back and forth."""
+    return round(SMALL * body / 13)
+
+
 def divider_width(gap: int) -> int:
     """A group's divider: as wide as a gap (odd, so its line is centred), so
     that between two groups there is three gaps' room and a line."""
@@ -156,8 +183,12 @@ def _button_entry(line: "Line", menu: QMenu, btn: Any) -> QAction:
     if own is None:
         act = menu.addAction(text)
         _click_for(act, btn)
-    elif btn.popupMode() == QToolButton.ToolButtonPopupMode.MenuButtonPopup \
-            and not btn.property("clickInMenu"):
+    elif btn.property("leadsWith") is not None:
+        sub = line.new_menu(menu)
+        sub.aboutToShow.connect(lambda: _quiet(_fill_led, sub, btn))
+        act = menu.addMenu(sub)
+        act.setProperty("standsFor", btn)
+    elif btn.popupMode() == QToolButton.ToolButtonPopupMode.MenuButtonPopup:
         sub = line.new_menu(menu)
         sub.aboutToShow.connect(lambda: _quiet(_fill_split, sub, btn))
         act = menu.addMenu(sub)
@@ -200,14 +231,39 @@ def _fill_split(sub: QMenu, btn: Any) -> None:
     sub.addActions(btn.menu().actions())
 
 
-def _chooser_entry(line: "Line", menu: QMenu, box: Any) -> QAction:
+def _fill_led(sub: QMenu, btn: Any) -> None:
+    """The choices of the chooser that leads ``btn``, then its own menu."""
+    sub.clear()
+    if _gone(btn) or _gone(btn.menu()):
+        return
+    box = btn.property("leadsWith")
+    if not _gone(box):
+        box = _as(box, QComboBox)
+        head = sub.addAction(words.EDITING)
+        head.setEnabled(False)
+        head.setToolTip(_tip(box.toolTip()))
+        _choices(sub, box)
+        sub.addSeparator()
+    btn.menu().aboutToShow.emit()                  # it brings itself up to date
+    sub.addActions(btn.menu().actions())
+
+
+def _chooser_entry(line: "Line", menu: QMenu, box: Any) -> Optional[QAction]:
+    by = box.property("ledBy")
+    if not _gone(by) and not _put_away(by):
+        return None                                # it is in that button's menu
     sub = line.new_menu(menu)
     act = menu.addMenu(sub)
     sub.setProperty(words.WRITERS_WORDS, True)
     act.setText(box.accessibleName() or words.CHOOSE)
     act.setEnabled(box.isEnabled())
     act.setToolTip(_tip(box.toolTip()))
+    _choices(sub, box)
+    return act
 
+
+def _choices(sub: QMenu, box: Any) -> None:
+    """One entry for each of ``box``'s choices, the one in use ticked."""
     def choose(i: int) -> None:
         if not _gone(box) and i < box.count():
             box.setCurrentIndex(i)
@@ -215,10 +271,12 @@ def _chooser_entry(line: "Line", menu: QMenu, box: Any) -> QAction:
     for i in range(box.count()):
         one = sub.addAction(box.itemIcon(i), box.itemText(i).replace("&", "&&"))
         one.setData("line")                        # may be the writer's own words
+        one.setProperty(words.WRITERS_WORDS, True)
+        one.setProperty("standsFor", box)
+        one.setEnabled(box.isEnabled())
         one.setCheckable(True)
         one.setChecked(i == box.currentIndex())
         one.triggered.connect(lambda _=False, n=i: _quiet(choose, n))
-    return act
 
 
 def _label_entry(menu: QMenu, label: Any) -> Optional[QAction]:
@@ -297,7 +355,7 @@ def menu_button(parent: QWidget, name: str, tip: str) -> QToolButton:
     btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
     btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
     btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-    plain(btn, 12, "3px 6px")
+    plain(btn, 12, PAD)
     wr.focus_ring(btn)
     btn.setToolTip(tip)
     btn.setAccessibleName(name)
@@ -311,7 +369,9 @@ def menu_button(parent: QWidget, name: str, tip: str) -> QToolButton:
 # ── The line ───────────────────────────────────────────────────────────
 
 class Line(QWidget):
-    """Home's page, then the four menus, or More ▾ where there is no room."""
+    """Home's page, then Checks ▾, Read aloud ▾, Insert ▾, Draft ▾ and
+    Feedback, or More ▾ where there is no room. ``buttons`` has them in order
+    by name; ``menus`` those with a menu; ``pages`` those read from a page."""
 
     def __init__(self, ribbon: Any, ce: Any):
         super().__init__(ribbon)
@@ -323,9 +383,14 @@ class Line(QWidget):
         self._style = _addr(ce.heading_combo)
         self._away: set = set()                    # what ``fit`` has hidden of Home's
         self._made: Dict[int, List[QMenu]] = {}    # submenus made for a menu, till it is read again
-        self._busy = self.put_by = False
+        self._busy = self.put_by = self.small = False
+        self._shortened = False                    # Checks' words, on a small line
         self.menus: Dict[str, QMenu] = {}
         self.buttons: Dict[str, QToolButton] = {}
+        self.pages: List[str] = []
+        self.lent: List[QToolButton] = []          # the Review page's two, given back by ``fall_back``
+        self.ce = ce
+        self.way = getattr(ce, "feedback_one_way", None)   # LF.5: Feedback's More reports ▾
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 3, 0, 0)
         row.setSpacing(GAP)
@@ -333,13 +398,18 @@ class Line(QWidget):
         self.divider = wr._separator()
         row.addWidget(self.divider)
         for i, name in enumerate(wr.TABS):
-            if name == wr.HOME:
+            if name == wr.HOME or (name in (wr.REVIEW, wr.TESTS) and self.way is not None):
                 continue
             self.buttons[name] = btn = self._menu_button(name, ribbon.bar.tabToolTip(i))
             self.menus[name] = menu = btn.menu()
+            self.pages.append(name)
             menu.aboutToShow.connect(lambda n=name: _quiet(self.fill, n))
-            row.addWidget(btn)
         self.more = self._menu_button(words.MORE, words.MORE_TIP)
+        self.buttons[words.FEEDBACK] = self._feedback_button()
+        self._borrow()
+        for btn in self.buttons.values():
+            row.addWidget(btn)
+            btn.show()
         self.more.menu().aboutToShow.connect(lambda: _quiet(self._fill_more))
         self.more.hide()
         row.addWidget(self.more)
@@ -347,10 +417,85 @@ class Line(QWidget):
         self.page = ribbon.stack.widget(wr.TABS.index(wr.HOME))
         self.page.installEventFilter(self)
         ribbon.rows[wr.HOME].setSpacing(HOME_GAP)
+        ce.font_combo.view().setMinimumWidth(FONT_LIST)
         self.fit()
 
     def _menu_button(self, name: str, tip: str) -> QToolButton:
         return menu_button(self, name, tip)
+
+    def _feedback_button(self) -> QToolButton:
+        btn = QToolButton(self)
+        btn.setObjectName("writeLineFeedback")
+        btn.setText(words.FEEDBACK)
+        btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        plain(btn, 12, PAD)
+        wr.focus_ring(btn)
+        btn.setToolTip(words.FEEDBACK_TIP)
+        btn.setAccessibleName(words.FEEDBACK)
+        btn.setAccessibleDescription(words.FEEDBACK_TIP.split(": ", 1)[-1])
+        btn.clicked.connect(lambda _=False: _quiet(self.show_feedback))
+        return btn
+
+    def _borrow(self) -> None:
+        """Checks and Read aloud, the very buttons, from the Review page:
+        their words, their count and their menus are kept by their own code."""
+        mine = {}
+        for name, attr in ((words.CHECKS, "checks_btn"), (words.READ_ALOUD, "tts_speak_btn")):
+            btn = getattr(self.ce, attr, None)
+            if btn is None:
+                continue
+            self.ribbon.rows[wr.REVIEW].removeWidget(btn)
+            self.lent.append(btn)
+            self._dress(btn, False)
+            mine[name] = btn
+            self.menus[name] = btn.menu()
+        order = [*mine, *self.pages]
+        self.buttons = {**mine, **self.buttons}
+        self.menus = {name: self.menus[name] for name in order}
+
+    def _dress(self, btn: QToolButton, small: bool) -> None:
+        plain(btn, 11 if small else 12, SMALL_PAD if small else PAD)
+        if btn.popupMode() == QToolButton.ToolButtonPopupMode.MenuButtonPopup:
+            wr._split_button(btn, 13 if small else 15)
+        wr.focus_ring(btn)
+
+    def draw_small(self, small: bool) -> None:
+        """The line's tools a size smaller, or as they were."""
+        if small == self.small:
+            return
+        self.small = small
+        improve = [w for w in _widgets(self.ribbon.rows[wr.HOME])
+                   if w.inherits("QToolButton") and w.property("text") == wr.IMPROVE]
+        for btn in (*self.buttons.values(), self.more, *improve):
+            self._dress(_as(btn, QToolButton), small)
+        for box in (self.ce.font_combo, self.ce.heading_combo):
+            sheet = (box.styleSheet() or "").replace(SMALL_BOX, "")
+            box.setStyleSheet(sheet + SMALL_BOX if small else sheet)
+        self.ce.font_combo.setMaximumWidth(FONT_SMALL if small else FONT_WIDE)
+
+    def _say_checks(self) -> None:
+        """Checks' words on a small line: its count, or off. What else it says
+        (drafting, highlights hidden) is in its tooltip and its menu, and is
+        on the button again where there is room."""
+        btn = self.buttons.get(words.CHECKS)
+        if btn is None:
+            return
+        if self.small:
+            short = btn.text().replace(words.DRAFTING_MARK, "").replace(words.HIDDEN, words.OFF)
+            if short != btn.text():
+                btn.setText(short)
+                self._shortened = True
+        elif self._shortened:
+            self._shortened = False
+            self.ce._update_checks_button()
+
+    def give_back(self) -> None:
+        self.draw_small(False)
+        for n, btn in enumerate(self.lent):
+            self.ribbon.rows[wr.REVIEW].insertWidget(n, btn)
+            btn.show()
+        self.lent = []
 
     # ── The menus, read from the pages ──────────────────────────────
 
@@ -367,7 +512,11 @@ class Line(QWidget):
                 sub.deleteLater()
 
     def fill(self, name: str) -> None:
-        """The menu of ``name`` as its page is now."""
+        """The menu of ``name`` as its page is now; Checks' and Read aloud's
+        bring themselves up to date."""
+        if name not in self.pages:
+            self.menus[name].aboutToShow.emit()
+            return
         self.ribbon.tab_shown.emit(name)           # the page brings itself up to date, as ever
         menu, row = self.menus[name], self.ribbon.rows[name]
         self._empty(menu)
@@ -387,11 +536,16 @@ class Line(QWidget):
             if _addr(w) in self._away and not _is_divider(w):
                 _quiet(_entry, self, menu, w, row)
         menu.addSeparator()
-        for name, sub in self.menus.items():
-            act = menu.addMenu(sub)
-            act.setText(name)
+        for name, btn in self.buttons.items():
+            if btn in self._reading():
+                continue                           # it is on the line
+            if name in self.pages:
+                act = menu.addMenu(self.menus[name])
+                act.setText(name)
+                act.setToolTip(btn.toolTip())
+            else:
+                act = _button_entry(self, menu, btn)
             act.setData("line")
-            act.setToolTip(self.buttons[name].toolTip())
 
     # ── What the code asks to see ───────────────────────────────────
 
@@ -400,15 +554,26 @@ class Line(QWidget):
         btn = self.more if btn.isHidden() else btn
         return btn.mapToGlobal(btn.rect().bottomLeft())
 
-    def open(self, name: str) -> None:
-        """The menu ``name`` under its button; Home is always in view."""
-        if name in self.menus and self.isVisible():
-            self.menus[name].popup(self._under(name))
+    def show_feedback(self) -> None:
+        """The panel open at Feedback, where it was left."""
+        self.ce._show_right_panel(self.ce.feedback_widget)
 
-    def open_own_menu(self, name: str, button: Any) -> None:
-        """One of the page's buttons asked to show its menu."""
-        if self.isVisible():
-            button.menu().popup(self._under(name))
+    def open(self, name: str) -> Optional[QMenu]:
+        """The menu ``name`` under its button, and that menu; Home is always
+        in view. A page whose tools have a home elsewhere opens that: Review
+        is Checks ▾, Tests is Feedback's More reports ▾."""
+        if not self.isVisible():
+            return None
+        if name == wr.TESTS and name not in self.menus:
+            return self.way.open_menu()
+        if name == words.FEEDBACK:
+            self.show_feedback()
+            return None
+        name = words.CHECKS if name == wr.REVIEW and name not in self.pages else name
+        menu = self.menus.get(name)
+        if menu is not None:
+            menu.popup(self._under(name))
+        return menu
 
     def bring_up(self, widget: QWidget, row: Any, name: str) -> Optional[_Box]:
         if row.indexOf(widget) < 0:
@@ -430,7 +595,7 @@ class Line(QWidget):
 
     def _stays(self, widget: QWidget, level: int) -> bool:
         """Is ``widget`` of Home's on the line at ``level``? 0: all, with the
-        four menus; 1: all, with More ▾; 2: not the font and its size;
+        menus and Feedback; 1: all, with More ▾; 2: not the font and its size;
         3: nor the heading style; 4: only B, I and U."""
         if level >= 2 and _addr(widget) in self._font:
             return False
@@ -441,7 +606,7 @@ class Line(QWidget):
 
     def _plan(self, level: int) -> List[Tuple[QWidget, bool]]:
         """Each widget of Home's, and whether it is on the line; a divider
-        only between two that are. What its own code hid is left out."""
+        only between two that are, and none on a small line. What its own code hid is left out."""
         out: List[Tuple[QWidget, bool]] = []
         divider: Optional[QWidget] = None
         for w in _widgets(self.ribbon.rows[wr.HOME]):
@@ -449,7 +614,7 @@ class Line(QWidget):
                 continue
             if _is_divider(w):
                 out.append((w, False))
-                divider = w if any(on for _w, on in out) else None
+                divider = w if not self.small and any(on for _w, on in out) else None
                 continue
             on = self._stays(w, level)
             if on and divider is not None:
@@ -466,9 +631,15 @@ class Line(QWidget):
 
     def _need(self, level: int, gap: Optional[int] = None) -> int:
         gap = self.gap if gap is None else gap
-        tail = [divider_width(gap)] + [_wide(b) for b in (
-            [self.more] if level else self.buttons.values())]
+        tail = ([] if self.small else [divider_width(gap)]) + [_wide(b) for b in (
+            [*self._reading(), self.more] if level else self.buttons.values())]
         return self._home_wide(level, gap) + sum(tail) + gap * len(tail)
+
+    def _reading(self) -> List[QToolButton]:
+        """⏸ or ▶ while it reads: on the line however narrow, but not at the
+        cost of B, I and U's line being cut."""
+        btn = self.buttons.get(words.READ_ALOUD)
+        return [btn] if btn is not None and btn.text()[:1] in ("⏸", "▶") else []
 
     def _space(self, gap: int) -> None:
         """The gaps on the line and Home's page, and the dividers' widths
@@ -490,7 +661,11 @@ class Line(QWidget):
         self._busy = True
         try:
             room = self.width()
-            want, low = gaps(room, _body_px())
+            body = _body_px()
+            want, low = gaps(room, body)
+            self.draw_small(room < small_under(body))
+            low -= self.small                      # a last px each before anything folds
+            self._say_checks()
             # The least gap decides what folds; then the widest gap that fits.
             level = next((n for n in range(MOST) if self._need(n, low) <= room), MOST)
             self._space(next((g for g in range(want, low - 1, -1)
@@ -501,15 +676,19 @@ class Line(QWidget):
                 (self._away.discard if on else self._away.add)(_addr(w))
                 if _put_away(w) == on:
                     w.setVisible(on)
+            here = self._reading() if level else list(self.buttons.values())
             for btn in self.buttons.values():
-                btn.setVisible(level == 0)
+                btn.setVisible(btn in here)
             self.more.setVisible(level > 0)
+            self.divider.setVisible(not self.small)
             top = self.ribbon.rows[wr.HOME].contentsMargins().top()
-            tall = max((w.sizeHint().height() for w, _on in plan if not _is_divider(w)), default=0)
+            tall = max((w.sizeHint().height() for w, on in plan if on and not _is_divider(w)),
+                       default=0)
             size = QSize(self._home_wide(level), tall + top)
             if self.ribbon.stack.size() != size or self.ribbon.stack.maximumSize() != size:
                 self.ribbon.stack.setFixedSize(size)
                 self.updateGeometry()
+            self.layout().activate()               # placed now, not a moment later
         except Exception as e:                     # noqa: BLE001 never escape an event
             print(f"[write line] {e}")
         finally:
@@ -518,6 +697,11 @@ class Line(QWidget):
     def resizeEvent(self, event) -> None:          # noqa: N802
         super().resizeEvent(event)
         self.fit()
+
+    def event(self, event) -> bool:
+        if event.type() == QEvent.Type.LayoutRequest and not self._busy:
+            soon(self.fit, self)                   # LF.6: Checks' count or Pause changed its words
+        return super().event(event)
 
     def showEvent(self, event) -> None:            # noqa: N802
         super().showEvent(event)
@@ -567,6 +751,7 @@ def fall_back(ribbon: Any, why: Any = "asked for") -> None:
     if line is not None:
         line.put_by = True                         # it fits nothing from here on
         line.hide()
+        line.give_back()
         for w in _widgets(ribbon.rows[wr.HOME]):
             if _addr(w) in line._away:
                 w.show()

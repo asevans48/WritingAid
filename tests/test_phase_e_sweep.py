@@ -33,7 +33,7 @@ from src.ui import screen_groups as sg  # noqa: E402
 
 TABLE = {"layout/told", "layout/list_open", "layout/project_rows_open", "layout/panel_tab",
          "layout/status_open"}                                  # and preview/look/<kind>
-MENUS = ("Review", "Insert", "Draft", "Tests")
+MENUS = ("Review", "Insert", "Draft", "Tests")                   # the pages
 
 
 def _settle(app, n=4):  # noqa: F811
@@ -86,6 +86,20 @@ def _way(win, look, line):
         return None if row is not None else f"no row says {name}"
     if start.startswith("The open subproject's row"):
         return None if look.rows("chapter") and look.rows("manuscript") else "no part is listed"
+    if start == "On the line above the page":        # LF.6: Checks and Read aloud
+        said = name.split(" ▸ ")
+        button = ce.write_ribbon.line.buttons[said[0]]
+        if not button.isVisible() or lc._plain(button.text()) != lc._plain(said[0]):
+            return f"{said[0]} is not on the line"
+        want = tuple(_bare(x) for x in said)
+        return None if len(want) == 1 or want in _paths(look) else f"not under {want}"
+    if start == "Feedback ▸ More reports ▾":         # LF.6: what was Analyze and Tests
+        more = ce.feedback_one_way.head.more_btn
+        want = tuple(_bare(x) for x in ("More reports", *name.split(" ▸ ")))
+        if lc._plain(more.text()) != "more reports" or not look.drawn(more):
+            return "no More reports ▾"
+        return None if name == "More reports" or any(p[:len(want)] == want for p in _paths(look)) \
+            else f"not under {want}"
     if start.endswith("▾, above the page"):
         menu = start.split(" ▾")[0]
         button = ce.write_ribbon.line.buttons[menu]
@@ -94,8 +108,7 @@ def _way(win, look, line):
         if find["what"] == "tab":
             return None
         want = (lc._plain(menu),) + tuple(_bare(x) for x in name.split(" ▸ "))
-        # Read Aloud's and Write a draft's clicks head their own menu; a part's
-        # choices (a test's name) can be deeper.
+        # A part's choices (a test's name) can be deeper.
         return None if any(p[:len(want)] == want for p in _paths(look)) else f"not under {want}"
     if after == "On the one line of tools, always":
         line_of = ce.write_ribbon.line
@@ -119,6 +132,9 @@ def _way(win, look, line):
     if after == "The chat's More ▾":
         more = win.chat_widget.more_btn
         more.menu().aboutToShow.emit()
+        if find["what"] == "action":                 # LF.8: Clear, which is New chat
+            return None if not more.isHidden() and tuple(find["path"][1:]) in [
+                p for p, _a in lc.entries(more.menu())] else "not in More ▾"
         want = lc._addr(lc.find_widget(win, find))
         return None if not more.isHidden() and want in [
             lc._addr(a.property("standsFor")) for _p, a in lc.entries(more.menu())] else "not in More ▾"
@@ -218,7 +234,7 @@ def test_every_control_there_was_is_there(win):
                                                    sorted(set(MOVED["reads otherwise"]) - gone),
                                                    "new since", sorted(set(after) - set(before)))
     for key, (piece, is_now) in MOVED["reads otherwise"].items():
-        assert piece.startswith("E."), key
+        assert piece.startswith(("E.", "S.", "LF.")), key
         assert is_now in after, (key, is_now)
     assert [x for x in BEFORE_E["menu bar"] if x not in now["menu bar"]] == []
 
@@ -260,9 +276,10 @@ def test_a_tab_a_tool_a_section_and_an_entry_added_later_show(app, win):  # noqa
     win.tab_widget.removeTab(win.tab_widget.indexOf(page))
     lc.open_part(win, None)
     paths = _paths(lc.Look(win))
-    for name in MENUS:
-        assert (name.lower(), f"later {name.lower()}") in paths
-    assert ("review", "checks", "later check") in paths
+    for name in MENUS:                               # LF.6: Review's and Tests' are in More reports ▾
+        head = {"Review": "more reports", "Tests": "more reports"}.get(name, name.lower())
+        assert (head, f"later {name.lower()}") in paths
+    assert ("checks", "later check") in paths
     ce._show_right_panel(said)
     _settle(app)
     assert ce.feedback_widget.isAncestorOf(said) and not said.visibleRegion().isEmpty()
@@ -462,13 +479,16 @@ def _in_the_older_code(tmp_path, settings):
     kept.parent.mkdir(parents=True)
     shutil.copyfile(settings, kept)
     then = tmp_path / "lines as E.1 found them.json"            # one word has changed since (E.13)
+    # and LF.6 gave many another home: each says how it was found ("was")
     now = Path(lc.LINES).read_text(encoding="utf-8")
     assert now.count('"Kind ▸ Novella"') == 1
     data = json.loads(now.replace('"Kind ▸ Novella"', '"Kind ▸ Novel"'))
     later = ("Prose Profile of this chapter", "Mark a point of change here…")   # PC.3, PC.6
+    data["lines"] = [{**x, **x.get("was", {})} for x in data["lines"]]
     data["lines"] = [dict(x, entries=[e for e in x["entries"] if e not in later])
                      if "entries" in x else x
-                     for x in data["lines"] if not x["piece"].startswith("PC.")]  # added after E
+                     for x in data["lines"]                       # added after E: PC, and LF.24's one entry
+                     if not x["piece"].startswith("PC.") and x["piece"] != "LF.24"]
     then.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     run = subprocess.run([sys.executable, "-c", OLD_CODE, str(then)], cwd=str(old),
                          capture_output=True, text=True, timeout=240,
@@ -569,8 +589,9 @@ class Walk:
 
 
 #: The same steps were 11 clicks before the phase (worked out from E.1's record)
-#: and are 11 now; the other 3 are Preview and its look, which Write had no view of.
-CLICKS = 14
+#: and are 10 now (LF.6: Checks ▾ is on the line); the other 3 are Preview and its
+#: look, which Write had no view of.
+CLICKS = 13
 
 
 def test_the_first_five_minutes_by_the_words_on_screen(app, win, monkeypatch):  # noqa: F811
@@ -606,7 +627,8 @@ def test_the_first_five_minutes_by_the_words_on_screen(app, win, monkeypatch):  
     walk.row(part.title)                                        # and back to the chapter
     assert me.isVisible() and _ce(win).chapter.id == part.id
     ce = _ce(win)
-    checks = walk.entry(walk.button("Review", ce.write_ribbon), "Checks")
+    checks = walk.button("Checks", ce.write_ribbon)              # LF.6: one click fewer than Review ▾
+    checks.aboutToShow.emit()
     assert "spelling" in [lc._plain(a.text()) for a in checks.actions()]
     walk.button("List", me.left_panel)                          # ‹ List, then List ›
     assert not me.left_panel.isVisible()

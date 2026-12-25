@@ -6,7 +6,7 @@ function is one file's call line, and does nothing in Light: Light is
 today's app.
 
 * ``segment_bar(bar)``: the Companion's "This chapter · Whole book ·
-  Results" row drawn as a segmented control. The same ``QTabBar``,
+  Reports" row drawn as a segmented control. The same ``QTabBar``,
   restyled, its parts sharing the panel's width: the same three choices, order, tooltips, keys and remembered
   view, and the same count of inner tabs (three).
 * ``chat_block(is_user, inner)``: a chat message as a block across the
@@ -38,9 +38,12 @@ def segment_bar(bar: Any) -> None:
         bar.setExpanding(True)                    # equal parts across the panel, as the mock
         bar.setStyleSheet(
             f"QTabBar {{ background: {T['canvas']}; border: 1px solid {T['border-subtle']};"
-            f" border-radius: {T['radius-md']}px; padding: 2px; }}"
+            f" border-radius: {T['radius-md']}px; padding: 2px;"
+            # The bar's own size, as its tabs': Qt measures a name with it (``tab_names``).
+            # Without it "Reports (5)" was cut at both ends at 300 px (LF.13).
+            f" font-size: {fonts.px('inner-tab')}px; font-weight: 500; }}"
             f"QTabBar::tab {{ background: transparent; border: 1px solid transparent;"
-            f" border-radius: {T['radius-sm']}px; color: {T['text-soft']}; padding: 3px 10px;"
+            f" border-radius: {T['radius-sm']}px; color: {T['text-soft']}; padding: 3px 4px;"
             f" margin: 0; font-size: {fonts.px('inner-tab')}px; font-weight: 500; }}"
             f"QTabBar::tab:hover {{ color: {T['text']}; }}"
             f"QTabBar::tab:selected {{ background: {T['card']}; color: {T['text']};"

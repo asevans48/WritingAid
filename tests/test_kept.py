@@ -64,7 +64,7 @@ def test_the_lists_names_are_measured_whatever_python_throws_away():
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    yield QApplication.instance() or QApplication([])
+    yield QApplication.instance()
 
 
 def test_it_is_told_what_it_takes_and_goes_with_its_owner(qapp):

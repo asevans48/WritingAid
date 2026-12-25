@@ -20,7 +20,7 @@ from tests.chat_stand import project, stand  # noqa: E402
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _settle(app):

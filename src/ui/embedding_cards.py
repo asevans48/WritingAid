@@ -36,7 +36,7 @@ DOWNLOAD = "Download"
 MARK = "≈"
 KIND_WORDS = "Search by meaning"
 STATES = {"in_use": ("In use", "primary"), "here": ("On this computer", "success-text"),
-          "later": ("Not downloaded", "text-soft"),
+          "later": ("Not downloaded", "ink_soft"),
           "cannot": ("Cannot be used yet", "warning-text")}
 
 
@@ -98,7 +98,7 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
         chips = [STATES[state]]               # the kind leads the line: the card fits at 150%
         own = mid in mine
         if own:
-            chips.append(("Added", "text-soft"))
+            chips.append(("Added", "ink_soft"))
         out.append({"kind": KIND, "id": f"{KIND}:{mid}", "model_id": mid,
                     "name": em.name_of(mid), "tip": mid, "chips": chips,
                     "line": " · ".join(b for b in (KIND_WORDS, what, size) if b),

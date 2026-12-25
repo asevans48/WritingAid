@@ -90,7 +90,7 @@ def test_the_scorecard_shows_the_change(qapp, tmp_path, monkeypatch):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 

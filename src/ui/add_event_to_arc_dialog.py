@@ -128,7 +128,7 @@ class AddEventToArcDialog(QDialog):
     ) -> None:
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(
-            "Refine the beat and pick where it lands on the arc, "
+            "Refine the event and pick where it lands on the arc, "
             "then click <b>Add</b> to drop it on the chapter's "
             "plot arc."))
 
@@ -197,7 +197,7 @@ class AddEventToArcDialog(QDialog):
         self._desc_edit = QPlainTextEdit()
         self._desc_edit.setPlaceholderText(
             "Optional notes — context, character motivation, "
-            "what the beat sets up, etc.")
+            "what the event sets up, etc.")
         self._desc_edit.setPlainText(proposed_description or "")
         self._desc_edit.setMaximumHeight(140)
         form.addRow("Description", self._desc_edit)

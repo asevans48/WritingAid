@@ -36,7 +36,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="novel", text=SCRIPT):
@@ -136,6 +136,9 @@ class _Service:
 
     def speak(self, text):
         self.said.append(text)
+
+    def set_callbacks(self, **_hears):          # LF.19: who the voice speaks to
+        pass
 
     def stop(self):
         pass
@@ -366,12 +369,12 @@ def test_the_menus_and_the_key_add_cues_and_speakers(app, tmp_path):
         go = next(a for a in listed.actions() if a.text().startswith("0:01"))
         go.trigger()
         assert ed.textCursor().selectedText() == "[B-ROLL: The pier at night]"
-        # The Insert tab's 📝 arrow has the same menu, shown for a script.
-        ann = ce.write_ribbon.findChildren(type(ce.scene_break_btn))
-        arrow = next(b for b in ann if b.menu() is not None and b.text().startswith("📝"))
-        entry = next(a for a in arrow.menu().actions() if a.text() == smu.MENU)
-        arrow.menu().aboutToShow.emit()
-        assert entry.isVisible()
+        # Insert ▾ has the same menu, shown for a script (LF.6: an entry of its own).
+        line = ce.write_ribbon.line
+        line.fill("Insert")
+        entry = next(a for a in line.menus["Insert"].actions() if a.text() == smu.MENU)
+        entry.menu().aboutToShow.emit()
+        assert "B-roll" in [a.text().strip() for a in entry.menu().actions()]
         # Ctrl+Shift+K: the menu at the text cursor.
         assert ce.script_marks_action.shortcut().toString() == "Ctrl+Shift+K"
         shown = smu.popup(ce)
@@ -394,11 +397,10 @@ def test_a_novel_has_no_new_entry_and_the_key_does_nothing(app, tmp_path):
         assert [a.text() for a in more.actions()] == \
             [a for a in [a.text() for a in more.actions()] if a != smu.MENU]
         assert smu.MENU not in [a.text() for a in more.actions()]
-        ann = ce.write_ribbon.findChildren(type(ce.scene_break_btn))
-        arrow = next(b for b in ann if b.menu() is not None and b.text().startswith("📝"))
-        arrow.menu().aboutToShow.emit()
-        entry = next(a for a in arrow.menu().actions() if a.text() == smu.MENU)
-        assert not entry.isVisible()
+        line = ce.write_ribbon.line
+        line.fill("Insert")
+        assert ce.cue_btn.isHidden()
+        assert smu.MENU not in [a.text() for a in line.menus["Insert"].actions()]
         assert smu.popup(ce) is None
         ce.script_marks_action.trigger()
         assert ce.editor.toPlainText() == before

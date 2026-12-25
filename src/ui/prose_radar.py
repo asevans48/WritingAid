@@ -164,7 +164,7 @@ class Radar(QWidget):
             y = lab.y() + (-6 if lab.y() < cy - 4 else (fm.ascent() + 6 if lab.y() > cy + 4
                                                          else fm.ascent() / 2))
             x = max(2.0, min(w - tw - 2.0, x))
-            p.setPen(QColor(theme.color("text-soft")))
+            p.setPen(QColor(theme.color("ink_soft")))
             p.drawText(QPointF(x, y), text)
         p.end()
 
@@ -215,7 +215,7 @@ class Meters(QWidget):
             p.drawRoundedRect(bar, 2.5, 2.5)
             p.setBrush(colour)
             p.drawRoundedRect(QRectF(0, top + 20, w * m.reach(), 5), 2.5, 2.5)
-            mark = QColor(theme.color("text-soft"))
+            mark = QColor(theme.color("ink_soft"))
             p.setBrush(mark)
             p.drawRect(QRectF(w * 0.6 - 1, top + 18, 2, 9))      # the target's middle
         p.end()

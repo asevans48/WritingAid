@@ -83,8 +83,8 @@ def close(app: Any, win: Any) -> None:
 
 
 def capture(folder: Path, patch: Any = None) -> Dict[str, Dict[str, str]]:
-    from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    from tests.one_app import one_app
+    app = one_app()
     undo = []
 
     def keep(obj: Any, name: str, value: Any) -> None:

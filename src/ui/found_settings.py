@@ -46,7 +46,7 @@ def add(dialog: Any, form: Any) -> None:
     h.addWidget(dialog.forget_found_btn)
     dialog.forget_found_note = QLabel("")
     dialog.forget_found_note.setWordWrap(True)
-    dialog.forget_found_note.setStyleSheet(f"color: {T['text-soft']};")
+    dialog.forget_found_note.setStyleSheet(f"color: {T['ink_soft']};")
     h.addWidget(dialog.forget_found_note, 1)
     form.addRow(row)
     add_tuning(dialog, form)                    # X.8
@@ -77,7 +77,7 @@ def add_tuning(dialog: Any, form: Any) -> None:
     form.addRow(label, combo)
     line = QLabel("")
     line.setWordWrap(True)
-    line.setStyleSheet(f"color: {T['text-soft']};")
+    line.setStyleSheet(f"color: {T['ink_soft']};")
     dialog.found_tuning_line = line
     form.addRow(line)
     dialog.found_tuning_check = None

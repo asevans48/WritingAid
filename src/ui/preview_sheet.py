@@ -5,10 +5,11 @@
 and paints it: the pages of a look with a paper one under another, each a
 white sheet (the page's paper colour in both themes) with its running header
 or its number, scaled to the width there is; a look with no paper (E-book) as
-one column that scrolls. The smallest words are never under ``LEAST_PX``:
-where the width asks for less, the sheet scrolls sideways instead. It starts
-where the words do: the margins are out of sight first, and in a panel too
-narrow for a whole line, the lines' ends.
+one column that scrolls. Its words are never under ``LEAST_PX``, the type
+scale's smallest size (LF.8b; LF.3 had let them go to about 7). In a narrow
+panel the sheet's margins are out of sight first; in one too narrow for a
+whole line at that size (under about 420 px), it starts where the lines do
+and is moved sideways, with a bar under it, to see their ends.
 
 It is a picture: the text can be selected and copied, nothing can be typed,
 no link opens and nothing is loaded.
@@ -16,6 +17,7 @@ no link opens and nothing is loaded.
 
 from __future__ import annotations
 
+import math
 from contextlib import contextmanager
 from typing import Any, Iterator, List, Optional, Tuple
 
@@ -28,7 +30,8 @@ from src.export import standard_manuscript as sm
 from src.ui import theme
 
 PAD, GAP = 8, 12                 # round the sheets, and between two
-LEAST_PX = 9                     # the body's words are 12 points on paper
+LEAST_PX = 10                    # DESIGN.md's smallest; the body's words are 12 points on paper
+EDGE = 4                         # beside the lines when the margins are out of sight
 BODY_PT = 12
 MOST = 1.25                      # no larger than this, however wide the panel
 COLUMN = 34 * 16                 # E-book: 34 em of a 16 px font
@@ -52,6 +55,7 @@ class Sheet(QAbstractScrollArea):
         self.setFrameShape(QFrame.Shape.NoFrame)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)   # until a line does not fit
         self.viewport().setCursor(Qt.CursorShape.IBeamCursor)
         self.page: Any = None                # what is drawn (``preview_pages.Page``)
         self.doc: Optional[QTextDocument] = None
@@ -149,11 +153,13 @@ class Sheet(QAbstractScrollArea):
             bar.setRange(0, 0)
             side.setRange(0, 0)
             return
-        paper = self.page.paper
+        paper, whole_lines = self.page.paper, True
         if paper is None:
             self._scale = 1.0
         else:
-            self._scale = max(LEAST_PX / BODY_PT, min(MOST, (room - 2 * PAD) / paper.width))
+            sheet = (room - 2 * PAD) / paper.width
+            self._scale = max(LEAST_PX / BODY_PT, min(MOST, sheet))
+            whole_lines = (paper.width - 2 * paper.margin) * self._scale + 2 * EDGE <= room
         size = self._sheet()
         n = max(1, self._pages)
         whole = 2 * PAD + n * size.height() + (n - 1) * GAP
@@ -165,9 +171,11 @@ class Sheet(QAbstractScrollArea):
         side.setPageStep(room)
         side.setSingleStep(24)
         side.setRange(0, max(0, round(wide - room)))
-        self._side = side.maximum() // 2
-        if paper is not None and (paper.width - 2 * paper.margin) * self._scale + 8 > room:
-            self._side = min(side.maximum(), round(PAD + paper.margin * self._scale - 4))
+        self._side = side.maximum() // 2                 # the two margins are cut alike
+        if not whole_lines:                              # from the start of the lines
+            self._side = min(side.maximum(), round(PAD + paper.margin * self._scale - EDGE))
+        self.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff if whole_lines else Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         if centre or untouched:
             side.setValue(self._side)
 
@@ -287,7 +295,7 @@ class Sheet(QAbstractScrollArea):
                              f"{self.page.header}{number}")
         elif paper.numbered:
             font = QFont(self.doc.defaultFont())
-            font.setPixelSize(9 if font.pointSizeF() <= 0 else max(9, round(font.pointSizeF())))
+            font.setPixelSize(max(9, round(font.pointSizeF()), math.ceil(LEAST_PX / self._scale)))
             painter.setFont(font)
             painter.drawText(QRectF(paper.margin, paper.height - paper.margin + 5,
                                     paper.width - 2 * paper.margin, 18),

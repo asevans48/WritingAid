@@ -91,7 +91,7 @@ def test_the_brief_gives_an_editor_what_they_would_otherwise_build(tmp_path):
 
 def test_the_scorecard_shows_the_pass_and_saves_the_brief(tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication, QFileDialog
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.scorecard_widget import ScorecardWidget
     p, llm, report = _read(tmp_path)
     sc = ScorecardWidget()

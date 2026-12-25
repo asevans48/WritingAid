@@ -786,7 +786,7 @@ class ExportAudioDialog(QDialog):
 
         self.format_cb = QCheckBox("Format text for speech (expand abbreviations, add pauses)")
         self.format_cb.setToolTip(
-            "Asks your default model (Settings ▸ Models), as Read Aloud does, to\n"
+            "Asks your default model (Settings ▸ Models), as Read aloud does, to\n"
             "reformat the text for natural speech: abbreviations and numbers in words.\n"
             "Slower but produces more natural results."
         )
@@ -811,7 +811,7 @@ class ExportAudioDialog(QDialog):
         self.progress_bar.setVisible(False)
         layout.addWidget(self.progress_bar)
         self.progress_label = QLabel("")
-        self.progress_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
+        self.progress_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_soft']};")
         self.progress_label.setVisible(False)
         layout.addWidget(self.progress_label)
 

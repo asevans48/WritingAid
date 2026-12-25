@@ -151,7 +151,7 @@ class FoundRow(QFrame):
         line = first_line(getattr(item, "text", ""))
         self.line = QLabel(line)
         self.line.setWordWrap(True)
-        self.line.setStyleSheet(f"color: {T['text-soft']};")
+        self.line.setStyleSheet(f"color: {T['ink_soft']};")
         self.line.setVisible(bool(line))
         v.addWidget(self.line)
         self._short = False
@@ -208,7 +208,7 @@ class WordLine(QLabel):
         self.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse
                                      | Qt.TextInteractionFlag.LinksAccessibleByKeyboard)
         self.setToolTip(f"{WORD_HEAD} {PUT_BACK}\n\n{WORD_TIP}")
-        self.setStyleSheet(f"color: {T['text-soft']}; margin-top: 4px;")
+        self.setStyleSheet(f"color: {T['ink_soft']}; margin-top: 4px;")
         self.linkActivated.connect(self._clicked)
         self._draw()
 
@@ -263,7 +263,7 @@ class FoundView(QScrollArea):
         if not self.rows:
             none = QLabel("Nothing from the project was found for it.")
             none.setWordWrap(True)
-            none.setStyleSheet(f"color: {T['text-soft']};")
+            none.setStyleSheet(f"color: {T['ink_soft']};")
             v.addWidget(none)
         self.word_line = word_line(reply, project)          # X.8: left out or put first, with Put back
         if self.word_line is not None:
@@ -294,7 +294,7 @@ class FoundView(QScrollArea):
         fv.addWidget(self.results)
         self.note = QLabel("")
         self.note.setWordWrap(True)
-        self.note.setStyleSheet(f"color: {T['text-soft']};")
+        self.note.setStyleSheet(f"color: {T['ink_soft']};")
         fv.addWidget(self.note)
         self.find_box.setVisible(False)
         v.addWidget(self.find_box)

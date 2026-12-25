@@ -137,7 +137,7 @@ def header_html(project: Any, chapter: Any) -> str:
         nxt = cst.suggestion_for(stage, stored_statuses(project, scope, chapter.id))
     except Exception:
         return ""
-    out = (f"<span style='color:{COLORS['ink_faint']};font-weight:normal;font-size:10px'> · Stage: "
+    out = (f"<span style='color:{COLORS['ink_soft']};font-weight:normal;font-size:10px'> · Stage: "
            f"<a href='stage:menu' style='color:{T['link-ink']}'>{html.escape(cst.label(stage))} ▾</a>")
     if nxt:
         out += (f" · every {html.escape(cst.label(stage))} check passes: "
@@ -281,7 +281,7 @@ def run_chat(main_window: Any, message: str) -> bool:
             reply = "Left as they were; nothing was moved."
         elif cst.set_stage(project, scope, [c.id for c in chapters], req.stage, by="assistant"):
             reply = (f"Moved {what}. You can change any of them by hand in the Critique's "
-                     "scorecard or the Companion's header.")
+                     "scorecard or at the head of Feedback.")
             stages_changed(main_window)
         else:
             reply = "The stages couldn't be saved; nothing was moved."

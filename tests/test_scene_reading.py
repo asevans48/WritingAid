@@ -87,7 +87,7 @@ def test_a_damaged_readiness_file_means_no_reading(tmp_path, monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _open_outline(view, ch, text):

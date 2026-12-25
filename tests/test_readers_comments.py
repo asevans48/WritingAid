@@ -56,7 +56,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="novel", save=True):
@@ -370,7 +370,11 @@ def test_readers_in_the_feedback_tab_and_suggestions_on_the_fix_card(app, tmp_pa
         view = ce.readers_view
         ce._show_right_panel(ce.feedback_widget)
         app.processEvents()
-        assert not view.section.isVisible() and view.import_link.isVisible()   # nothing yet
+        assert not view.section.isVisible() and not view.import_link.isVisible()   # nothing yet
+        add = ce.feedback_one_way.readers.add_btn                # LF.5: importing is in Add ▾
+        add.menu().aboutToShow.emit()
+        assert add.isVisible() and any(a.text() == "Import readers' comments…" and a.isEnabled()
+                                       for a in add.menu().actions())
         _run(monkeypatch)
         monkeypatch.setattr("src.ui.notify.done", lambda *a, **k: None)
         assert ui.start(me, p, None, ce, path) == 7
@@ -471,7 +475,7 @@ def test_readers_names_reach_no_model(app, tmp_path, monkeypatch):
                             lambda *a, **k: pytest.fail("a model was asked"))
         assert ui.go_through(ce) == 2
         ce.companion.queue.skip()
-        # The Feedback tab's Analyze reads the writer's own entries only.
+        # "Which of these have I dealt with?" reads the writer's own entries only.
         prompts = []
         fw = ce.feedback_widget
         fw.set_ai_handler(lambda prompt, _m: prompts.append(prompt) or "ok")

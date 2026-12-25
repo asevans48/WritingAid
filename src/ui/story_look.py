@@ -37,6 +37,7 @@ from PyQt6.QtWidgets import QStyle, QStyledItemDelegate, QWidget
 from src.ui import theme
 from src.ui.styles import T
 from src.ui.kind_words import kids
+from src.ui.seen import word_ink
 
 ACT_TOKENS = ("primary", "score-ready", "score-problem", "score-needs-work", "info")
 
@@ -64,7 +65,7 @@ def _section_card(section: Any) -> None:
     if header is not None:
         header.setStyleSheet("QFrame { background: transparent; border: none; padding: 4px; }")
     section.toggle_btn.setStyleSheet(
-        f"QToolButton {{ border: none; background: transparent; color: {T['text-soft']}; }}")
+        f"QToolButton {{ border: none; background: transparent; color: {T['ink_soft']}; }}")
     fonts.give(section.title_label, "group-title", f"color: {T['text']}; background: transparent;")
     lay = section.content_layout
     lay.setContentsMargins(14, 4, 14, 12)
@@ -78,7 +79,7 @@ def plot_tabs(tabs: Any) -> None:
     bar.setStyleSheet(
         f"QTabBar {{ background: {T['card']}; border: 1px solid {T['border']};"
         f" border-radius: {T['radius-lg']}px; padding: 4px; }}"
-        f"QTabBar::tab {{ background: transparent; border: none; color: {T['text-soft']};"
+        f"QTabBar::tab {{ background: transparent; border: none; color: {T['ink_soft']};"
         f" padding: 6px 14px; margin: 2px; border-radius: {T['radius-md']}px;"
         f" {fonts.css('body')} }}"
         f"QTabBar::tab:hover {{ color: {T['text']}; }}"
@@ -134,7 +135,7 @@ def act_header(name: str, count: int, i: int) -> Optional[QWidget]:
     fonts.give(title, "group-title", f"color: {T['text']}; background: transparent;")
     row.addWidget(title)
     count_label = QLabel(f"·  {count} event{'s' if count != 1 else ''}")
-    fonts.give(count_label, "metric", f"color: {T['text-soft']}; background: transparent;")
+    fonts.give(count_label, "metric", f"color: {T['ink_soft']}; background: transparent;")
     row.addWidget(count_label)
     row.addStretch()
     w.title_label, w.count_label = title, count_label
@@ -154,7 +155,7 @@ def card_sheet() -> Optional[str]:
 def add_sheet() -> Optional[str]:
     if not on():
         return None
-    return (f"QPushButton {{ color: {T['text-soft']}; border: 1px dashed {T['border-strong']};"
+    return (f"QPushButton {{ color: {T['ink_soft']}; border: 1px dashed {T['border-strong']};"
             f" background-color: transparent; padding: 18px 10px;"
             f" border-radius: {T['radius-lg']}px; }}"
             f"QPushButton:hover {{ color: {T['text']}; border-color: {T['primary']};"
@@ -213,7 +214,7 @@ class RoleDelegate(QStyledItemDelegate):
         r = option.rect.adjusted(4, 2, -4, -2)
         if selected:
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(T["primary-fill"]))
+            painter.setBrush(QColor(word_ink("primary-fill", "on-primary")))
             painter.drawRoundedRect(r, T["radius-md"], T["radius-md"])
         elif option.state & QStyle.StateFlag.State_MouseOver:
             painter.setPen(Qt.PenStyle.NoPen)
@@ -231,7 +232,7 @@ class RoleDelegate(QStyledItemDelegate):
         painter.drawText(QRect(x, top, r.width() - 20, fm.height()),
                          int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), name)
         painter.setFont(small)
-        painter.setPen(QColor(T["on-primary"] if selected else T["text-faint"]))
+        painter.setPen(QColor(T["on-primary"] if selected else word_ink("text-faint")))
         painter.drawText(QRect(x, top + fm.height() + 2, r.width() - 20, sfm.height()),
                          int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), role)
         painter.restore()

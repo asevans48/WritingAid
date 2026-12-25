@@ -53,8 +53,7 @@ _MODIFIERS = (Qt.KeyboardModifier.ControlModifier, Qt.KeyboardModifier.AltModifi
 
 KEYS_HINT = "Space pauses or resumes · M marks the sentence (again to unmark) · Esc stops"
 NO_VOICE = ("Listening needs a speech voice, and none is set up on this computer. "
-            "Read Aloud's voice settings (right-click → More → 🔊 Text to Speech → "
-            "Voice Settings…) show what can be installed.")
+            "Settings ▸ Voice & Audio has the voices, and what can be installed.")
 
 
 # ── Speaking ───────────────────────────────────────────────────────────
@@ -566,7 +565,7 @@ def _show(owner) -> None:
     place = f"{min(s.index + 1, s.total)}/{s.total}"
     marked = f" · {len(s._marked)} marked" if s._marked else ""
     btn.setText(("▶ Resume " if s.paused else "⏸ ") + place + marked)
-    btn.setToolTip("Read Aloud: listening. " + KEYS_HINT)      # D.13b: its name first
+    btn.setToolTip("Read aloud: listening. " + KEYS_HINT)      # D.13b: its name first
     for name, on in (("tts_stop_btn", True), ("tts_read_range_btn", False)):
         w = getattr(owner, name, None)
         if w is not None:

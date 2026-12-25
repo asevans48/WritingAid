@@ -1,6 +1,6 @@
 """**Ask another model ▾** on a Tests card (piece L.4).
 
-A model's card in the Companion's Results view ends with the link **Ask
+A model's card in the Companion's Reports view ends with the link **Ask
 another model ▾** when a second model is set up (a downloaded model, a
 task's server, an online model with a key, or the one in Settings, without
 the one that made the card). It lists them; choosing one runs the same test
@@ -202,8 +202,8 @@ def _on_card(ce: Any, res: Optional[Dict[str, Any]], sentence: str) -> None:
 # ── The marks on a card's lines ────────────────────────────────────────
 
 def mark_html(mark: Any) -> str:
-    from src.ui.ui_kit import PALETTE
-    colour = PALETTE["warning_ink"] if mark.state == sr.DIFFERS else PALETTE["ink_faint"]
+    from src.ui.seen import word_ink
+    colour = word_ink("warning_ink") if mark.state == sr.DIFFERS else word_ink("ink_faint")
     return f" <span style='color:{colour}'>· {_e(mark.words)}</span>"
 
 

@@ -93,7 +93,7 @@ class SceneInspector(QWidget):
         on = scene is not None
         for b in (self.gen_clip, self.gen_image, self.edit_btn, self.more_btn):
             b.setEnabled(on)
-        soft = _c("text-soft")
+        soft = _c("ink_soft")
         if not on:
             for c in (self.who, self.sound, self.clips):
                 c.body.setText(f"<span style='color:{soft}'>Choose a scene.</span>")

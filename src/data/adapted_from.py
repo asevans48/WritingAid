@@ -26,7 +26,8 @@ link)::
   or moved to another manuscript. A move that gives a part a new id (an id
   clash) points its links at the new id (``follow_chapters``, called by
   ``chapter_move``). A link is dropped only when one of its parts is
-  deleted, after asking (``forget_chapter``).
+  deleted, after asking (``forget_chapter``); it is kept beside the deleted
+  part and comes back with it (LF.24: ``links_of``, ``put_links``).
 * A part no longer in the project, an entry in a shape this version does
   not know, and a key in a newer app's shape are kept as they are, unread.
 
@@ -246,6 +247,31 @@ def forget_chapter(project: Any, chapter_id: str) -> Optional[bool]:
     return _change(project, fn)
 
 
+def links_of(project: Any, chapter_id: str) -> Dict[str, Any]:
+    """A part's links as stored, at either end, to be kept beside it when it is
+    deleted (LF.24); {} when it has none."""
+    part = _part(project)
+    mine = {"to": part.get(chapter_id) if isinstance(part.get(chapter_id), dict) else {},
+            "from": {a: v[chapter_id] for a, v in part.items() if isinstance(v, dict) and chapter_id in v}}
+    return {k: v for k, v in mine.items() if v}
+
+
+def put_links(project: Any, chapter_id: str, kept: Dict[str, Any]) -> bool:
+    """What :func:`links_of` gave, put back for ``chapter_id``: those whose other
+    part is in the project, never over one that is there."""
+    def here(other):
+        return _chapter(project, other)[1] is not None
+
+    def fn(p):
+        for source, e in (kept.get("to") or {}).items():
+            if here(source):
+                p.setdefault(chapter_id, {}).setdefault(source, e)
+        for adaptation, e in (kept.get("from") or {}).items():
+            if here(adaptation):
+                p.setdefault(adaptation, {}).setdefault(chapter_id, e)
+    return _change(project, fn)
+
+
 def follow_chapters(project: Any, renamed: Sequence[Tuple[str, str]]) -> Optional[bool]:
     """After a chapter move gave a chapter a new id: its links, at either
     end, use the new id (never over an entry already there). None when
@@ -296,7 +322,7 @@ def saved_copy(project: Any, link: Link) -> Optional[Tuple[str, str]]:
         text = _read(path)
         if text is not None and cb.fingerprint(text) == link.print:
             number = path.stem.split("_")[-1].lstrip("0") or "0"
-            return f"Draft #{number}", text
+            return f"Version #{number}", text
     return None
 
 

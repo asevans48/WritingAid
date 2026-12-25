@@ -73,7 +73,7 @@ class TimelineFields(QGroupBox):
                                   "the stage and act above are how your story tells it.")
         self.read_as = QLabel()
         self.read_as.setWordWrap(True)
-        self.read_as.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        self.read_as.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         self.date_edit.textChanged.connect(self._show_reading)
         form.addRow("Date:", self.date_edit)
         form.addRow("", self.read_as)
@@ -106,7 +106,7 @@ class TimelineFields(QGroupBox):
             self.no_sources = QLabel("No sources yet: add them in Revise ▸ Attributions ▸ "
                                      "Sources, then tick them here.")
             self.no_sources.setWordWrap(True)
-            self.no_sources.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            self.no_sources.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             form.addRow("Sources:", self.no_sources)
 
     def _show_reading(self) -> None:

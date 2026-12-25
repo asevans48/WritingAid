@@ -30,7 +30,7 @@ def _existing(p):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -185,7 +185,7 @@ def test_every_three_fixes_action_has_a_home(app, monkeypatch):
     monkeypatch.setattr(companion_panel, "_companion_ai_enabled", lambda: True)
     cc._no_model = False
     cc.queue.chapter_loaded()
-    assert "href='three'" in card.status.text()                 # find them: a link on the card
+    assert "href='three'" in ed.feedback_one_way.head.line.text()   # find them: a link (LF.5: at the top)
     cc._no_model = True                                          # no model: quick picks
     card.three_requested.emit()
     _wait(app)

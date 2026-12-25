@@ -29,7 +29,7 @@ ALL_VALUES = list(KEYS.values()) + [TASK_KEY]
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture

@@ -40,12 +40,13 @@ from typing import Dict, Optional
 from PyQt6.QtCore import QEvent, QObject, QPoint, QRect, QSettings, QSize, Qt, pyqtSignal
 from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtWidgets import (
-    QFrame, QLabel, QLayout, QPushButton, QScrollArea, QSizePolicy, QToolButton, QVBoxLayout,
-    QWidget,
+    QFrame, QLabel, QLayout, QPushButton, QScrollArea, QSizePolicy,
+    QStyledItemDelegate, QStyleOptionViewItem, QToolButton, QVBoxLayout, QWidget,
 )
 
 from src.ui.styles import COLORS, T
 from src.ui import fonts as _fonts   # N.2: a size written here follows the type scale
+from src.ui import seen as _seen     # LF.8b: what is drawn can be read
 
 # ── Colours ─────────────────────────────────────────────────────────────
 
@@ -417,6 +418,20 @@ class CollapsibleSection(QWidget):
         self._count = ""
         self._label()
 
+    def sizeHint(self) -> QSize:
+        """As tall as its words are at the width it has. This is its ceiling in a column, and
+        Qt gives the height at the width they would like: in a narrow panel (LF.10) the lines
+        that wrapped were taken off the heading."""
+        hint = super().sizeHint()
+        if self.hasHeightForWidth():
+            hint.setHeight(max(hint.height(), self.heightForWidth(self.width())))
+        return hint
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if event.size().width() != event.oldSize().width() and self.hasHeightForWidth():
+            self.updateGeometry()
+
     def _label(self):
         arrow = "▾" if self.header.isChecked() else "▸"
         self.header.setText(f"{arrow}  {self.title}{self._count}")
@@ -460,7 +475,7 @@ def section_header(text: str) -> QLabel:
         # words themselves are not changed).
         _fonts.give(label, "eyebrow", f"color: {COLORS['ink_faint']}; padding: 8px 2px 2px 2px;")
         return label
-    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: {_fonts.px('eyebrow')}px; font-weight: bold; "
+    label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: {_fonts.px('eyebrow')}px; font-weight: bold; "
                         "letter-spacing: 1px; padding: 8px 2px 2px 2px;")
     return label
 
@@ -502,8 +517,8 @@ def status_chip(text: str, kind: str = "") -> QLabel:
             f"{_fonts.css_family('chip')} }}")
         chip.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
         return chip
-    chip.setStyleSheet(
-        f"QLabel {{ color: {colour}; border: 1px solid {colour}; border-radius: 8px;"
+    chip.setStyleSheet(                            # LF.8b: the words in the hue's step that reads
+        f"QLabel {{ color: {_seen.read(colour, 'card')}; border: 1px solid {colour}; border-radius: 8px;"
         f" padding: 1px 7px; font-size: {_fonts.px('chip')}px;"
         f" font-weight: {'bold' if _fonts.weight('chip') >= 700 else _fonts.weight('chip')};"
         f"{_fonts.css_family('chip')} }}")
@@ -518,6 +533,11 @@ PRIMARY_BUTTON = (
     f"QPushButton:disabled {{ background: {T['primary-fill-disabled']}; }}")
 
 
+# What every coloured button is given (LF.8b): the rule above, with Light's
+# darker violet under the white words.
+MAIN_BUTTON = PRIMARY_BUTTON + _seen.MAIN
+
+
 def make_main(btn, pad: str = "8px 16px", size: Optional[int] = None, bold: bool = False):
     """Colour an existing button as the screen's main action. ``pad`` is
     the padding of the plain button it was (border included), and the text
@@ -526,7 +546,7 @@ def make_main(btn, pad: str = "8px 16px", size: Optional[int] = None, bold: bool
     style. Unlike ``primary_button`` it does not make the button a dialog's
     default, so Enter does what it did before."""
     extra = (f" font-size: {_fonts.scaled(size)}px;" if size else "") + ("" if bold else " font-weight: 500;")
-    btn.setStyleSheet(PRIMARY_BUTTON + f"QPushButton {{ padding: {pad};{extra} }}")
+    btn.setStyleSheet(MAIN_BUTTON + f"QPushButton {{ padding: {pad};{extra} }}")
     btn.setCursor(Qt.CursorShape.PointingHandCursor)
     return btn
 
@@ -558,7 +578,7 @@ def make_remove(btn, pad: str = "6px 14px", size: Optional[int] = None, bold: bo
     """Keep a button that removes or stops something red (a delete, a drop,
     cancelling a paid run), sized as ``make_main`` sizes a main one."""
     extra = (f" font-size: {_fonts.scaled(size)}px;" if size else "") + ("" if bold else " font-weight: 500;")
-    btn.setStyleSheet(REMOVE_BUTTON + f"QPushButton {{ padding: {_less_edge(pad)};{extra} }}")
+    btn.setStyleSheet(REMOVE_BUTTON + _seen.REMOVE + f"QPushButton {{ padding: {_less_edge(pad)};{extra} }}")
     return btn
 
 
@@ -573,7 +593,7 @@ def primary_button(text: str, parent: Optional[QWidget] = None) -> QPushButton:
     btn = QPushButton(text, parent)
     btn.setDefault(True)
     btn.setCursor(Qt.CursorShape.PointingHandCursor)
-    btn.setStyleSheet(PRIMARY_BUTTON)
+    btn.setStyleSheet(MAIN_BUTTON)
     return btn
 
 
@@ -591,12 +611,15 @@ DIALOG_MARGIN = (_LARGE_SPACING["dialog-margin"] if _fonts.is_large()
 
 
 def text_style(tone: str = "ink_faint", size: Optional[int] = None, *,
-               bold: bool = False, italic: bool = False, extra: str = "") -> str:
+               bold: bool = False, italic: bool = False, extra: str = "", grey: bool = False) -> str:
     """A label's style sheet from the palette: ``tone`` is a ``PALETTE``
-    name (or "" for the default text colour)."""
+    name (or "" for the default text colour). ``grey``: it sits on the
+    window's own grey, where Light needs the hue's darker step (LF.14)."""
     colour = COLORS[tone] if tone in COLORS else T.get(tone, "") if tone else ""
     if colour and _fonts.theme.is_nocturne():          # N.4: words that read on a card
         colour = _fonts.theme.readable(colour, T["card"])
+    elif colour and grey:
+        colour = _seen.word_ink(colour)
     parts = [f"color: {colour};" if colour else ""]
     if size:
         parts.append(f"font-size: {_fonts.scaled(size)}px;")
@@ -634,11 +657,18 @@ def plain_qss(selector: str = "QPushButton", size: int = 11, pad: str = "3px 8px
             f"{selector}::menu-indicator {{ image: none; }}")
 
 
+def plain_look(selector: str = "QPushButton", size: int = 11, pad: str = "3px 8px",
+               bold: bool = False) -> str:
+    """``plain_qss``, with words that can be read on a button that cannot be
+    used yet (LF.8b). For a screen that writes a plain button's rule itself."""
+    return plain_qss(selector, size, pad, bold) + _seen.grey_out(selector)
+
+
 def plain(btn, size: int = 11, pad: str = "3px 8px", bold: bool = False):
     """Style an existing button or tool button as a plain one (keeps its
     size, text, object name and default-button state)."""
     selector = "QToolButton" if isinstance(btn, QToolButton) else "QPushButton"
-    btn.setStyleSheet(plain_qss(selector, size, pad, bold))
+    btn.setStyleSheet(plain_look(selector, size, pad, bold))
     return btn
 
 
@@ -1206,7 +1236,7 @@ def empty_state(text: str) -> QLabel:
     label = QLabel(text)
     label.setWordWrap(True)
     label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-style: italic; padding: 12px;"
+    label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-style: italic; padding: 12px;"
                         if not _fonts.theme.is_nocturne() else
                         f"color: {T['text-soft']}; padding: 12px;")       # N.3
     return label
@@ -1282,6 +1312,28 @@ def wrap_details(root: QWidget, min_chars: int = 48) -> int:
             label.setWordWrap(True)
             n += 1
     return n
+
+
+class _WrappedItem(QStyledItemDelegate):
+    """A list's words are drawn inside its items' padding (the app's sheet:
+    12 px at each side) but Qt counts their lines without it, so a line that
+    nearly fitted was cut with "…"."""
+    SIDES = 28
+
+    def sizeHint(self, option, index) -> QSize:               # noqa: N802 (Qt)
+        narrow = QStyleOptionViewItem(option)
+        narrow.rect = option.rect.adjusted(0, 0, -self.SIDES, 0)
+        return super().sizeHint(narrow, index)
+
+
+def wrap_items(rows) -> None:
+    """A list whose items are sentences: they wrap at the width it has, and
+    never scroll sideways (LF.3)."""
+    from PyQt6.QtWidgets import QListView
+    rows.setWordWrap(True)
+    rows.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    rows.setResizeMode(QListView.ResizeMode.Adjust)
+    rows.setItemDelegate(_WrappedItem(rows))
 
 
 def flow_row(row, keep_right: bool = True) -> "FlowLayout":

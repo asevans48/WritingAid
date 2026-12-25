@@ -130,7 +130,7 @@ def test_the_suggestion_appears_when_every_check_of_the_stage_passes(tmp_path):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 class Chat:

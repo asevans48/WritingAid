@@ -48,7 +48,7 @@ def _e(text: Any) -> str:
 
 
 def _faint(text: str) -> str:
-    return f"<span style='color:{PALETTE['ink_faint']}'>{text}</span>"
+    return f"<span style='color:{PALETTE['ink_soft']}'>{text}</span>"
 
 
 def _small_link(href: str, words: str, tip: str = "") -> str:

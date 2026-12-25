@@ -6,172 +6,87 @@ needs before it starts; the plan's own files hold the detail.
 
 ## What to do
 
-1. Read [docs/publishing/README.md](docs/publishing/README.md): *How to
-   work through this plan* and *Rules every piece follows*.
-2. Do **one piece**: the one the writer names, or the next unticked one in
-   [What is left to build](docs/publishing/README.md#what-is-left-to-build-no-server-needed).
-   Its brief is in `docs/publishing/pieces/`. Read the brief, its *Code to
-   read first*, and the *Outcome* of each piece it depends on.
-3. Finish as the brief's *When you finish* says, then stop. Do not start
+The plan was started afresh on 23 December 2026 (the writer: "clear out
+the existing plan and checklists"). Everything before it is built; its
+plan and checklist are kept as
+[README-to-23-dec.md](docs/publishing/README-to-23-dec.md) and
+[checklist-to-23-dec.md](docs/publishing/checklist-to-23-dec.md), and its
+phase documents (`simple_layout.md`, `speed.md`, `right_context.md` and
+the rest) stay as the record of why things are as they are. A session
+reads one of those only when its brief says so.
+
+1. Run `git branch --show-current`. It must answer **`look_and_feel_v5`**
+   (the writer, 23 Dec: "we will stick to this branch when working"). Stop
+   if it does not, and never change branch yourself.
+2. Read [docs/publishing/README.md](docs/publishing/README.md) (short):
+   *How to work through this plan* and *Rules every piece follows*. Then
+   [docs/publishing/write_made_plain.md](docs/publishing/write_made_plain.md)
+   whole: what was found on 23 Dec, where each thing on Write goes, the
+   ten dangers and the eleven rules every LF piece follows.
+3. Do **one piece**: the one the writer names, or the next unticked one in
+   the README's tracker. Its brief is in `docs/publishing/pieces/` (388
+   on). Read the brief and its *Code to read first*.
+4. Finish as the brief's *When you finish* says, then stop. Do not start
    the next piece.
 
-**Phase J (planned 10 Dec): one project, its subprojects.** A session
-doing a J piece first reads
-[docs/publishing/subprojects.md](docs/publishing/subprojects.md) whole:
-the sidebar, the two new files beside a project, how a plot follows the
-open subproject, and the eleven rules every J piece follows. Start the
-phase with "Do J.1"; J.5, J.12 and J.13 touch stored data.
+**Pass 5, phase LF (planned 23 Dec): Write made plain.** A new writer
+should be able to use the Write screen without being told how. Part 1,
+four small fixes (LF.1 to LF.4); a break while the writer reads Part 2 and
+answers its questions; Part 2, the larger changes (LF.5 to LF.8, then LF.8b to LF.8e); a
+first-time walk (LF.9); one test round and a copy to write with (LF.10).
+**No feature is removed, but each has one home** (the writer, 23 Dec:
+"lets also plan the removal of multiplicity"): a second menu entry or
+button that does the same thing as another is taken off the screen;
+shortcut keys stay; every line of `tests/data/layout_capabilities.json`
+keeps a passing test; what was taken off, and where the thing now lives,
+is listed in the Outcome. Nothing is stored in a project; no model is
+needed or run. Setting up models and Export are not in this pass.
+**Everything drawn can be seen** (the writer, 23 Dec: "stick to the color
+scheme but make sure everything is visible"): words at 4.5 to 1 or better,
+marks at 3 to 1, no words under the type scale's smallest size, and only
+colours the theme already has; Light's pinned sheet is never edited (the
+mend goes on the part's own rule).
+**Built first, tested at the end** (the writer, 23 Dec: "lets test the
+changes at the end"): a piece writes its tests and runs only that its
+files compile and import, the `ALWAYS` files of `scripts/tests_for.py`,
+its own tests, and the screen harness for the screens it touched, in both
+themes. No `tests_for.py --run`, no full harness, no full suite. Its
+Outcome and Round bullet say **"not tested: due in LF.10"** and its mark
+is `[~]` until LF.10 has run everything, mended what fails and turned the
+marks to `[x]`. Rounds in the new checklist are numbered from 1.
+**LF.10 ran on 24 Dec as round 14** and turned LF.1 to LF.9 (with LF.8b to
+LF.8e) to `[x]`. A piece built after it has no LF.10 to wait for: it runs
+what this paragraph lists, says "not tested: due in the next test round",
+and is `[~]` until a round the writer asks for.
+**Part 3 (LF.11 to LF.15) ran its round on 24 Dec as LF.16, round 20,**
+with the full suite (the writer took LF.10 (a)'s recommendation); all are
+`[x]`. **Part 4 (LF.17 to LF.20; the writer, 24 Dec: "ill take all
+recommendations") ran its round on 24 Dec as LF.21, round 25,** with the
+picker; all are `[x]`. **Part 5 (planned 24 Dec; the writer: "ensure we
+can recover from deleted … please empty _deleted after 14 days"):** LF.22 to
+LF.29 (with LF.23b) **ran their round on 24 Dec as LF.30, round 35,** with
+the picker, after everything was built (the writer, 24 Dec: "the testing
+should use the picker. lets implement the work and then test"); all are
+`[x]`. README decision 37 says what `_deleted` is for and the one case in
+which the app erases without asking at that moment. **Part 6 (planned 25
+Dec):** LF.31, speech with no engine (decision 38), then LF.32 to LF.34
+(the writer: "ill take the recommendations. delete the old things in
+_deleted. DO NOT touch the external usb stick when doing this"), **ran
+its round on 25 Dec as LF.35, round 40,** with the picker; all are `[x]`.
+In Part 6 no session read or wrote anything under `/Volumes/`: the round
+checked the scratch copies round 35 left. Since LF.34 the app erases what
+it deleted before LF.24 as well, 14 days after the stamp in the folder's
+name (decision 37).
+**Phase TK (planned 25 Dec; [talking.md](docs/publishing/talking.md);
+decision 39): talk to it, and write by voice. A plan only** (the writer:
+"plan this. DO NOT code it."). **No TK piece is built until the writer
+says so**, though its boxes in the tracker are unticked: a session that is
+not told to build one stops. When built, each follows talking.md's ten
+rules, and no session starts dictation, opens a microphone, plays a sound
+or asks macOS for a permission.
+**Who builds:** pieces are built by Opus sessions; a Fable session plans
+and writes the documents.
 
-**Phase T (planned 11 Dec): settings tuned as it writes.** A session
-doing a T piece first reads
-[docs/publishing/sampling_controller.md](docs/publishing/sampling_controller.md)
-whole. Its runs use invented prompts only, one request at a time, never
-alongside the tests; `gymnasium` goes in `requirements-dev.txt`, and
-nothing the app imports may import it. Start with "Do T.1"; the order
-is T.1, T.1b, T.1c, T.2, T.2b, T.3, T.5, T.4, the chat's reply first in
-each; a question about a reply's quality is only ever asked through
-`asking.may_ask`;
-T.6 (voice as a goal) after T.5 and X.13b.
-
-**Phase X (planned 11 Dec): the right context, for whatever model is
-picked.** A session doing an X piece first reads
-[docs/publishing/right_context.md](docs/publishing/right_context.md)
-whole: what the 11 Dec reading of every prompt found, the budget (the
-reply first), the one way in to the search, and the twelve rules every
-X piece follows. Invented text only. No piece may add to
-`fits_baseline.json` or lower the search's score. Start with "Do X.1";
-X.5 writes a new file beside a project.
-
-**Phase B (planned 12 Dec): a Studio for each subproject.** A session
-doing a B piece first reads
-[docs/publishing/subproject_studios.md](docs/publishing/subproject_studios.md)
-whole: every card stays in the project file, which Studio a card is in,
-the one new file beside a project, the twelve dangers and the thirteen
-rules every B piece follows. No piece adds a field inside a Studio
-model, and none moves, copies over or renames a file under
-`<project>_video_studio`. No test runs ffmpeg or a video backend. Start
-with "Do B.1"; B.1 and B.5 touch stored data, and a new subproject's
-Studio is not tried on a real project until B.2 is built. B.9 waits for
-J.7 and J.10; B.10 runs models, alone, on invented text.
-
-**Phase E (planned 15 Dec): one list, one page, one panel.** After
-J.14, on a branch the writer makes. A session doing an E piece first
-runs `git branch --show-current` and stops if it is not the branch
-named in
-[docs/publishing/simple_layout.md](docs/publishing/simple_layout.md),
-then reads that file whole: the list as the way to every screen, one
-line of tools, the panel with Preview, the seventeen dangers and the
-twelve rules every E piece follows. **There is no second layout** (the
-writer: "we don't need a classic view"): a piece draws the same parts
-differently and never builds a second set; what it stops drawing stays
-built and hidden until E.12; every line of
-`tests/data/layout_capabilities.json` keeps a passing test; a test of
-the old drawing that has to change is listed in the Outcome with what
-it now proves. Nothing is stored in a project; no model. Start with
-"Do E.1 on branch …"; E.10 waits for a yes to E (c), E.12 for the
-part 4 gate. Rounds on the branch are headed "Round E-1", "Round E-2".
-**Built first, tested after** (the writer, 19 Dec: "build everything up
-to phase z and then run tests unless there is some critical unit test we
-cannot progress without"; for phase E and the follow-ups *What the yes of
-18 Dec asks for*, this stands over *When the full suite runs* and each
-brief's *When you finish*): a piece writes its tests and runs only the
-critical ones: its files compile and import, the `ALWAYS` files of
-`scripts/tests_for.py`, and its own tests of what is stored or of the
-writer's words being kept. No `--run`, harness or full suite. Its Outcome
-and Round bullet say **"not tested: due before Monday's version"** and
-its mark is `[~]` until the test round has run everything. The writer
-writes with the app from Monday 21 December: building stops on Sunday
-evening, whatever is left, and the test round follows.
-
-**Phase PC (planned 20 Dec): every level, and every point of change.**
-After the follow-ups of 18 Dec (S.3 to S.14) and before phase Z (Z
-first if the writer says so), on the branch that holds phase E. A
-session doing a PC piece first runs `git branch --show-current`, stops
-if it is not that branch, then reads
-[docs/publishing/points_of_change.md](docs/publishing/points_of_change.md)
-whole: Prose Profile for the whole project, a subproject or a part, in
-the background; a point of change is a plot event or a world event the
-writer marks (**no second timeline**); the world's changes at each point;
-a variation is a picture of its own with notes, attached to what it
-shows and to a point; the sixteen dangers and thirteen rules. **Mind the
-writer's machine** (R1): everything works with no model and on a
-Chromebook; heavy work put off, in the background, stoppable, sized to
-the machine; pictures read at the size drawn. **One new file beside a
-project, `<project>.changes.json`,** and a pictures folder, each only when
-used; nothing added inside the project file's models; a Novel byte for
-byte. PC.5, PC.7 and PC.10 touch stored data; PC.13 runs models, alone,
-on invented text, and may be left out. Start with "Do PC.1".
-**Built first, tested after** (the writer, 20 Dec, for every PC piece):
-its files compile and import, the `ALWAYS` files of
-`scripts/tests_for.py`, and its own tests of what is stored or of the
-writer's words being kept; no `--run`, harness or full suite. Its Outcome
-and Round bullet say **"not tested: due in PC.14"** and its mark is `[~]`
-until PC.14 runs everything, mends what fails and turns the marks to
-`[x]`.
-
-**Phase Z (planned 17 Dec): articles, op-eds and papers.** After E.8,
-in the new frame, on the branch that holds phase E (or the main line
-once it is merged). A session doing a Z piece first checks E.8 is
-ticked and runs `git branch --show-current`, stops if either is
-wrong, then reads
-[docs/publishing/articles_and_papers.md](docs/publishing/articles_and_papers.md)
-whole: a form for each part, what Journalism gains, the sixth kind
-(Academic writing), where each thing goes in the new frame, the
-sixteen dangers and the thirteen rules every Z piece follows. **Never
-made up:** a model drafts only from the writer's outline cards, and
-the app lists, with no model and no setting to turn it off, what in a
-draft is not in them; a draft never adds a source. **The sources file
-is never put in a prompt,** and an interview is never sent or
-exported. No new tab, screen or row; a Novel is untouched. Z.5 and
-Z.15 run models, alone, on invented text; a prompt changed follows
-`right_context.md` (nothing added to `fits_baseline.json`). Z.1, Z.9,
-Z.11 and Z.12 touch stored data; Z.9 adds a file beside a project.
-Start with "Do Z.1". Rounds are headed "Round Z-1", "Round Z-2" while
-the branch is open.
-**Built first, tested after** (the writer, 19 Dec: "build everything and
-then test", "that includes unit tests"; for phase Z this stands over
-*When the full suite runs* and each brief's *When you finish*): a piece
-writes its tests and does not run them, nor `tests_for.py --run`, the
-harness or the full suite; it checks only that its files compile and
-import. Its Outcome and Round bullet say **"not tested: due in Z.18"**,
-and its tracker mark is `[~]` until then. Z.18 runs everything, mends
-what fails, and turns the marks to `[x]`. Z.5's and Z.15's model runs are
-measurements, not tests, and are still made in their place.
-
-**Phase SP (planned 18 Dec): speed.** On the main line before phase
-E's branch is made, or where the writer says. A session doing an SP
-piece first runs `git branch --show-current` (the answer goes in its
-Outcome), then reads
-[docs/publishing/speed.md](docs/publishing/speed.md) whole: what was
-measured on 18 Dec and how, where each wait goes in the code, the
-target for each figure, the thirteen dangers and the twelve rules
-every SP piece follows. **Measured before and after** with
-`scripts/measure_speed.py` (built in SP.1), the median of five runs
-on the same invented sample, with no tests, harness or model running;
-both figures go in the Outcome and `speed_baseline.json`. **Nothing
-looks, reads or is stored differently;** no write is dropped, put off
-or moved; work put off is finished before anything needs it; no
-`gc.collect()` is removed; tests count and never time; a target
-missed is said and the piece is `[~]`. One cause a piece: anything
-else found is written under *Found while building* in speed.md and
-left. No model. Start with "Do SP.1"; the order is SP.1, SP.2, SP.3,
-SP.4, SP.5, SP.6, SP.7, SP.8 (the sweep, which can be asked for again
-after phases E and Z), SP.9, SP.10, SP.12. All are built: compare a
-later piece with `--compare --against SP.10b`.
-**Work kept from one time to the next (planned 20 Dec): SP.13 to
-SP.16.** A session doing one reads that section of speed.md twice.
-Kept work goes through `src/data/kept_work.py` only, into
-`~/.creativeos/kept/`: **never in or beside a project,** never the
-only copy, found by a hash of the text, the settings and the code
-that made it. The same answer with the store on and off (a test); no
-sentence of the writer's, nothing private, no model's answer. Start
-with "Do SP.13" (it keeps nothing); SP.14 to SP.16 come after the
-copy for 21 Dec is made, SP.16 last (the writer said yes to SP.13 (b), 20 Dec).
-**SP.17 (planned 20 Dec): the chapter's editor built ahead,** in
-quiet moments, empty and hidden. An editor has **one chapter, once**:
-none is ever given a second, and a spare does nothing while it waits.
-It is the first piece after the copy for 21 Dec is made, before
-SP.13 (the writer, 20 Dec).
 
 **The server is in this round** (29 Nov). The writer's box is on at
 `10.0.0.50` (or `acemagic-ai.local`): port 8000 `/tasks`, no key; port
@@ -226,27 +141,22 @@ server.
 
 | The work | What is run |
 |---|---|
-| A phase Z piece before Z.18 | Nothing: its files compile and import |
-| A phase E piece, a follow-up or a speed piece (SP.13 on) before the test round, or a phase PC piece before PC.14 (the writer, 20 Dec: "stick to the new testing strategy"; this stands even when the piece changes stored data) | Its files compile and import, the `ALWAYS` files of `scripts/tests_for.py`, its own tests of what is stored or of the writer's words being kept |
-| A test round (a phase's sweep: PC.14, Z.18; or a round the writer asks for after a batch) (the writer, 21 Dec: "build what we can before testing and limit testing to what changed") | `venv/bin/python scripts/tests_for.py --run --most 400 $(find src scripts tests -newer docs/publishing/last_test_round.txt -type f -name '*.py')`: the tests for every file changed since the last clean round, with the `ALWAYS` files; then the harness; mend, rerun what failed and what the picker names for the mended files; when clean, `touch docs/publishing/last_test_round.txt`. No full suite: what the picker leaves for it is named in the Outcome as "left for a full run" |
-| Every third piece, any piece that changes stored data, the end of a phase, before a gate, outside the built-first phases above | Its own tests, then the full suite once |
-| Any other piece | Its own tests, then `scripts/tests_for.py --run` |
 | Only documents changed | Nothing |
+| A phase LF piece before LF.10 (the writer, 23 Dec: "lets test the changes at the end"; this stands over each brief's own list if they differ) | Its files compile and import, the `ALWAYS` files of `scripts/tests_for.py`, its own tests, the harness for the screens it touched with `--theme both` |
+| A test round (LF.10, or a round the writer asks for after a batch) (the writer, 21 Dec: "build what we can before testing and limit testing to what changed") | `venv/bin/python scripts/tests_for.py --run --most 450 $(find src scripts tests -newer docs/publishing/last_test_round.txt -type f -name '*.py')`: the tests for every file changed since the last clean round, with the `ALWAYS` files; then the harness in both themes, `scripts/layout_capabilities.py --check`, and `scripts/check_project_safety.py` on **copies** of the writer's two projects, never on the real paths; mend, rerun what failed and what the picker names for the mended files; when clean, `touch docs/publishing/last_test_round.txt`. No full suite: what the picker leaves for it is named in the Outcome as "left for a full run" |
+| The full suite | Only when the writer asks, or before a branch is merged |
 
-- **Build first, test what changed** (the writer, 19 to 21 Dec): go through a
-  phase building what can be built, then test once, limited to what changed.
-  The test-round line stands over every brief's "the full suite once" and
-  over a sweep's "every test run". The full suite runs only when the writer
-  asks or before the branch is merged.
-- **When the full suite runs** otherwise (the writer, 18 Dec) is the fourth
-  line. It stands over a brief's "the full suite once".
-- **The picker:** `venv/bin/python scripts/tests_for.py --start` before the
-  first change of a piece, `--run` at the end. It names what it leaves for
-  the full suite. The Outcome and Round bullet then say **"full suite not
-  run: due after …"**, so a commit in between is known for what it is.
+- **Build first, test what changed** (the writer, 19 to 23 Dec): go through
+  the pass building what can be built, then test once, limited to what
+  changed. The table stands over every brief's "the full suite once".
+- **The picker:** `venv/bin/python scripts/tests_for.py --run …` in a test
+  round. It names what it leaves for the full suite. The Outcome and Round
+  bullet then say **"left for a full run: N files"**, so a commit in
+  between is known for what it is.
+
 - **Full suite:**
   `HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen venv/bin/python -m pytest -q -p no:cacheprovider -n 4`
-  About 15 minutes: run it in the background, with its output in a file in
+  About 22 minutes (LF.16, 24 Dec): run it in the background, with its output in a file in
   the scratch folder. If the time climbs, count `QApplication.allWidgets()`
   first (`tests/conftest.py` deletes each test's windows).
 
@@ -255,6 +165,12 @@ server.
 - **One test run at a time on this Mac, 4 workers at most in all,** and no
   harness, model or speed measurement beside it. Look first:
   `ps aux | grep -E "pytest|screen_harness"`.
+- **A home for each test process** (LF.29): `tests/own_home.py`, called first
+  in `tests/conftest.py`, gives each process a folder of its own inside the
+  home the command gave, and never the real one; `tests/test_own_home.py`
+  refuses sharing. Tests in one process still share its home: one that
+  needs its own sets `HOME` with `monkeypatch` and `tmp_path`. Nothing of
+  the app is imported in `conftest.py` above that call.
 - **No file in `src/`, `tests/` or `scripts/` is changed while the full
   suite runs.** If one was, the run does not count.
 - **Read the failures from the saved output;** never run the suite again to
@@ -339,9 +255,14 @@ The README has all sixteen. These are the ones to keep in mind:
   is one tree with the project's row at its top: code asks it for the
   subprojects with `tree.rows()`, never for its top level (E.13). A
   new tool on Write is added to a ribbon page (`Ribbon.add`) and shows in
-  that page's menu (Review ▾, Insert ▾, Draft ▾, Tests ▾) by itself; a new
+  the place that page has (since LF.6 the line is Checks ▾ · Read aloud ▾ ·
+  Insert ▾ · Draft ▾ · Feedback: "Home" is on the line itself, "Insert" and
+  "Draft" are the line's menus, "Review" and "Tests" show in Feedback ▸ More
+  reports ▾; `write_made_plain.md` has the map) by itself, and must pass
+  `tests/test_first_time_walk.py` (one home, plain words); a new
   screen's row comes from its tab. The panel is Preview · Planner · Feedback
-  · Chat, and the Companion is in Feedback. To show a thing in the panel,
+  · Chat; what the code calls the Companion is part of Feedback and has no
+  name on screen (LF.5). To show a thing in the panel,
   `ce._show_right_panel(widget)`. `scripts/layout_capabilities.py --check`
   says whether anything has gone out of reach.
 - The simplest thing that is clear. One coloured main button per screen.
@@ -378,9 +299,20 @@ The README has all sixteen. These are the ones to keep in mind:
   app (PyQt aborts; a test fails with "an error inside Qt"). Never
   `QTimer.singleShot(n, lambda: …)` on a widget: use
   `soon(work, widget, ms=n)` from `src/ui/soon.py`, which looks first.
-- **Tests drop the `QApplication`:** guard any message box or app-wide
-  event filter with `QApplication.instance()` and `sip.isdeleted(widget)`;
-  release filters when their owner goes.
+- **Never give a timer a signal's `emit`** (`singleShot(0, self.changed.emit)`):
+  PyQt does not hold the window, and the app ends if it has gone (LF.15: the
+  writer's app closed this way six times on 23 Dec). Use
+  `soon(lambda: self.changed.emit(), self)`. A test refuses it.
+- **A timer started in a worker thread never rings** (LF.19: Read aloud's
+  failures never arrived; LF.27: voice input never wrote what it heard).
+  Never call `soon` or `QTimer` from a thread the app started; hand the
+  work to the window's thread with `main_turn.in_turn(work)`
+  (`src/ui/main_turn.py`). A test refuses it, within one file.
+- **One application for a test process** (LF.15): `tests/one_app.py` makes it
+  and nothing lets it go; a test takes `QApplication.instance()`, and
+  `tests/test_one_app.py` refuses another. Still guard a message box or an
+  app-wide event filter with `QApplication.instance()` and
+  `sip.isdeleted(widget)`; release filters when their owner goes.
 - **Background work** finishes after its window may have closed: check
   before it lands (rule 15), and never let a test leave a worker running.
 - **Measuring a widget early:** `sizeHint()` before the widget is styled
@@ -411,14 +343,14 @@ The README has all sixteen. These are the ones to keep in mind:
 
 All in the same session (each brief's *When you finish* has the list):
 
-- the piece's tests, then the full suite when it is due (*Tests*); the harness screenshots at
-  the four sizes;
+- what *Tests* says for the piece; the harness pictures for the screens it
+  touched, at the four sizes, in both themes, read by the session itself;
 - the brief's **Outcome**: what was built, the names of new files and
   functions, what was left out and why;
 - the **README tracker** ticked, with a note in the style of the entries
   above it (`[~]` and why, if it could not finish);
-- **checklist.md** (started afresh for phase N on 30 Nov; the earlier
-  one is in git at `ac3b35b`): a Round bullet in "Where things stand";
+- **checklist.md** (started afresh for pass 5 on 23 Dec; the earlier
+  one is `checklist-to-23-dec.md`): a Round bullet in "Where things stand";
   the Tests line; the things to try in section 1, as tick boxes under the
   piece's phase (already listed for phase N: correct them if what was
   built differs); a commit line under "When you are happy" at the end of

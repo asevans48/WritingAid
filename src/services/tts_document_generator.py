@@ -5,7 +5,6 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 from typing import List, Dict, Optional, Tuple
-from datetime import datetime
 
 
 class TTSFormat(Enum):
@@ -75,27 +74,19 @@ class TTSDocumentGenerator:
     def generate_tts_document(
         self,
         text: str,
-        output_path: Path,
-        chapter_name: str = "chapter"
+        filepath: Path
     ) -> Tuple[Path, List[str]]:
         """Generate a TTS document from text.
 
         Args:
             text: Source text to convert
-            output_path: Directory to save the TTS document
-            chapter_name: Name for the output file
+            filepath: The file to write, as the writer chose it: one that is
+                there is written over, so ask first (``src/ui/speech_file.py``)
 
         Returns:
             Tuple of (output file path, list of speaker names used)
         """
-        output_path = Path(output_path)
-        output_path.mkdir(parents=True, exist_ok=True)
-
-        # Generate filename
-        safe_name = re.sub(r'[^\w\-_]', '_', chapter_name)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"{safe_name}_tts.txt"
-        filepath = output_path / filename
+        filepath = Path(filepath)
 
         # Process text based on format
         if self.config.format == TTSFormat.VIBEVOICE:
@@ -105,8 +96,8 @@ class TTSDocumentGenerator:
         else:
             content, speakers_used = self._format_plain(text)
 
-        # Write output file (overwrite if exists)
-        filepath.write_text(content, encoding='utf-8')
+        from src.data.safe_store import write_text
+        write_text(filepath, content)                  # whole, or the old one is left as it was
 
         return filepath, speakers_used
 

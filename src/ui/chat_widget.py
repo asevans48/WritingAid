@@ -16,6 +16,7 @@ from src.ai.conversation_store import (
     create_conversation_from_messages
 )
 from src.config import get_ai_config
+from src.ui import seen  # LF.8b: words and edges that can be read
 from src.ui.ui_kit import PALETTE, compact_button, make_main, plain  # narrow buttons show their symbol; D.8
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui import side_look  # N.7: the messages as blocks in Nocturne
@@ -107,7 +108,7 @@ class _ChatInput(QPlainTextEdit):
             f" padding: 8px 12px;"
             f" font-size: {_INPUT_FONT_PX}px;"
             f" border-radius: 8px;"
-            f" border: 1px solid {PALETTE['border']};"
+            f" border: 1px solid {seen.EDGE};"
             f" background-color: {T['field']};"
             f" }}"
             f"QPlainTextEdit:focus {{ border: 2px solid {PALETTE['primary']}; }}")
@@ -242,22 +243,23 @@ WRITING_POV_INFO = {
 }
 
 
-# Mode descriptions for UI
+# What each mode is called on screen, and what it was called before LF.8.
+# Only shown: a chat, a setting and the code know a mode by its ``ChatMode``.
 CHAT_MODE_INFO = {
     ChatMode.GENERAL: {
-        "name": "General Assistant",
+        "name": "Anything", "was": "General Assistant",
         "subtitle": "Your creative writing companion",
         "placeholder": "Ask me anything about your project...",
         "description": "General questions, agentic tasks, project-wide assistance"
     },
     ChatMode.CHAPTER_FOCUS: {
-        "name": "Chapter Focus",
+        "name": "This chapter", "was": "Chapter Focus",
         "subtitle": "Focused on current chapter",
         "placeholder": "Ask about this chapter...",
         "description": "Discuss, analyze, and improve the current chapter"
     },
     ChatMode.PLOT: {
-        "name": "Discuss Plot",
+        "name": "The plot", "was": "Discuss Plot",
         "subtitle": "Plot, structure, pacing, arcs",
         "placeholder": "Ask about plot, structure, pacing, character arcs...",
         "description": "Discuss the story's arc — plot beats, pacing, "
@@ -265,13 +267,13 @@ CHAT_MODE_INFO = {
                        "and worldbuilding context"
     },
     ChatMode.WRITER: {
-        "name": "Writer Mode",
+        "name": "Drafting", "was": "Writer Mode",
         "subtitle": "AI-assisted writing",
         "placeholder": "Describe what to write or continue...",
         "description": "Write or complete chapters based on your outline and world"
     },
     ChatMode.WORLDBUILDING: {
-        "name": "Worldbuilding",
+        "name": "The world", "was": "Worldbuilding",
         "subtitle": "Build out cultures, places, factions, mythology",
         "placeholder":
             "Describe a place to flesh out, a faction to design, "
@@ -283,7 +285,7 @@ CHAT_MODE_INFO = {
             "existing world for consistency."
     },
     ChatMode.INTERVIEW: {
-        "name": "Interview",
+        "name": "An interview", "was": "Interview",
         "subtitle": "Talk with a character",
         "placeholder": "Ask them anything (start with OOC: to ask the model why)…",
         "description": "Answers are the model's guess at how they would speak. They are not "
@@ -387,7 +389,7 @@ class ChatWidget(QWidget):
         self.add_event_btn = QPushButton("+ Arc event")
         self.add_event_btn.setToolTip(
             "Take the last AI response and add it as an event "
-            "on a chapter's plot arc. Lets you refine the beat, "
+            "on a chapter's plot arc. Lets you refine the event, "
             "pick the stage, and slot it on the arc before "
             "committing.")
         self.add_event_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -419,8 +421,9 @@ class ChatWidget(QWidget):
         mode_layout = QHBoxLayout()
         mode_layout.setSpacing(6)
 
-        mode_label = QLabel("Mode:")
-        mode_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
+        from src.ui.layout_words import HELP_WITH
+        mode_label = QLabel(HELP_WITH)
+        mode_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; font-weight: 500;")
         mode_layout.addWidget(mode_label)
 
         self.mode_combo = QComboBox()
@@ -429,7 +432,7 @@ class ChatWidget(QWidget):
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid {PALETTE['border_strong']};
+                border: 1px solid {seen.EDGE};
                 background-color: {T['field']};
                 min-width: 120px;
             }}
@@ -443,6 +446,7 @@ class ChatWidget(QWidget):
         """)
         for mode in ChatMode:
             self.mode_combo.addItem(CHAT_MODE_INFO[mode]["name"], mode.value)
+        from src.ui.kind_words import app_text; app_text(self.mode_combo)   # LF.8: "This chapter" is the kind's
         self.mode_combo.currentIndexChanged.connect(self._on_mode_changed)
         mode_layout.addWidget(self.mode_combo)
         mode_layout.addStretch()
@@ -452,13 +456,13 @@ class ChatWidget(QWidget):
         # Subtitle (dynamic based on mode)
         self.subtitle = QLabel(CHAT_MODE_INFO[self._current_mode]["subtitle"])
         self.subtitle.setProperty("muted", True)
-        self.subtitle.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_disabled']};")
+        self.subtitle.setStyleSheet(f"font-size: 11px; color: {seen.read('ink_disabled', seen.WINDOW)};")
         content_layout.addWidget(self.subtitle)
 
         # Mode description
         self.mode_description = QLabel(CHAT_MODE_INFO[self._current_mode]["description"])
         self.mode_description.setWordWrap(True)
-        self.mode_description.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']}; font-style: italic; margin-bottom: 4px;")
+        self.mode_description.setStyleSheet(f"font-size: 10px; color: {seen.read('ink_disabled', seen.WINDOW)}; font-style: italic; margin-bottom: 4px;")
         content_layout.addWidget(self.mode_description)
         from src.ui import quiet; quiet.mode(self)        # E.9: both lines are the chooser's tooltip
         from src.ui import world_check_chat; world_check_chat.install_suggestion(self, content_layout)  # W.1
@@ -470,7 +474,7 @@ class ChatWidget(QWidget):
         insert_layout.setSpacing(6)
 
         insert_label = QLabel("Insert:")
-        insert_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
+        insert_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; font-weight: 500;")
         insert_layout.addWidget(insert_label)
 
         self.insert_combo = QComboBox()
@@ -479,7 +483,7 @@ class ChatWidget(QWidget):
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid {PALETTE['border_strong']};
+                border: 1px solid {seen.EDGE};
                 background-color: {T['field']};
                 min-width: 140px;
             }}
@@ -500,7 +504,7 @@ class ChatWidget(QWidget):
         # compact.
         output_label = QLabel("Output:")
         output_label.setStyleSheet(
-            f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500; "
+            f"font-size: 11px; color: {PALETTE['ink_soft']}; font-weight: 500; "
             "margin-left: 12px;")
         insert_layout.addWidget(output_label)
 
@@ -510,7 +514,7 @@ class ChatWidget(QWidget):
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid {PALETTE['border_strong']};
+                border: 1px solid {seen.EDGE};
                 background-color: {T['field']};
                 min-width: 110px;
             }}
@@ -547,7 +551,7 @@ class ChatWidget(QWidget):
         char_pov_layout = QHBoxLayout()
         char_pov_layout.setSpacing(6)
         char_pov_label = QLabel("Character:")
-        char_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
+        char_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; font-weight: 500;")
         char_pov_layout.addWidget(char_pov_label)
 
         self.char_pov_combo = QComboBox()
@@ -556,7 +560,7 @@ class ChatWidget(QWidget):
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid {PALETTE['border_strong']};
+                border: 1px solid {seen.EDGE};
                 background-color: {T['field']};
                 min-width: 120px;
             }}
@@ -573,7 +577,7 @@ class ChatWidget(QWidget):
         writing_pov_layout = QHBoxLayout()
         writing_pov_layout.setSpacing(6)
         writing_pov_label = QLabel("Narrative:")
-        writing_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-weight: 500;")
+        writing_pov_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; font-weight: 500;")
         writing_pov_layout.addWidget(writing_pov_label)
 
         self.writing_pov_combo = QComboBox()
@@ -582,7 +586,7 @@ class ChatWidget(QWidget):
                 padding: 4px 8px;
                 font-size: 11px;
                 border-radius: 4px;
-                border: 1px solid {PALETTE['border_strong']};
+                border: 1px solid {seen.EDGE};
                 background-color: {T['field']};
                 min-width: 140px;
             }}
@@ -681,7 +685,7 @@ class ChatWidget(QWidget):
         size_row.setSpacing(4)
 
         size_hint = QLabel("Prompt height:")
-        size_hint.setStyleSheet(f"font-size: 10px; color: {PALETTE['ink_disabled']};")
+        size_hint.setStyleSheet(f"font-size: 10px; color: {seen.read('ink_disabled', seen.WINDOW)};")
         size_row.addWidget(size_hint)
 
         size_btn_style = (
@@ -689,8 +693,8 @@ class ChatWidget(QWidget):
             f"  border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;"
             f"  background: {T['card']}; color: {PALETTE['ink']}; }}"
             f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
-            f"  color: {PALETTE['primary']}; }}"
-            f"QPushButton:disabled {{ color: {PALETTE['border_strong']};"
+            f"  color: {seen.read('primary', 'card')}; }}"
+            f"QPushButton:disabled {{ color: {seen.read('border_strong', 'card', least=seen.MARK)};"
             f"  border-color: {PALETTE['surface_muted']}; }}")
 
         self.input_shrink_btn = QPushButton("−")
@@ -705,7 +709,7 @@ class ChatWidget(QWidget):
         self.input_size_label = QLabel(
             f"{_INPUT_ROWS_DEFAULT} lines")
         self.input_size_label.setStyleSheet(
-            f"font-size: 10px; color: {PALETTE['ink_faint']}; min-width: 50px;")
+            f"font-size: 10px; color: {PALETTE['ink_soft']}; min-width: 50px;")
         self.input_size_label.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         size_row.addWidget(self.input_size_label)
@@ -774,7 +778,7 @@ class ChatWidget(QWidget):
             f" border: 1px solid {PALETTE['border_strong']}; border-radius: 4px; "
             f" background: {T['card']}; color: {PALETTE['ink']}; }}"
             f"QPushButton:hover {{ border-color: {PALETTE['primary']}; "
-            f" color: {PALETTE['primary']}; }}")
+            f" color: {seen.read('primary', 'card')}; }}")
         self.preview_btn.setToolTip(
             "Open a popup showing the exact context the AI will "
             "receive when you Send — system prompt, user block, "
@@ -825,7 +829,7 @@ class ChatWidget(QWidget):
         rating_layout.setSpacing(6)
 
         rating_label = QLabel("Rate this response:")
-        rating_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        rating_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         rating_layout.addWidget(rating_label)
 
         self.rating_excellent_btn = QPushButton("⭐ Excellent")
@@ -861,6 +865,7 @@ class ChatWidget(QWidget):
         self.mic_button = QPushButton("🎤")
         self.mic_button.setToolTip("Voice input (Ctrl+Shift+V)")
         self.mic_button.setFixedSize(38, 38)
+        self.mic_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)   # LF.31: a click leaves the cursor where it is
         self.mic_button.setStyleSheet(f"""
             QPushButton {{
                 background-color: {PALETTE['surface_muted']};
@@ -1114,16 +1119,16 @@ class ChatWidget(QWidget):
 
         # Different styling for user vs AI
         if is_user:
-            bubble_style = f"background-color: {PALETTE['primary']}; color: {T['on-primary']}; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
+            bubble_style = f"background-color: {T[seen.FILL]}; color: {T['on-primary']}; border-radius: 12px 12px 4px 12px; padding: 8px 12px; margin: 4px 0 4px 40px; display: inline-block;"
             formatted = f'<div style="text-align: right;"><span style="{bubble_style}">{message}</span></div>'
             formatted = side_look.chat_block(True, message) or formatted   # N.7: a block in Nocturne
         else:
             # Convert markdown to HTML for AI responses
             html_message = self._markdown_to_html(message)
             bubble_style = f"background-color: {T['card']}; color: {PALETTE['ink']}; border: 1px solid {PALETTE['border']}; border-radius: 12px 12px 12px 4px; padding: 8px 12px; margin: 4px 40px 4px 0; display: inline-block;"
-            formatted = f'<div style="text-align: left;"><span style="{bubble_style}"><strong style="color: {PALETTE["primary"]};">AI:</strong> {html_message}</span></div>'
+            formatted = f'<div style="text-align: left;"><span style="{bubble_style}"><strong style="color: {seen.read("primary", "card")};">AI:</strong> {html_message}</span></div>'
             formatted = side_look.chat_block(
-                False, f'<strong style="color: {PALETTE["primary"]};">AI:</strong> {html_message}') or formatted
+                False, f'<strong style="color: {seen.read("primary", "card")};">AI:</strong> {html_message}') or formatted
 
             # Check if training is enabled to show rating widget
             settings = self._ai_config.get_settings()
@@ -1178,7 +1183,7 @@ class ChatWidget(QWidget):
                     html_lines.append('</ul>')
                     in_list = False
                 html_lines.append(
-                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 12px; '
+                    f'<div style="color: {T["accent-ink"]}; font-weight: bold; font-size: 12px; '
                     f'margin-top: 10px; margin-bottom: 2px;">{stripped[4:]}</div>')
                 continue
             if stripped.startswith('## '):
@@ -1186,7 +1191,7 @@ class ChatWidget(QWidget):
                     html_lines.append('</ul>')
                     in_list = False
                 html_lines.append(
-                    f'<div style="color: {PALETTE["primary_dark"]}; font-weight: bold; font-size: 13px; '
+                    f'<div style="color: {T["accent-ink"]}; font-weight: bold; font-size: 13px; '
                     f'margin-top: 12px; margin-bottom: 2px;">{stripped[3:]}</div>')
                 continue
             if stripped.startswith('# '):
@@ -1260,7 +1265,7 @@ class ChatWidget(QWidget):
         if target is not None:
             self.passage_link_clicked.emit(target[0], target[1])
 
-    _GOTO_LINK_STYLE = (f"color:{PALETTE['info']}; text-decoration:none; font-size:12px; "
+    _GOTO_LINK_STYLE = (f"color:{seen.read('info', 'info_tint')}; text-decoration:none; font-size:12px; "
                         f"background:{PALETTE['info_tint']}; border-radius:3px; padding:0 3px;")
 
     def _inline_markdown(self, text: str) -> str:
@@ -1482,7 +1487,7 @@ class ChatWidget(QWidget):
 
             # Show feedback to user
             self.chat_history.append(
-                f'<div style="text-align: center; color: {PALETTE["success"]}; font-size: 11px; margin: 4px 0;">'
+                f'<div style="text-align: center; color: {seen.read("success", "surface_soft")}; font-size: 11px; margin: 4px 0;">'
                 f'✓ Response rated as {rating.value.title()} and saved for training</div>'
             )
 

@@ -16,7 +16,7 @@ from src.ai.semantic_search import SearchMethod
 from src.ai.mlx_utils import can_use_mlx
 from src.config.ai_config import get_ai_config
 from src.services.tts_service import get_tts_service
-from src.services.tts_document_generator import TTSDocumentGenerator, create_default_config, get_tts_output_dir
+from src.services.tts_document_generator import TTSDocumentGenerator, create_default_config
 
 if TYPE_CHECKING:
     from src.models.project import WriterProject
@@ -1284,9 +1284,9 @@ Active Engine: {engine}
 
 **Available Actions:**
 
-1. **Read Aloud** - Use the 🔊 Read button in the chapter toolbar, or right-click on selected text
-2. **Generate TTS Document** - Convert chapter text to speaker-formatted document for multi-voice synthesis
-3. **Stop Playback** - Use the ⏹ Stop button or say "stop TTS"
+1. **Read aloud** - Click Read aloud on the line above the page, or right-click on selected text
+2. **Export text for a speech program** - A text file of the text, with a voice for the narrator and each speaker, for a text-to-speech program (it does not make sound)
+3. **Stop reading** - Read aloud ▾ ▸ Stop reading, or say "stop TTS"
 
 **TTS Engines:**
 - **pyttsx3**: Offline, basic voices (default)
@@ -1294,14 +1294,14 @@ Active Engine: {engine}
 - **VibeVoice**: Multi-speaker synthesis (requires installation)
 
 **For VibeVoice:**
-1. Install from Settings > TTS Settings > Install VibeVoice
-2. Generate a TTS document with speaker assignments (🎙 Generate TTS button)
-3. Run the generated document through VibeVoice for multi-voice audio
+1. Install it from Settings ▸ Voice & Audio
+2. Make a text file with a voice for each speaker (Read aloud ▾ ▸ Export text for a speech program…)
+3. Run that file through VibeVoice, which makes the sound
 
 Would you like to:
 - Check TTS availability ("tts status")
 - Configure voices ("tts voices")
-- Generate a TTS document ("generate tts document")
+- Make a text file for a speech program ("generate tts text")
 """
 
     def _get_tts_status(self) -> str:
@@ -1370,30 +1370,29 @@ To enable TTS:
         voice_info.append("- Mike: Energetic, youthful male voice")
         voice_info.append("- Samuel: Distinguished, formal male voice")
         voice_info.append("")
-        voice_info.append("To change voices, go to Settings > TTS Settings")
+        voice_info.append("To change voices, go to Settings ▸ Voice & Audio")
 
         return "\n".join(voice_info)
 
     def _get_tts_generation_help(self) -> str:
         """Get help for TTS document generation."""
-        return """**TTS Document Generation**
+        return """**Text for a speech program**
 
-To generate a TTS document from your chapter:
+This makes a text file that a text-to-speech program can read aloud. It does not make sound: for that, use Export Audio Book in the File menu.
 
-1. **From Toolbar**: Click the 🎙 **Generate TTS** button in the chapter editor
-2. **From Context Menu**: Right-click and select **Text to Speech > Generate TTS Doc for Chapter...**
-3. **For Selected Text**: Select text, right-click, and choose **Generate TTS Doc from Selection...**
+1. **The whole text**: on Write, **Read aloud ▾ ▸ Export text for a speech program…**
+2. **What you have selected**: right-click it, then **More ▸ Text to Speech ▸ Export text for a speech program from the selection…**
 
-**The Generator Dialog allows you to:**
-- Choose the TTS format (VibeVoice, Plain, or SSML)
+**The window lets you:**
+- Choose the format (VibeVoice, Plain, or SSML)
 - Configure multiple speakers with different voices
 - Enable/disable dialogue detection
 - Set custom speaker names
 
 **Output:**
-- TTS documents are saved to: `~/.writer_platform/tts_output/`
-- Format: `{chapter_name}_tts.txt`
-- Files are overwritten when regenerated (no duplicates)
+- The save window offers a name made from the title, such as `The Pier_tts.txt`
+- It opens in the last folder you saved one to, or in Documents the first time; you can change the name and the folder
+- If a file with that name is already there, you are asked before it is written over
 
 **For VibeVoice multi-speaker synthesis:**
 ```
@@ -1444,20 +1443,19 @@ Would you like me to explain more about speaker configuration or dialogue detect
         tts_service.speak(text)
         return True
 
-    def generate_tts_document(self, text: str, chapter_name: str = "chapter", config=None):
+    def generate_tts_document(self, text: str, filepath, config=None):
         """Generate a TTS document from text.
 
         Args:
             text: Source text to convert
-            chapter_name: Name for the output file
+            filepath: The file to write, as the writer chose it
             config: Optional TTSDocumentConfig
 
         Returns:
             Tuple of (output file path, list of speaker names used)
         """
         generator = self.get_tts_generator(config)
-        output_dir = get_tts_output_dir()
-        return generator.generate_tts_document(text, output_dir, chapter_name)
+        return generator.generate_tts_document(text, filepath)
 
     def _get_world_context(self, query: str = "") -> str:
         """Get relevant world context for current conversation.

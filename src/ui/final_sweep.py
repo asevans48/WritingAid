@@ -42,6 +42,7 @@ import html
 import re
 from typing import Any, Dict, List, Optional
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 CHAPTER, BOOK = "chapter", "book"          # decision 18: a Novel's words (kept for callers)
 
@@ -247,7 +248,7 @@ def add_to_checks_menu(chapter_editor: Any) -> None:
     Check consistency (one call line in ``manuscript_editor.py``)."""
     act = chapter_editor.checks_menu.addAction(_say(MENU_TEXT))
     act.setToolTip(f"One copyedit pass over the whole {_w('book')}, {_w('chapter')} by {_w('chapter')}, in "
-                   "the Companion's Next fixes. Every change is yours to accept, and each "
+                   "Feedback's Next fixes. Every change is yours to accept, and each "
                    f"{_w('chapter')} keeps its own undo.")
     from src.ui.background import safe
     act.triggered.connect(safe(lambda *_: start(chapter_editor), "final sweep"))
@@ -729,7 +730,7 @@ def book_row_html(issues: Any) -> str:
                     f"<a href='{issues._link('sweep-start', None)}'>Carry on</a>")
     elif ready(project, scope):
         bits.append(f"every {_w('chapter')} is at Copyedit or later: one copyedit pass over the "
-                    f"{_w('book')}, {_w('chapter')} by {_w('chapter')}, in the Companion. "
+                    f"{_w('book')}, {_w('chapter')} by {_w('chapter')}, in Feedback. "
                     f"<a href='{issues._link('sweep-start', None)}'>Start the final sweep</a>")
     if last is not None:
         bits.append(f"<a href='{issues._link('sweep-record', None)}'>What the last sweep "
@@ -762,10 +763,10 @@ def change_html(c: Dict[str, Any]) -> str:
     old, new = c.get("old", ""), c.get("new", "")
     out = _e(after[:lead])
     if old:
-        out += (f"<span style='color:{T['error-words']}; text-decoration:line-through'>"
+        out += (f"<span style='color:{word_ink('error-words')}; text-decoration:line-through'>"
                 f"{_e(old)}</span>")
     if new:
-        out += f"<span style='color:{PALETTE['success']}; font-weight:bold'>{_e(new)}</span>"
+        out += f"<span style='color:{word_ink('success')}; font-weight:bold'>{_e(new)}</span>"
     return out + _e(after[lead + len(new):])
 
 

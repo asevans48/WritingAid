@@ -377,7 +377,7 @@ def test_a_cut_world_check_reply_is_not_read_as_no_conflict():
 
 def test_the_world_check_chat_says_when_answers_could_not_be_read(tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.test_world_check import _project, _window
     from src.ui import world_check_chat as wcc
 
@@ -485,7 +485,7 @@ def test_as_parts_ranks_the_parts_and_keeps_the_most_relevant_facts(big):
 
 def test_the_task_routing_line_shows_only_for_a_model_too_small(tmp_path):
     from PyQt6.QtWidgets import QApplication, QComboBox, QFormLayout, QWidget
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits import env
     with env.isolated(tmp_path):
         from src.ai import model_limits

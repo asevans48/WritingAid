@@ -153,7 +153,7 @@ def _chip_class():
             p.setPen(QPen(QColor(theme.color("border")), 1))
             p.setBrush(QColor(theme.color("card")))
             p.drawRoundedRect(r, 6, 6)
-            p.setPen(QColor(theme.color("text-soft")))
+            p.setPen(QColor(theme.color("ink_soft")))
             p.drawText(r, int(Qt.AlignmentFlag.AlignCenter), text)
             p.end()
 
@@ -188,7 +188,7 @@ def _groups(sw: Any, strip: Any, lay: Any) -> None:
         head.setFixedWidth(96)
         head.setFixedHeight(CARD_H)
         head.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
-        head.setStyleSheet(f"color: {theme.color('text-soft')}; padding-top: 4px;")
+        head.setStyleSheet(f"color: {theme.color('ink_soft')}; padding-top: 4px;")
         head.setToolTip(words.LINKED_TIP.format(name=name))
         from src.ui import subproject_words as sw_words
         sw_words.mark(head)                                  # a name as the writer gave it
@@ -271,7 +271,7 @@ def read_only(view: Any, scene: Any, owner: Optional[str]) -> None:
             note = QLabel()
             note.setObjectName(NOTE_NAME)
             note.setWordWrap(True)
-            note.setStyleSheet(f"color: {theme.color('text-soft')};")
+            note.setStyleSheet(f"color: {theme.color('ink_soft')};")
             sw_words.mark(note)
             insp.layout().insertWidget(0, note)
             insp.linked_note = note

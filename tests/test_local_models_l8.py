@@ -38,7 +38,7 @@ def scratch(tmp_path, monkeypatch):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── What the writer types ───────────────────────────────────────────────

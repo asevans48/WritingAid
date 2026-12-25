@@ -25,7 +25,7 @@ TILED = 420                    # a screen in its own window, at its narrowest sh
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.styles import get_modern_style
     before = app.styleSheet()
     app.setStyleSheet(get_modern_style())          # sizes as the app draws them
@@ -189,11 +189,11 @@ def test_the_companions_note_buttons_shorten_in_a_narrow_panel(app):
     panel.act_btn.setVisible(True)                 # as for a note with a beat
     _settle(app)
     assert panel.fix_note_btn.text() == "💡 Suggest fix"
-    assert panel.act_btn.text() == "Mark beat done" and panel.dismiss_btn.text() == "Dismiss"
+    assert panel.act_btn.text() == "Mark event done" and panel.dismiss_btn.text() == "Dismiss"
     panel.resize(300, 700)
     _settle(app)
     assert panel.fix_note_btn.text() == "💡 Fix"
-    assert panel.act_btn.text() == "✓ Beat" and panel.dismiss_btn.text() == "✕"
+    assert panel.act_btn.text() == "✓ Event" and panel.dismiss_btn.text() == "✕"
     assert panel.go_btn.text() == "Go to" and panel.ask_btn.text() == "💬 Ask"
     assert full_text(panel.dismiss_btn) == "Dismiss"
     assert panel.dismiss_btn.toolTip().startswith("Dismiss")

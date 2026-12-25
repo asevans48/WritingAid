@@ -328,7 +328,7 @@ class BringInBox(_box_base()):
         outer.addLayout(under)
         self.line = QLabel()
         self.line.setWordWrap(True)
-        self.line.setStyleSheet(text_style("ink_faint"))
+        self.line.setStyleSheet(text_style("ink_soft"))
         outer.addWidget(self.line)
         # B.8: Link or Copy, above the button; the tick only Link can use.
         choice = QGridLayout()

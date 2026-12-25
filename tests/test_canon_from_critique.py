@@ -20,7 +20,7 @@ TEXT = ("They met at Thessaly Wharf before dawn. The smugglers of Thessaly Wharf
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

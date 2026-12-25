@@ -488,7 +488,7 @@ def test_the_safety_check_counts_links_copies_sources_and_the_offer(tmp_path, ca
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture

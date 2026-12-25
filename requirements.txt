@@ -149,7 +149,7 @@ PyAudio>=0.2.14
 #   pip install faster-whisper    # Recommended: 6x faster than original Whisper
 #   pip install openai-whisper    # Original OpenAI Whisper (slower but reliable)
 #   pip install moonshine         # Ultra-fast edge model (250M params, fast on CPU)
-# If none installed, falls back to Google Speech Recognition (requires internet)
+# If none installed: the computer's own dictation (macOS), else Google online, after asking
 
 # Knowledge Base (optional - for downloading external reference datasets)
 wikipedia>=1.4.0  # Wikipedia article downloads for knowledge base

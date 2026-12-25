@@ -215,3 +215,28 @@ def test_a_pause_between_paragraphs_holds_the_next_one():
     svc._is_paused = False
     th.join(3)
     assert spoken == ["One.", "Two."]
+
+
+# ── A Mac voice that makes no sound (LF.19): it was only printed ───────
+
+@pytest.mark.parametrize("fault, text, said", [
+    ("refused", "Hello.", ["no such voice"]),
+    ("silent", "Hello.", ["The Mac's voice Nobody made no sound."]),
+    ("silent", "* * *", []),                                # no words: nothing to say
+    ("slow", "Hello.", ["The Mac's voice Nobody took too long."]),
+])
+def test_a_mac_voice_that_makes_no_sound_says_so(monkeypatch, fault, text, said):
+    import subprocess
+    svc, told = _service(), []
+    svc._voice_id, svc._rate, svc._on_error = None, 150, told.append
+    monkeypatch.setitem(sys.modules, "AVFoundation", None)
+    monkeypatch.setattr(svc, "_find_default_macos_voice", lambda: "Nobody")
+
+    def run(cmd, **_k):
+        assert cmd[0] == "say"
+        if fault == "slow":
+            raise subprocess.TimeoutExpired(cmd, 120)
+        return subprocess.CompletedProcess(cmd, 1, None, b"no such voice" if fault == "refused" else b"")
+    monkeypatch.setattr(subprocess, "run", run)
+    svc._speak_macos_say_cmd(text)
+    assert told == said

@@ -44,7 +44,7 @@ def add(dialog: Any, form: Any) -> None:
     h.addWidget(dialog.forget_sampling_btn)
     dialog.forget_sampling_note = QLabel("")
     dialog.forget_sampling_note.setWordWrap(True)
-    dialog.forget_sampling_note.setStyleSheet(f"color: {T['text-soft']};")
+    dialog.forget_sampling_note.setStyleSheet(f"color: {T['ink_soft']};")
     h.addWidget(dialog.forget_sampling_note, 1)
     form.addRow(row)
 
@@ -59,7 +59,7 @@ def add(dialog: Any, form: Any) -> None:
 
     dialog.reply_paused_line = QLabel("")
     dialog.reply_paused_line.setWordWrap(True)
-    dialog.reply_paused_line.setStyleSheet(f"color: {T['text-soft']}; padding-left: 44px;")
+    dialog.reply_paused_line.setStyleSheet(f"color: {T['ink_soft']}; padding-left: 44px;")
     dialog.reply_paused_line.linkActivated.connect(lambda _href: ask_again(dialog))
     form.addRow(dialog.reply_paused_line)
 

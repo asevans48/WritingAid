@@ -15,7 +15,7 @@ from src.ui import notify
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -168,7 +168,7 @@ def test_a_notice_is_seen_longer_on_a_tinted_bar_with_no_box(window, fresh):
 def test_the_two_draft_messages_are_notices():
     me = open("src/ui/manuscript_editor.py", encoding="utf-8").read()
     mw = open("src/ui/main_window.py", encoding="utf-8").read()
-    for src, title in ((me, '"Draft Saved"'), (me, '"Draft Created"'), (mw, '"Draft Created"')):
+    for src, title in ((me, '"Version saved"'), (me, '"Draft Created"'), (mw, '"Draft Created"')):
         i = src.index(title)
         assert "notify.notice(" in src[i - 80:i], title
 

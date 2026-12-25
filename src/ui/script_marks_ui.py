@@ -8,8 +8,8 @@ For a **Video series** or a **Podcast** (``script_marks.applies``):
   No check underlines them (``script_marks.drop_inside`` in the flag rules).
 * **Added from the right-click and a key**, never a new button (rule 13):
   right-click ▸ More ▸ **🎬 Cue or speaker** ▸, the same menu at the text
-  cursor with **Ctrl+Shift+K**, and on the Insert tab in the 📝
-  Annotation button's arrow. The menu has:
+  cursor with **Ctrl+Shift+K**, and in Insert ▾ (its own
+  button, ``cue_btn``; LF.6). The menu has:
 
   - a cue at the cursor (Visual, B-roll, Music, Sound, Ad break, Note; a
     Video series also On-screen text and Graphic, G.3); with a few words
@@ -49,7 +49,7 @@ SPEAKER_MENU = "Speaker"
 NO_SPEAKER = "No speaker"
 COPY = "Copy cue list"
 WHAT = ("Mark what is not spoken (a cue: visual, B-roll, music, sound, ad break, note) "
-        "or whose line it is. Read Aloud, the minutes and the checks skip both.")
+        "or whose line it is. Read aloud, the minutes and the checks skip both.")
 
 
 def _project(ce: Any) -> Any:
@@ -293,24 +293,31 @@ def add_to_menu(ce: Any, more: QMenu, position: Optional[QPoint] = None) -> Opti
     return sub
 
 
-def add_to_insert(ce: Any, menu: Optional[QMenu]) -> None:
-    """The Insert tab's 📝 arrow gains the same submenu, shown for a script
-    only (filled as it opens)."""
-    if menu is None:
-        return
-    menu.setToolTipsVisible(True)
-    sep = menu.addSeparator()
-    sub = menu.addMenu(MENU)
-    act = sub.menuAction()
-    act.setToolTip(f"{WHAT} ({KEYS})")
-
-    def shown():
-        on = sm.applies(_project(ce))
-        act.setVisible(on)
-        sep.setVisible(on)
-    shown()
-    menu.aboutToShow.connect(lambda: _safe(shown))
+def add_to_insert(ce: Any, ribbon: Any) -> None:
+    """The same menu on the ribbon's Insert page, hidden but in a script, so
+    Insert ▾ has it only there (filled as it opens). It was under the 📝
+    button's arrow until LF.6."""
+    from PyQt6.QtWidgets import QToolButton
+    from src.ui import write_ribbon as wr
+    from src.ui.ui_kit import plain
+    btn = QToolButton()
+    btn.setText(f"{MENU} ▾")
+    btn.setToolTip(f"{WHAT} ({KEYS})")
+    btn.setAccessibleName("Cue or speaker")
+    btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+    btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+    plain(btn, 12, "3px 9px")
+    sub = QMenu(MENU, btn)
+    sub.setToolTipsVisible(True)
     sub.aboutToShow.connect(lambda: _safe(fill, ce, sub, None))
+    btn.setMenu(sub)
+    ribbon.add(wr.INSERT, btn)
+    ce.cue_btn = btn
+
+    def sync(_name: str = "") -> None:
+        btn.setVisible(sm.applies(_project(ce)))
+    ribbon.tab_shown.connect(lambda name: _safe(sync, name))
+    _safe(sync)
 
 
 def popup(ce: Any) -> Optional[QMenu]:

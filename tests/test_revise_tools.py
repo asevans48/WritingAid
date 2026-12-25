@@ -181,7 +181,7 @@ def test_make_main_then_delete_old_both_asked_first(tmp_path, monkeypatch):
     assert ch.active_revision_number == was                          # not before yes
     said = mw.asked[-1][1]()
     assert ch.active_revision_number == n and "a lad myself" in ch.content
-    assert f"draft #{was}" in said
+    assert f"version #{was}" in said
     _shown, words = rtu.take(mw, "<delete_old_draft/>")
     assert "cannot be undone" in mw.asked[-1][0]
     assert any(r.revision_number == was for r in ch.revisions)       # not before yes
@@ -241,7 +241,7 @@ def test_the_critique_digest_gains_its_one_line():
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _grader(project):

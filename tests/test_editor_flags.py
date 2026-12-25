@@ -16,7 +16,7 @@ import pytest  # noqa: E402
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 TEXT = ("# Chapter One\n\n"
         "\"Dont go,\" she said quickly. \"Its fine. Really really fine.\"\n\n"

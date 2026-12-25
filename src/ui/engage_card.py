@@ -28,6 +28,7 @@ from src.ai import character_tests as ct
 from src.ai import prompts_engage as pe
 from src.ai import reader_engagement as re_
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 LINKS = frozenset({"engagecopy", "engageopen", "engagebook"})
 OPEN_PULL = "Open Reader's pull"
@@ -84,7 +85,7 @@ def _strip(res: Dict[str, Any]) -> List[str]:
     each = f"each mark is {per} paragraphs" if per > 1 else "a mark for each paragraph"
     counts = {k: sum(1 for m in marks if m == k) for k in SIGNS}
     said = ", ".join(f"{counts[k]} {k}" for k in SIGNS if counts[k])
-    mono = f"font-family:monospace; font-size:13px; color:{PALETTE['primary']}"
+    mono = f"font-family:monospace; font-size:13px; color:{word_ink('primary')}"
     return [f"<b>Paragraph by paragraph</b> ({e(said)}): "
             f"<span style='{mono}'>{e(''.join(cells))}</span>",
             faint(e(f"● held · ◐ drifted · ○ skimmed; {each}."))]

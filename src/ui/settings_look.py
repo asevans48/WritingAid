@@ -34,6 +34,7 @@ from PyQt6.QtWidgets import (
 from src.ui import fonts
 from src.ui.styles import T
 from src.ui.kind_words import kids
+from src.ui.seen import word_ink
 
 HEADING = Qt.ItemDataRole.UserRole + 7      # True on a heading row
 BADGE = Qt.ItemDataRole.UserRole + 8        # the small chip at a row's right
@@ -122,7 +123,7 @@ class PageRow(QStyledItemDelegate):
             font.setCapitalization(QFont.Capitalization.AllUppercase)
             font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 110)
             painter.setFont(font)
-            painter.setPen(QColor(T["text-soft"]))
+            painter.setPen(QColor(T["ink_soft"]))
             r = option.rect.adjusted(12, 8, -6, -2)
             painter.drawText(r, int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
                              index.data(Qt.ItemDataRole.DisplayRole) or "")
@@ -148,13 +149,13 @@ class PageRow(QStyledItemDelegate):
             painter.setBrush(QColor(T["card"]))
             painter.drawRoundedRect(chip, 4, 4)
             painter.setFont(small)
-            painter.setPen(QColor(T["text-soft"]))
+            painter.setPen(QColor(T["ink_soft"]))
             painter.drawText(chip, int(Qt.AlignmentFlag.AlignCenter), badge)
             r.setRight(chip.left() - 6)
         lit = bool(option.state & (QStyle.StateFlag.State_Selected
                                    | QStyle.StateFlag.State_MouseOver))
         painter.setFont(option.font)
-        painter.setPen(QColor(T["text"] if lit else T["text-soft"]))
+        painter.setPen(QColor(T["text"] if lit else T["ink_soft"]))
         fm = QFontMetrics(option.font)
         painter.drawText(r, int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
                          fm.elidedText(text, Qt.TextElideMode.ElideRight, r.width()))
@@ -167,7 +168,7 @@ def list_style(lst: Any) -> None:
     lst.setStyleSheet(
         f"QListWidget {{ border: none; background: transparent; outline: 0; padding: 2px; }}"
         f" QListWidget::item {{ padding: 9px 12px; border-radius: {T['radius-md']}px;"
-        f" color: {T['text-soft']}; border-left: 3px solid transparent; }}"
+        f" color: {T['ink_soft']}; border-left: 3px solid transparent; }}"
         f" QListWidget::item:hover {{ background: {T['card']}; color: {T['text']}; }}"
         f" QListWidget::item:selected {{ background: {T['primary-tint']}; color: {T['text']};"
         f" border-left: 3px solid {T['primary']}; }}")
@@ -185,7 +186,7 @@ def _inner(page: QWidget) -> QWidget:
 def eyebrow(text: str) -> QLabel:
     label = QLabel(text)
     label.setObjectName("settingsEyebrow")
-    fonts.give(label, "eyebrow", f"color: {T['primary']}; background: transparent;"
+    fonts.give(label, "eyebrow", f"color: {word_ink('primary')}; background: transparent;"
                                  " padding: 6px 0 0 0;")
     return label
 
@@ -317,7 +318,7 @@ def readiness_card(rows: Optional[List[Tuple[str, str, str, bool]]] = None) -> Q
     verdict = QLabel("All checks passed" if not look else
                      f"{look} to look at")
     verdict.setObjectName("readinessVerdict")
-    fonts.give(verdict, "hint", f"color: {T['success-text'] if not look else T['warning-text']};"
+    fonts.give(verdict, "hint", f"color: {word_ink('success-text' if not look else 'warning-text')};"
                                    " background: transparent;")
     head.addWidget(verdict)
     lay.addLayout(head)
@@ -331,7 +332,7 @@ def readiness_card(rows: Optional[List[Tuple[str, str, str, bool]]] = None) -> Q
         r.setContentsMargins(10, 6, 10, 6)
         mark = QLabel("✓" if fine else "!")
         mark.setFixedWidth(16)
-        fonts.give(mark, "group-title", f"color: {T['success-text'] if fine else T['warning-text']};"
+        fonts.give(mark, "group-title", f"color: {word_ink('success-text' if fine else 'warning-text')};"
                                         " background: transparent;")
         r.addWidget(mark)
         words = QVBoxLayout()
@@ -340,13 +341,13 @@ def readiness_card(rows: Optional[List[Tuple[str, str, str, bool]]] = None) -> Q
         fonts.give(name, "body", f"color: {T['text']}; background: transparent;")
         sub = QLabel(line)
         sub.setWordWrap(True)
-        fonts.give(sub, "hint", f"color: {T['text-soft']}; background: transparent;")
+        fonts.give(sub, "hint", f"color: {T['ink_soft']}; background: transparent;")
         words.addWidget(name)
         words.addWidget(sub)
         r.addLayout(words, 1)
         if figure:
             fig = QLabel(figure)
-            fonts.give(fig, "metric", f"color: {T['text-soft'] if fine else T['warning-text']};"
+            fonts.give(fig, "metric", f"color: {word_ink('ink_soft' if fine else 'warning-text')};"
                                       " background: transparent;")
             r.addWidget(fig)
         lay.addWidget(row)
@@ -376,7 +377,7 @@ def _title(dlg: Any) -> None:
     sub = QLabel(SUBTITLE)
     sub.setObjectName("settingsSubtitle")
     sub.setWordWrap(True)
-    fonts.give(sub, "body", f"color: {T['text-soft']}; padding: 0 10px 6px 10px;")
+    fonts.give(sub, "body", f"color: {T['ink_soft']}; padding: 0 10px 6px 10px;")
     top.insertWidget(1, sub)
     dlg.settings_subtitle = sub
 

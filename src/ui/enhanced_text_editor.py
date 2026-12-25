@@ -30,9 +30,9 @@ from src.utils.markdown_editor import (
 )
 from src.data import script_marks              # F.4: what a script says aloud
 from src.ui import script_marks_ui             # F.4: its cues drawn quietly
-from src.ui.soon import soon
 from src.ui import source_links_ui            # F.7: words linked to a source
 from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
+from src.ui import seen as _seen  # LF.8b
 from src.ui import theme as ui_theme
 
 # TTS imports (lazy loaded)
@@ -40,7 +40,7 @@ try:
     from src.services.tts_service import get_tts_service, TTSEngine
     from src.services.tts_document_generator import (
         TTSDocumentGenerator, TTSDocumentConfig, TTSFormat,
-        SpeakerConfig, get_tts_output_dir
+        SpeakerConfig
     )
     TTS_AVAILABLE = True
 except ImportError:
@@ -81,8 +81,11 @@ from src.utils.writing_stats import ProWritingAnalyzer, WritingStats  # noqa: E4
 from src.utils.grammar_checker import GrammarChecker  # noqa: E402,F401
 from src.utils import after_typing  # SP.4: what is done when typing stops
 from src.ui import first_check  # SP.5: a chapter shown first, then checked
+from src.ui import layout_words  # LF.8c
+from src.ui import voice_says  # LF.19: what the voice says, from its thread
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import scroll_dialog  # U.3b: a short screen scrolls
+from src.ui.seen import word_ink
 
 
 # Running grammar workers, held here (not parented to an editor) so a
@@ -1048,6 +1051,8 @@ class ErrorCard(QWidget):
         color = self.COLORS.get(kind, f"{T['text-body-strong']}")
         if ui_theme.is_nocturne():                    # the kind's colour, light enough to read
             color = ui_theme.readable(color, T["surface"])
+        else:
+            color = _seen.read(color, "surface")      # LF.14
         head = QLabel(f"<span style='color:{color}; font-weight:bold'>"
                       f"{self.NAMES.get(kind, 'Issue')}</span> · <b>{_html(error.word[:60])}</b>")
         self._layout.addWidget(head)
@@ -1062,11 +1067,11 @@ class ErrorCard(QWidget):
         self._fix_row(error, block)
         if not error.suggestions and kind == "spelling":
             none = QLabel("<i>No suggestions.</i>")
-            none.setStyleSheet(f"color: {COLORS['ink_faint']};")
+            none.setStyleSheet(f"color: {COLORS['ink_soft']};")
             self._layout.addWidget(none)
         elif not error.suggestions and kind == "overused_phrase":
             none = QLabel("<i>No standard fix — try ✨ Suggest in context.</i>")
-            none.setStyleSheet(f"color: {COLORS['ink_faint']};")
+            none.setStyleSheet(f"color: {COLORS['ink_soft']};")
             self._layout.addWidget(none)
 
         actions = QHBoxLayout()
@@ -1998,7 +2003,7 @@ class EnhancedTextEditor(QTextEdit):
         # Text-to-Speech menu
         if self.is_tts_available():
             menu.addSeparator()
-            tts_menu = menu.addMenu("Read Aloud")
+            tts_menu = menu.addMenu("Read aloud")
 
             # Read selection
             if selected_text:
@@ -2033,11 +2038,11 @@ class EnhancedTextEditor(QTextEdit):
 
             # Generate TTS Document
             if selected_text:
-                gen_selection = QAction("Generate TTS Doc from Selection...", self)
+                gen_selection = QAction(layout_words.SPEECH_SELECTION, self)
                 gen_selection.triggered.connect(lambda: self.show_tts_document_generator(selected_text))
                 tts_menu.addAction(gen_selection)
 
-            gen_all = QAction("Generate TTS Doc from Document...", self)
+            gen_all = QAction(layout_words.SPEECH_SCRIPT, self)
             gen_all.triggered.connect(lambda: self.show_tts_document_generator())
             tts_menu.addAction(gen_all)
 
@@ -2409,12 +2414,7 @@ class EnhancedTextEditor(QTextEdit):
         """Initialize TTS service."""
         try:
             self._tts_service = get_tts_service()
-            self._tts_service.set_callbacks(
-                on_start=self._on_tts_start,
-                on_end=self._on_tts_end,
-                on_error=self._on_tts_error,
-                on_progress=self._on_tts_progress
-            )
+            voice_says.made(self)                          # LF.19
             # Apply saved TTS settings
             self._apply_tts_settings()
         except Exception as e:
@@ -2501,23 +2501,21 @@ class EnhancedTextEditor(QTextEdit):
 
     def _on_tts_start(self):
         """Handle TTS start event (called from background thread)."""
-        # Use QTimer.singleShot to safely emit from main thread
-        QTimer.singleShot(0, self.tts_started.emit)
+        # Looks first: a timer on ``.emit`` itself ends the app once this editor has gone (LF.15)
+        voice_says.tell(self, "tts_started")              # LF.19
 
     def _on_tts_end(self):
         """Handle TTS end event (called from background thread)."""
-        # Use QTimer.singleShot to safely emit from main thread
-        QTimer.singleShot(0, self.tts_stopped.emit)
+        # As above: closing the window stops the reading as its editors go
+        voice_says.tell(self, "tts_stopped")
 
     def _on_tts_error(self, error: str):
         """Handle TTS error event (called from background thread)."""
-        # Use QTimer.singleShot to safely emit from main thread
-        soon(lambda: self.tts_error.emit(error), self)
+        voice_says.tell(self, "tts_error", error)
 
     def _on_tts_progress(self, message: str):
         """Handle TTS progress update (for VibeVoice, called from background thread)."""
-        # Use QTimer.singleShot to safely emit from main thread
-        soon(lambda: self.tts_progress.emit(message), self)
+        voice_says.tell(self, "tts_progress", message)
 
     def is_tts_available(self) -> bool:
         """Check if TTS is available."""
@@ -2613,7 +2611,7 @@ class EnhancedTextEditor(QTextEdit):
         except Exception:
             pass
 
-        self._tts_service.speak(clean_text)
+        voice_says.speak(self, clean_text)
 
     def speak_selection(self):
         """Speak the currently selected text."""
@@ -2627,7 +2625,7 @@ class EnhancedTextEditor(QTextEdit):
             if text.strip():
                 # Strip Markdown formatting before speaking
                 clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
-                self._tts_service.speak(clean_text)
+                voice_says.speak(self, clean_text)
             else:
                 notify.empty(self, "Nothing Selected", "Please select some text to read aloud.")
         else:
@@ -2648,7 +2646,7 @@ class EnhancedTextEditor(QTextEdit):
         if text.strip():
             # Strip Markdown formatting before speaking
             clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
-            self._tts_service.speak(clean_text)
+            voice_says.speak(self, clean_text)
         else:
             notify.empty(self, "Empty Document", "The document is empty.")
 
@@ -2670,7 +2668,7 @@ class EnhancedTextEditor(QTextEdit):
         if text.strip():
             # Strip Markdown formatting before speaking
             clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
-            self._tts_service.speak(clean_text)
+            voice_says.speak(self, clean_text)
         else:
             notify.empty(self, "Nothing to Speak", "No text after cursor position.")
 
@@ -2690,6 +2688,7 @@ class EnhancedTextEditor(QTextEdit):
             )
             return
 
+        voice_says.made(self)                              # LF.19: its test speaks to this editor
         dialog = TTSSettingsDialog(self._tts_service, self)
         dialog.exec()
 
@@ -2712,20 +2711,15 @@ class EnhancedTextEditor(QTextEdit):
             text = self.toPlainText()
 
         if not text.strip():
-            notify.empty(self, "No Text", "No text to generate TTS document from.")
+            notify.empty(self, "No Text", "There is no text to export.")
             return
 
         # Strip Markdown formatting before generating TTS document
         clean_text = strip_markdown(script_marks.aloud(getattr(self, "_project", None), text))
 
-        # Get chapter name from parent if available
-        chapter_name = "chapter"
-        if hasattr(self, 'chapter_name'):
-            chapter_name = self.chapter_name
-        elif hasattr(self.parent(), 'get_current_chapter_name'):
-            chapter_name = self.parent().get_current_chapter_name() or "chapter"
-
-        dialog = TTSDocumentGeneratorDialog(clean_text, chapter_name, self)
+        from src.ui import speech_file
+        voice_says.made(self)                              # LF.19: so does its preview
+        dialog = TTSDocumentGeneratorDialog(clean_text, speech_file.name_for(self), self)   # LF.13
         dialog.exec()
 
 
@@ -2762,7 +2756,7 @@ class TTSSettingsDialog(QDialog):
             "Edge: High-quality Microsoft neural voices, requires internet\n"
             "VibeVoice: Best quality local TTS (requires installation)"
         )
-        engine_note.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px;")
+        engine_note.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 10px;")
         engine_note.setWordWrap(True)
         engine_layout.addWidget(engine_note)
 
@@ -2925,13 +2919,13 @@ class TTSDocumentGeneratorDialog(QDialog):
     # Signal emitted when TTS document is generated
     document_generated = pyqtSignal(str)  # Path to generated file
 
-    def __init__(self, text: str, chapter_name: str = "chapter", parent=None):
+    def __init__(self, text: str, chapter_name: str = "", parent=None):
         super().__init__(parent)
         self.text = text
         self.chapter_name = chapter_name
         self.speaker_configs: List[SpeakerConfig] = []
 
-        self.setWindowTitle("Generate TTS Document")
+        self.setWindowTitle(layout_words.SPEECH_TITLE)
         self.setMinimumSize(550, 500)
 
         self._init_ui()
@@ -2941,10 +2935,8 @@ class TTSDocumentGeneratorDialog(QDialog):
         layout = QVBoxLayout(self)
 
         # Info header
-        info_label = QLabel(
-            "Generate a TTS-formatted document for text-to-speech synthesis.\n"
-            "Configure speakers/voices for narrator and dialogue."
-        )
+        from src.models import project_kind
+        info_label = QLabel(project_kind.say(None, layout_words.SPEECH_WHAT))   # the menu's own words for the kind
         info_label.setWordWrap(True)
         info_label.setStyleSheet(f"color: {T['text-body-strong']}; padding: 8px; background-color: {COLORS['surface_muted']}; border-radius: 4px;")
         layout.addWidget(info_label)
@@ -2962,7 +2954,7 @@ class TTSDocumentGeneratorDialog(QDialog):
         layout.addWidget(format_group)
 
         # Speaker Configuration
-        speakers_group = QGroupBox("Speaker & Voice Configuration")
+        speakers_group = QGroupBox("Speakers and voices")
         speakers_layout = QVBoxLayout(speakers_group)
 
         # Info about voices
@@ -2971,7 +2963,7 @@ class TTSDocumentGeneratorDialog(QDialog):
             "Double-click a speaker to change their name or voice."
         )
         voice_info.setWordWrap(True)
-        voice_info.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 4px;")
+        voice_info.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px; padding: 4px;")
         speakers_layout.addWidget(voice_info)
 
         # Number of speakers
@@ -3030,15 +3022,16 @@ class TTSDocumentGeneratorDialog(QDialog):
         output_group = QGroupBox("Output")
         output_layout = QVBoxLayout(output_group)
 
-        output_dir = get_tts_output_dir() if TTS_AVAILABLE else Path.home() / ".writer_platform" / "tts_output"
-        self.output_label = QLabel(f"Output folder: {output_dir}")
+        from src.ui import speech_file
+        self.output_label = QLabel(f"Folder offered: {speech_file.folder()}")
         self.output_label.setWordWrap(True)
-        self.output_label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        self.output_label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         output_layout.addWidget(self.output_label)
 
-        safe_name = re.sub(r'[^\w\-_]', '_', self.chapter_name)
-        self.filename_label = QLabel(f"Filename: {safe_name}_tts.txt")
-        self.filename_label.setStyleSheet(f"color: {COLORS['success_ink']}; font-weight: bold;")
+        self.filename_label = QLabel(f"Name offered: {speech_file.file_name(self.chapter_name)}")
+        self.filename_label.setWordWrap(True)
+        self.filename_label.setToolTip("You can change the name and the folder as you save it.")
+        self.filename_label.setStyleSheet(f"color: {word_ink('success_ink')}; font-weight: bold;")
         output_layout.addWidget(self.filename_label)
 
         layout.addWidget(output_group)
@@ -3048,17 +3041,17 @@ class TTSDocumentGeneratorDialog(QDialog):
         # Buttons
         button_layout = QHBoxLayout()
 
-        generate_btn = QPushButton("Generate TTS Document")
+        generate_btn = QPushButton("Make the text file")
         generate_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {T['primary-fill']};
+                background-color: {T[_seen.FILL]};
                 color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 4px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: {T['primary-fill-hover']};
+                background-color: {T[_seen.FILL_OVER]};
             }}
         """)
         generate_btn.clicked.connect(self._generate_document)
@@ -3168,22 +3161,22 @@ class TTSDocumentGeneratorDialog(QDialog):
 
         # Generate document
         generator = TTSDocumentGenerator(config)
-        output_dir = get_tts_output_dir()
 
         try:
-            filepath, speakers_used = generator.generate_tts_document(
-                self.text,
-                output_dir,
-                self.chapter_name
-            )
+            from src.ui import speech_file
+            chosen = speech_file.ask_where(self, self.chapter_name)   # LF.13
+            if chosen is None:
+                return
+            filepath, speakers_used = generator.generate_tts_document(self.text, chosen)
+            speech_file.saved(filepath)
 
             # Get speaker names for VibeVoice command
             speaker_names = " ".join(s.name for s in self.speaker_configs)
 
             QMessageBox.information(
                 self,
-                "TTS Document Generated",
-                f"Document saved to:\n{filepath}\n\n"
+                "Text file made",
+                f"The text file is saved in:\n{filepath}\n\n"
                 f"Speakers used: {', '.join(speakers_used)}\n\n"
                 f"To use with VibeVoice:\n"
                 f"python demo/inference_from_file.py \\\n"
@@ -3196,7 +3189,7 @@ class TTSDocumentGeneratorDialog(QDialog):
             self.accept()
 
         except Exception as e:
-            QMessageBox.critical(self, "Generation Failed", f"Failed to generate TTS document:\n{str(e)}")
+            QMessageBox.critical(self, "Text file not made", f"The text file could not be made:\n{str(e)}")
 
 
 class SpeakerEditDialog(QDialog):
@@ -3260,7 +3253,7 @@ class SpeakerEditDialog(QDialog):
         self.voice_desc_label = QLabel()
         self.voice_desc_label.setWordWrap(True)
         self.voice_desc_label.setStyleSheet(
-            f"color: {COLORS['ink_faint']}; font-size: 11px; padding: 8px; "
+            f"color: {COLORS['ink_soft']}; font-size: 11px; padding: 8px; "
             f"background-color: {COLORS['surface_muted']}; border-radius: 4px;"
         )
         voice_layout.addWidget(self.voice_desc_label)
@@ -3286,7 +3279,7 @@ class SpeakerEditDialog(QDialog):
             "Tip: Choose different voices for narrator vs characters to make dialogue clearer."
         )
         info_label.setWordWrap(True)
-        info_label.setStyleSheet(f"color: {COLORS['success_ink']}; font-size: 11px; padding: 8px;")
+        info_label.setStyleSheet(f"color: {word_ink('success_ink')}; font-size: 11px; padding: 8px;")
         layout.addWidget(info_label)
 
         layout.addStretch()
@@ -3337,7 +3330,7 @@ class SpeakerEditDialog(QDialog):
                 QMessageBox.information(
                     self,
                     "VibeVoice Not Installed",
-                    f"VibeVoice is not installed. Voice '{voice_id}' will be used when generating the TTS document.\n\n"
+                    f"VibeVoice is not installed. Voice '{voice_id}' will be named in the text file.\n\n"
                     "Install VibeVoice from Settings > Text-to-Speech to enable voice preview."
                 )
         except Exception as e:

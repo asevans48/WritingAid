@@ -334,7 +334,7 @@ class PlanetEditor(QWidget):
         preset_layout = QVBoxLayout(preset_group)
 
         preset_help = QLabel("Apply a climate preset to quickly configure this planet's climate:")
-        preset_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        preset_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         preset_layout.addWidget(preset_help)
 
         preset_select_layout = QHBoxLayout()
@@ -386,7 +386,7 @@ class PlanetEditor(QWidget):
         flora_layout = QVBoxLayout(flora_group)
 
         flora_help = QLabel("Select plant species that exist on this planet:")
-        flora_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        flora_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         flora_layout.addWidget(flora_help)
 
         self.flora_list = QListWidget()
@@ -410,7 +410,7 @@ class PlanetEditor(QWidget):
         fauna_layout = QVBoxLayout(fauna_group)
 
         fauna_help = QLabel("Select animal species that exist on this planet:")
-        fauna_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        fauna_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         fauna_layout.addWidget(fauna_help)
 
         self.fauna_list = QListWidget()
@@ -434,7 +434,7 @@ class PlanetEditor(QWidget):
             "then come here to assign them to this planet."
         )
         info_label.setWordWrap(True)
-        info_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 10px; padding: 8px; background-color: {PALETTE['surface_muted']}; border-radius: 4px;")
+        info_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 10px; padding: 8px; background-color: {PALETTE['surface_muted']}; border-radius: 4px;")
         layout.addWidget(info_label)
 
         layout.addStretch()

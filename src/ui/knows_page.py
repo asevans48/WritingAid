@@ -20,7 +20,7 @@ from src.ai import character_tests as ct
 BUTTON = "🔎 Who knows what ▸"
 TIP = ("Who knows what: what this character and the others in a chapter know, don't know "
        "and assume, from the facts up to that chapter and who was in each scene. The result "
-       "opens in Write ▸ Details.")
+       "opens on Write, in Feedback under Reports.")
 SHOWN = 20                                         # chapters listed; the open one first
 
 

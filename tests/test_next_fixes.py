@@ -81,7 +81,7 @@ def test_before_and_after_is_coloured_word_by_word():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def wait_tasks(app):
@@ -161,12 +161,13 @@ def test_the_older_sections_stay_but_start_closed(app, tmp_path):
     assert panel.sections["fixes"].is_open() and not panel.sections["overdescribed"].is_open()
     # D.6: Today's three fixes is retired; the model's three show on the card.
     assert not hasattr(panel, "older_fixes") and not hasattr(panel, "fixes_btn")
-    assert "href='three'" not in panel.queue.status.text()    # no model here: not offered
+    line = ed.feedback_one_way.head.line                      # LF.5: under the button, at the top
+    assert "href='three'" not in line.text()                  # no model here: not offered
     from src.ui import companion_panel
     companion_panel._companion_ai_enabled = lambda: True      # a model may be set up
     ed.companion._no_model = False                            # (the fixture puts it back)
     ed.companion.queue.chapter_loaded()
-    assert "href='three'" in panel.queue.status.text()
+    assert "href='three'" in line.text() and "href='three'" not in panel.queue.status.text()
     from src.ai.companion import Fix
     ed.companion.queue.show_fixes([Fix("Spelling: Teh", excerpt="Teh")], "The three that matter most")
     assert panel.queue.fix is not None and "The three that matter most" in panel.queue.status.text()
@@ -292,3 +293,14 @@ def test_the_style_switches_are_in_the_checks_menu_and_the_style_tab_follows(app
     # (and Chat, its fourth tab since D.18).
     tabs = [ed.right_panel.tabText(i) for i in range(ed.right_panel.count())]
     assert "Style" not in tabs and tabs == ["Preview", "Planner", "Feedback", "Chat"]
+
+
+def test_a_card_let_go_is_hidden_without_an_error(app):
+    """Python can empty an object Qt still holds; Qt then hides it on its way
+    out, and an error there would end the app (seen once in LF.6's tests)."""
+    from src.ui.next_fixes import NextFixCard
+    card = NextFixCard()
+    card.show()
+    vars(card).clear()
+    card.hide()                                      # an error here fails the test ("inside Qt")
+    card.deleteLater()

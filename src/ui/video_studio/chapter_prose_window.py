@@ -205,7 +205,7 @@ class ChapterProseWindow(QDialog):
         bottom_row = QHBoxLayout()
         self._status_label = QLabel("")
         self._status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         bottom_row.addWidget(self._status_label, stretch=1)
         self._save_btn = QPushButton("💾 Save  (Cmd/Ctrl+S)")
         self._save_btn.setToolTip(

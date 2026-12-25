@@ -12,10 +12,12 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from src.models.project import WriterProject
 from src.ui import fonts
 from src.ui.styles import COLORS, T   # the theme's tokens (N.2)
+from src.ui import seen   # LF.8b
 from src.export.summary_exporter import (
     SummaryExporter, ProjectSummarizer, SummarizationMethod, ExportResult
 )
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class ExportWorker(QThread):
@@ -87,7 +89,7 @@ class ExportSummaryDialog(QDialog):
             "Optionally use AI or ML to condense content."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; margin-bottom: 10px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_soft']}; margin-bottom: 10px;")
         layout.addWidget(desc)
 
         # Scroll area for options
@@ -233,17 +235,17 @@ class ExportSummaryDialog(QDialog):
         self.export_btn.clicked.connect(self._start_export)
         self.export_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {T['primary-fill']};
+                background-color: {T[seen.FILL]};
                 color: {T['on-primary']};
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: {T['primary-fill-hover']};
+                background-color: {T[seen.FILL_OVER]};
             }}
             QPushButton:disabled {{
-                background-color: {COLORS['ink_disabled']};
+                background-color: {word_ink('ink_disabled', 'on-primary', least=3.0)};
             }}
         """)
         button_layout.addWidget(self.export_btn)
@@ -269,22 +271,22 @@ class ExportSummaryDialog(QDialog):
                 or task_model.is_set("general"))           # L.1
             if configured:
                 self.ai_status_label.setText("✅ Configured")
-                self.ai_status_label.setStyleSheet(f"color: {COLORS['success_ink']};")
+                self.ai_status_label.setStyleSheet(f"color: {word_ink('success_ink')};")
             else:
                 self.ai_status_label.setText("⚠️ No API key")
-                self.ai_status_label.setStyleSheet(f"color: {T['caution-text']};")
+                self.ai_status_label.setStyleSheet(f"color: {word_ink('caution-text')};")
         except:
             self.ai_status_label.setText("⚠️ Not available")
-            self.ai_status_label.setStyleSheet(f"color: {T['caution-text']};")
+            self.ai_status_label.setStyleSheet(f"color: {word_ink('caution-text')};")
 
     def _update_ml_status(self):
         """Update ML model availability status."""
         try:
             self.ml_status_label.setText("✅ Available")
-            self.ml_status_label.setStyleSheet(f"color: {COLORS['success_ink']};")
+            self.ml_status_label.setStyleSheet(f"color: {word_ink('success_ink')};")
         except ImportError:
             self.ml_status_label.setText("⚠️ Install: pip install transformers torch")
-            self.ml_status_label.setStyleSheet(f"color: {T['caution-text']};")
+            self.ml_status_label.setStyleSheet(f"color: {word_ink('caution-text')};")
 
     def _on_summary_method_changed(self, button):
         """Handle summary method change."""
@@ -405,7 +407,7 @@ class ExportSummaryDialog(QDialog):
             )
         else:
             self.result_text.setHtml(
-                f"<b style='color: {_tc('words-red')};'>Export failed!</b><br/>"
+                f"<b style='color: {word_ink('words-red')};'>Export failed!</b><br/>"
                 f"<br/>Error: {result.error_message}"
             )
 

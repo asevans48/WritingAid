@@ -64,7 +64,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="video_series", text=SCRIPT, second=PLAIN):
@@ -327,11 +327,10 @@ def test_the_menu_offers_two_columns_and_the_new_cues_for_a_video(app, tmp_path)
         assert texts[1:9] == ["Visual", "B-roll", "On-screen text", "Graphic", "Music", "Sound",
                               "Ad break", "Note"]
         assert texts[-2].startswith("Cue list (") and texts[-1] == "Two columns…"
-        # The Insert tab's 📝 arrow holds the same menu (filled as it opens).
-        ann = ce.write_ribbon.findChildren(type(ce.scene_break_btn))
-        arrow = next(b for b in ann if b.menu() is not None and b.text().startswith("📝"))
+        # Insert ▾ holds the same menu (filled as it opens).
         from src.ui import script_marks_ui as smu
-        entry = next(a for a in arrow.menu().actions() if a.text() == smu.MENU)
+        ce.write_ribbon.line.fill("Insert")
+        entry = next(a for a in ce.write_ribbon.line.menus["Insert"].actions() if a.text() == smu.MENU)
         entry.menu().aboutToShow.emit()
         assert "Two columns…" in [a.text() for a in entry.menu().actions()]
         # A new cue word typed from the menu.

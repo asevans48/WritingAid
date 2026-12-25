@@ -19,6 +19,8 @@ The report lists:
 
 * windows larger than their screen;
 * text-holding widgets drawn smaller than a readable height (rule 12);
+* parts of Write's side panel cut off at its right, or that need sideways
+  scrolling (LF.3);
 * tabs, sections, menu items and visible buttons per screen, compared with
   ``docs/publishing/screens_baseline.json`` (rule 13: no count may rise).
   Menu items follow decision 11: a menu of one closely related group
@@ -148,8 +150,12 @@ for _name, (_m, _c, _what) in DIALOG_SCREENS.items():
 # reported beside it (``write_ribbon``), not against the baseline.
 RIBBON_SCREENS = {"write_review": "Review", "write_insert": "Insert", "write_draft": "Draft",
                   "write_tests": "Tests"}                                   # C.1: the fifth tab
+#: Where a page's tools are since LF.6: Review's Checks is a button of the line,
+#: the Tests page is Feedback's More reports ▾.
+RIBBON_HOMES = {"Review": "Checks ▾", "Tests": "Feedback ▸ More reports ▾"}
 for _name, _tab in RIBBON_SCREENS.items():
-    SCREENS[_name] = ("page", f"Write with the line's {_tab} menu open (D.13's tab, E.3's menu)")
+    SCREENS[_name] = ("page", f"Write with {RIBBON_HOMES.get(_tab, _tab + ' ▾')} open "
+                              "(D.13's tab, E.3's menu, LF.6's place)")
 # Added by D.13c: Write with "Where you left off" on the ribbon's row (a
 # sample line), on each tab, and the Feedback tab with a sample item from
 # each source (the Companion, the Critique, the Improve window). Drawn, not
@@ -157,8 +163,8 @@ for _name, _tab in RIBBON_SCREENS.items():
 LEFT_OFF_SCREENS = {"write_left_off": "Home", "write_left_off_review": "Review",
                     "write_left_off_insert": "Insert", "write_left_off_draft": "Draft"}
 for _name, _tab in LEFT_OFF_SCREENS.items():
-    SCREENS[_name] = ("page", f"Write with “Where you left off” on the ribbon, its {_tab} "
-                              "tab shown (D.13c)")
+    SCREENS[_name] = ("page", f"Write with “Where you left off” on the ribbon, "
+                              f"{RIBBON_HOMES.get(_tab, _tab)} open (D.13c)")
 SCREENS["planner_beats"] = ("panel", "Write side panel: Planner ▸ Events with a sample outline "
                                      "of four beats, one done and one selected (D.17)")
 SCREENS["chat_panel"] = ("panel", "Write side panel: Chat, its fourth tab (Planner · Feedback · "
@@ -174,6 +180,7 @@ SCREENS["feedback_sources"] = ("panel", "Write side panel: Feedback with sample 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness_windows  # noqa: E402
 import harness_theme  # noqa: E402  (N.1: the two themes, contrast)
+import harness_seen  # noqa: E402  (LF.8b, LF.14: everything drawn can be seen)
 import harness_main_buttons  # noqa: E402  (D.8: one coloured button a screen)
 
 WINDOW_SCREENS = harness_windows.WINDOWS
@@ -686,6 +693,10 @@ SCREENS.update(found_screens.SCREENS)
 import harness_feedback as feedback_screens  # noqa: E402  (T.1b: the chat's question, the two ticks; drawn, not counted)
 
 SCREENS.update(feedback_screens.SCREENS)
+import harness_planner as planner_screens  # noqa: E402  (LF.3: the Planner's tabs with a plan in them; drawn, not counted)
+
+SCREENS.update(planner_screens.SCREENS)
+import harness_panel_fit  # noqa: E402  (LF.3: a part of the side panel cut off at its right is a problem)
 import harness_tuned as tuned_screens  # noqa: E402  (T.5: Settings while it writes, in two setup boxes; drawn, not counted)
 
 SCREENS.update(tuned_screens.SCREENS)
@@ -740,6 +751,7 @@ GROUPED_MENUS = (
     "🔊 Text to Speech",        # right-click → More: read and generate aloud
     "🔊 Read Aloud",            # Write toolbar: the same, as a split button (🗣 before D.13b's answers)
     "🗣 Read Aloud",            # the old name, still grouped
+    "Read aloud",               # the same button, on the line itself (LF.6)
     "Novellas",                 # Write header: Novellas ▾
     "Drafts",                   # Write header: Drafts ▾ (manuscript drafts)
     "📚 Manuscript",            # the same menu, renamed by D.13b (Draft tab: 📚 Manuscript ▾)
@@ -939,6 +951,9 @@ def main(argv: List[str]) -> int:
     if hard_to_read:
         ok = False
         lines += ["Text under 4.5:1 in Nocturne:"] + [f"  {x}" for x in hard_to_read]
+    unseen = harness_seen.problems(results)           # LF.8b: on Write in both themes; LF.14: every screen in Light
+    ok = ok and not unseen
+    lines += ["Hard to see:"] * bool(unseen) + [f"  {x}" for x in unseen]
 
     images = sorted(p.name for p in out.glob("*.png"))
     print(f"{len(images)} image(s) of {len(names)} screen(s) in {time.time() - started:.0f} s:")
@@ -1023,13 +1038,16 @@ def child(tag: str, names: List[str], out: Path, report_path: Path, count: bool)
             img = out / f"{name}_{tag}.png"
             top.grab()                                 # its rows ask for their pictures ...
             from src.ui import quiet_pictures; quiet_pictures.finish()      # ... read now (SP.12)
+            unseen = harness_seen.look(name, top)      # LF.8b: before its open menu is put away
             shot = _with_open_menu(top, top.grab())
             shot.save(str(img))
             least = top.minimumSizeHint().expandedTo(top.minimumSize())
             info = {"image": img.name, "window": [top.width(), top.height()],
                     "needs": [least.width(), least.height()],   # its smallest (U.3a)
                     "problems": _check(top, focus, app)
-                    + kind_sweep.problems(top, focus)}      # F.15: words left, any kind
+                    + kind_sweep.problems(top, focus)      # F.15: words left, any kind
+                    + harness_panel_fit.problems(top, focus),      # LF.3: Write's panel, cut off
+                    "seen": unseen}
             if count:                                         # N.1: once, at 1440x900
                 info["contrast"] = harness_theme.measure(top, shot)
                 info["main_buttons"] = harness_main_buttons.measure(top)
@@ -1064,14 +1082,18 @@ def _with_open_menu(top, shot):
 
 
 def _open_line_menu(w, tab: str) -> None:
-    """Write with one of the line's menus open (E.3; a ribbon tab before)."""
+    """Write with one of the line's menus open (E.3; a ribbon tab before), or
+    the menu that holds that page's tools now (LF.6)."""
     from PyQt6.QtWidgets import QApplication
     from src.ui import write_ribbon
     for _ in range(4):
         QApplication.processEvents()
-    write_ribbon.show_tab(w, tab)
     line = w.current_chapter_editor.write_ribbon.line
-    w.harness_menu = line.menus.get(tab) if line is not None else None
+    if line is None:
+        write_ribbon.show_tab(w, tab)
+        w.harness_menu = None
+    else:
+        w.harness_menu = line.open(tab)
 
 
 def _isolate(home: Path) -> None:
@@ -1234,6 +1256,8 @@ def _build(name: str, project):
         return found_screens.build(sys.modules[__name__], name)
     if name in feedback_screens.SCREENS:         # T.1b
         return feedback_screens.build(sys.modules[__name__], name)
+    if name in planner_screens.SCREENS:          # LF.3
+        return planner_screens.build(sys.modules[__name__], name)
     if name in tuned_screens.SCREENS:            # T.5
         return tuned_screens.build(sys.modules[__name__], name)
     kind = SCREENS[name][0]
@@ -2951,6 +2975,11 @@ def _shown_parts(top) -> Dict[str, Dict[int, Any]]:
     }
 
 
+# Menu buttons whose menu is filled as it opens: the chat's More ▾ (E.5) and, counted since
+# LF.10 so that they cannot grow unseen, Feedback's two and the Planner's (LF.5, LF.7).
+FILLED_AS_THEY_OPEN = ("chatMore", "feedbackMore", "feedbackAdd", "plannerMore")
+
+
 def _read_the_lines_menus(top) -> None:
     """E.3: the menus of Write's line are read from the ribbon's pages when
     they open; read them, so that what they hold is counted."""
@@ -2958,9 +2987,13 @@ def _read_the_lines_menus(top) -> None:
     line = getattr(ribbon, "line", None)
     for name in getattr(line, "menus", ()):
         line.fill(name)
+        for act in line.menus[name].actions():               # LF.6: Manuscript ▸ is read when it opens
+            if act.menu() is not None:
+                act.menu().aboutToShow.emit()
     from PyQt6.QtWidgets import QToolButton
-    for more in top.findChildren(QToolButton, "chatMore"):   # E.5: the chat's, from its buttons
-        more.menu().aboutToShow.emit()
+    for name in FILLED_AS_THEY_OPEN:
+        for more in top.findChildren(QToolButton, name):
+            more.menu().aboutToShow.emit()
 
 
 def count_widget(top) -> Dict[str, int]:
@@ -3005,8 +3038,9 @@ def _write_menus(top, out: Dict[str, Any]) -> None:
 
 
 def _write_ribbon(top, out: Dict[str, Any], app) -> None:
-    """What each of the ribbon's pages holds (D.13): Home, on the line, and
-    the four menus (E.3), each beside the whole "write" counts."""
+    """What each of the ribbon's pages holds (D.13), Home on the line and the
+    menus read from the others (E.3), then the line's own buttons (LF.6), each
+    beside the whole "write" counts."""
     try:
         from PyQt6.QtWidgets import QPushButton, QToolButton
         from src.ui import write_line, write_ribbon
@@ -3027,6 +3061,12 @@ def _write_ribbon(top, out: Dict[str, Any], app) -> None:
         tabs[tab] = {"buttons": len(btns), "menu_items": sum(_button_menu_items(b) for b in menus),
                      "menu_items_itemised": sum(_button_menu_items(b, True) for b in menus),
                      "shown": [b.text().replace("&&", "&") for b in btns]}
+    for name, b in ribbon.line.buttons.items():
+        if name not in tabs:
+            tabs[name] = {"buttons": 1,
+                          "menu_items": _button_menu_items(b) if b.menu() is not None else 0,
+                          "menu_items_itemised": _button_menu_items(b, True) if b.menu() is not None else 0,
+                          "shown": [b.text().replace("&&", "&")]}
     out["write_ribbon"] = tabs
 
 
@@ -3087,6 +3127,7 @@ def _counts(names: List[str], project, app) -> Dict[str, Any]:
                 or name in relation_screens.SCREENS \
                 or name in found_screens.SCREENS \
                 or name in feedback_screens.SCREENS \
+                or name in planner_screens.SCREENS \
                 or name in tuned_screens.SCREENS or name in preview_screens.SCREENS \
                 or name in find_screens.SCREENS \
                 or name in HOOK_SCREENS:                # G.19: F.6's, drawn, not counted

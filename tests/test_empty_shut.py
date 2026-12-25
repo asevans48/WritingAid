@@ -201,9 +201,11 @@ def test_an_empty_heading_opens_when_it_has_something(app, opened):  # noqa: F81
 def test_land_opens_one_that_is_empty(app, opened):  # noqa: F811
     p, ce = opened()
     panel = ce.companion.panel
-    ce._show_right_panel(panel.reader_btn)
+    assert panel.sections["reader"].isHidden()           # LF.5: with nothing in it, not drawn
+    ce._show_right_panel(panel.sections["reader"])
     _settle(app)
-    assert panel.sections["reader"].is_open() and not panel.reader_btn.visibleRegion().isEmpty()
+    header = panel.sections["reader"].header
+    assert panel.sections["reader"].is_open() and not header.visibleRegion().isEmpty()
 
 
 def test_what_counts_as_something(app):  # noqa: F811

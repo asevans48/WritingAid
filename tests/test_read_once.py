@@ -156,7 +156,7 @@ def test_the_job_waits_when_the_server_goes_and_carries_on(qapp, tmp_path, made)
     assert "stopped answering" in job["why"]
     assert not rft.book_readings(p, "c1")                         # nothing half-kept
     text, _tip = r.line()
-    assert "Read for the Tests tab waiting" in text
+    assert "Read for the tests in Feedback waiting" in text
     r.resume(job["id"])
     assert until(qapp, lambda: last_state(p) == "done" and idle(r))
     assert all(rft.is_read(p, ch.id, "critic", ch.content) for ch in p.manuscript.chapters)
@@ -191,7 +191,7 @@ def test_unticked_the_book_check_alone_runs_and_nothing_is_written(qapp, tmp_pat
     box, _keep, start = smr.make_box(None, 1, 1)
     made["boxes"].append(box)
     assert not box._tests.isChecked()
-    assert smr.TESTS_TICK == "And read it for the Tests tab"
+    assert smr.TESTS_TICK == "And read it for the tests in Feedback"
     smr.set_tests(False)
     assert not _settings().contains(smr.TESTS_KEY)               # nothing until ticked
     monkeypatch.setattr(smr, "confirm", lambda *a, **k: (True, False))

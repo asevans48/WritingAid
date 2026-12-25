@@ -155,7 +155,7 @@ def install(widget: Any, gallery_layout: Any, preview: Any) -> None:
         known.setObjectName("galleryFacts")
         known.setWordWrap(True)
         from src.ui import fonts
-        fonts.give(known, "metric", f"color: {_c('text-soft')};")
+        fonts.give(known, "metric", f"color: {_c('ink_soft')};")
         lay = preview.layout()
         lay.insertWidget(lay.indexOf(widget.prompt_display), known)
         widget.gallery_facts = known

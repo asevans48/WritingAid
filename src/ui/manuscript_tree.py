@@ -425,6 +425,7 @@ class ManuscriptTree(QTreeWidget):
         self._last_rename = None                 # (chapter, old title, new title)
         self._rebuild_after_edit = False
         from src.ui.ui_kit import PALETTE
+        from src.ui import seen                 # LF.8b
         from src.ui.styles import T             # the theme's tokens (N.4)
         self.setStyleSheet(
             f"QTreeWidget#manuscriptTree {{ background: {T['list']}; border: 1px solid "
@@ -432,7 +433,7 @@ class ManuscriptTree(QTreeWidget):
             " QTreeWidget#manuscriptTree::item { padding: 5px 4px; border: none; "
             f"color: {PALETTE['text_dark']}; }}"
             " QTreeWidget#manuscriptTree::item:selected { background: "
-            f"{T['primary-fill']}; color: {T['on-primary']}; }}"
+            f"{T[seen.FILL]}; color: {T['on-primary']}; }}"
             " QTreeWidget#manuscriptTree::item:hover:!selected { background: "
             f"{T['hover-wash']}; }}")
 
@@ -706,6 +707,7 @@ class ManuscriptTree(QTreeWidget):
                     screen_rows.opened(self, was_open)
             elif kind == CH:
                 self.open_chapter(scope, cid)
+                from src.ui import chat_side; chat_side.chosen(self.me)   # LF.12: a panel in sight stays
                 screen_rows.opened(self, True)
             elif kind == screen_rows.SCREEN:
                 self._screen_rows.open_item(item)
@@ -1059,7 +1061,7 @@ class ManuscriptTree(QTreeWidget):
 
     def reorder(self, chapter_ids: List[str], scope: Optional[str],
                 index: Optional[int]) -> None:
-        """Within one manuscript: the same steps as ↑ / ↓."""
+        """Within one manuscript: as ↑ / ↓, in one move."""
         me = self.me
         if (scope or None) != self._active() and self._project() is not None:
             self.open_manuscript(scope)
@@ -1075,15 +1077,7 @@ class ManuscriptTree(QTreeWidget):
         if order == ids:
             return
         open_id = me._current_chapter_id
-        for pos, cid in enumerate(order):
-            cur = next(r for r in range(lst.count())
-                       if lst.item(r).data(Qt.ItemDataRole.UserRole) == cid)
-            while cur > pos:
-                lst.blockSignals(True)
-                lst.setCurrentRow(cur)
-                lst.blockSignals(False)
-                me._move_chapter_up()
-                cur -= 1
+        from src.ui import chapter_order; chapter_order.arrange(me, order, open_id)   # LF.11: one move, whole or not
         lst.blockSignals(True)
         for r in range(lst.count()):
             if lst.item(r).data(Qt.ItemDataRole.UserRole) == open_id:

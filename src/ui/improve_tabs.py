@@ -35,6 +35,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QPushButton, QTextBr
 from src.ui import background
 from src.ui.ui_kit import GAP, PALETTE, plain
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 def _disconnect(signal, slot=None) -> None:
@@ -175,7 +176,7 @@ class SuggestionsTab:
         which = html.escape(note(self.voice))
         if which:
             self.final_status = f"{self.final_status} {which}".strip()
-        kept = {"kept": "They keep what the characters feel (the Tests tab's reading).",
+        kept = {"kept": "They keep what the characters feel (the reading kept for the tests in Feedback).",
                 "read": "They keep what the characters feel (read first, one more call)."}.get(
             getattr(self._worker, "emotion_from", "") or "", "")
         if kept:                                       # C.3: said, as the brief asks
@@ -288,7 +289,7 @@ class CritiqueTab:
         self.discussion.setHtml(discussion_html(result))
 
     def show_error(self, error: str) -> None:
-        self.discussion.setHtml(f"<p style='color:{T['error-words']}'>{html.escape(error)}</p>")
+        self.discussion.setHtml(f"<p style='color:{word_ink('error-words')}'>{html.escape(error)}</p>")
 
     def rate(self, version, value, text):          # its versions are Suggestions'
         return self.suggestions.rate(version, value, text)

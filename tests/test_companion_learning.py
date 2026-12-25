@@ -21,7 +21,7 @@ def project():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -232,7 +232,7 @@ def test_checks_menu_has_modes_and_shows_drafting(app, project):
     ce = ChapterEditor(Chapter(id="c1", number=1, title="One", content=TEXT), project=project)
     assert set(ce._phase_actions) == {"auto", "drafting", "revising"}
     ce._phase_actions["drafting"].trigger()
-    assert "✍ drafting" in ce.checks_btn.text() and ce.checks_btn.text().startswith("✓ Checks · ")
+    assert "✍ drafting" in ce.checks_btn.text() and ce.checks_btn.text().startswith("Checks · ")
 
 
 # ── 3. Focus and today's three fixes ──────────────────────────────

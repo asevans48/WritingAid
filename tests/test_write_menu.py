@@ -19,14 +19,15 @@ OLD_SELECTION = {"📝 Add Annotation", "Undo", "Redo", "Cut", "Copy", "Paste",
                  "✨ Rephrase with AI...", "💡 Suggestions (critique + rewrites)...",
                  "🔍 Overly descriptive? (ways to expand)...", "Heading Style", "Normal",
                  "Heading 1", "Heading 2", "Heading 3", "🔊 Text to Speech",
-                 "Read Selection Aloud", "Generate TTS Doc from Selection...",
-                 "Read Entire Chapter", "Generate TTS Doc for Chapter...", "Stop Playback"}
+                 "Read Selection Aloud", "Export text for a speech program from the selection…"}
+# LF.6: these act on the whole chapter; their one home is Read aloud ▾, on the line.
+WHOLE_CHAPTER = {"Read Entire Chapter", "Generate TTS Doc for Chapter...", "Stop Playback"}
 
 
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -85,6 +86,7 @@ def test_with_a_selection_everything_is_still_there_and_the_top_is_short(ce, mon
     missing = {x for x in OLD_SELECTION if x not in labels
                and not any(l.startswith(x.split(" (")[0]) for l in labels)}
     assert not missing, missing
+    assert not WHOLE_CHAPTER & labels
     assert "📋 View Annotations (1)" in labels
     assert any(l.startswith('Look Up "She watched') for l in labels)   # the selection is seen
     assert "Cut" in _top(menu) and "Copy" in _top(menu)                # they appear now
@@ -129,14 +131,17 @@ def test_without_a_selection(ce, monkeypatch):
     top = _top(menu)
     assert "Cut" not in top and "Paste" in top and "More" in top
     labels = _all(menu)
-    for x in ("📝 Add Annotation", "Read Entire Chapter", "Stop Playback", "Character Reference"):
+    for x in ("📝 Add Annotation", "Character Reference"):
         assert x in labels
+    assert not (WHOLE_CHAPTER | {"🔊 Text to Speech"}) & set(labels)   # nothing chosen: nothing to read
+    said = [a.text() for a in ce.tts_speak_btn.menu().actions()]        # …and where the three are
+    assert "⏹ Stop reading" in said and "🎙 Export text for a speech program…" in said
 
 
 def test_each_entry_calls_the_same_method_as_before(ce, monkeypatch):
     called = []
     for name in ("_rephrase_selection", "_suggest_for_selection", "_expand_selection",
-                 "_lookup_character", "_tts_speak_chapter", "_add_annotation"):
+                 "_lookup_character", "_tts_generate_from_selection", "_add_annotation"):
         monkeypatch.setattr(ce, name, lambda *a, n=name: called.append(n))
     text = ce.editor.toPlainText()
     start = text.index("She watched")
@@ -153,10 +158,10 @@ def test_each_entry_calls_the_same_method_as_before(ce, monkeypatch):
                     return f
     for label in ("✨ Rephrase with AI...", "💡 Suggestions (critique + rewrites)...",
                   "🔍 Overly descriptive? (ways to expand)...", "Character Reference",
-                  "Read Entire Chapter", "📝 Add Annotation"):
+                  "Export text for a speech program from the selection…", "📝 Add Annotation"):
         find(menu, label).trigger()
     assert called == ["_rephrase_selection", "_suggest_for_selection", "_expand_selection",
-                      "_lookup_character", "_tts_speak_chapter", "_add_annotation"]
+                      "_lookup_character", "_tts_generate_from_selection", "_add_annotation"]
 
 
 def test_improve_is_there_without_a_selection_and_works_on_the_sentence(ce, monkeypatch):

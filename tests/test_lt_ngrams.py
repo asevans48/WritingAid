@@ -258,7 +258,7 @@ def test_restart_reaches_the_engine(monkeypatch):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_settings_entry_download_then_remove(qapp, monkeypatch):

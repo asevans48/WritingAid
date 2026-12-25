@@ -69,7 +69,8 @@ ABOUT = ("What a writer can do from the tabs, the ribbon, the side panel, the ch
          "'today' is where it is, 'after' where the design puts it, 'piece' the piece that moves "
          "it, 'find' how a program finds the thing itself wherever it is drawn, 'test' the test "
          "that proves it in its new place (filled by that piece), 'open' the subproject's kind it "
-         "was read with, 'when' a thing shown only at times. 'goes' is the one thing the design "
+         "was read with, 'when' a thing shown only at times, 'was' how it was found and named before "
+         "LF.6 or LF.8 gave it another home (for the older code). 'goes' is the one thing the design "
          "lets go. 'callers' is every place in src/ that uses a way in which phase E changes, as "
          "it was on 19 Dec.")
 GOES = ["Dragging the subproject's tabs into another order: never stored, so it lasted until the "
@@ -284,13 +285,14 @@ class Look:
         return w is not None
 
     def menus(self) -> List[Entry]:
-        """Every entry behind a drawn button of the ribbon, the chat, the list
-        and the panel's head."""
+        """Every entry behind a drawn button of the ribbon, the chat, the list,
+        the panel (LF.5: Feedback's More reports ▾ and Add ▾) and its head."""
         if self._menus is None:
             self._menus = []
             side = getattr(self.win, "chat_side", None)
             roots = [getattr(self.ce, "write_ribbon", None), getattr(self.win, "chat_widget", None),
-                     self.me.left_panel, getattr(getattr(side, "box", None), "head", None)]
+                     self.me.left_panel, getattr(self.ce, "feedback_widget", None),
+                     getattr(getattr(side, "box", None), "head", None)]
             from PyQt6.QtWidgets import QAbstractButton
             for root in roots:
                 for b in found(root, QAbstractButton) if root is not None else []:
@@ -379,6 +381,9 @@ def _tab(look: Look, find: Dict[str, Any]) -> str:
         return IN_VIEW if i >= 0 and group.inner.tabBar().isTabVisible(i) else HIDDEN
     if of == "ribbon":
         ribbon = getattr(look.ce, "write_ribbon", None)
+        own = getattr(getattr(ribbon, "line", None), "buttons", {}).get(key)
+        if own is not None:                              # LF.6: Checks and Read aloud are buttons
+            return look.widget(own)
         row = getattr(ribbon, "rows", {}).get(key)
         if row is None:
             return GONE
@@ -560,10 +565,13 @@ AFTER = {
     "link": ("A row of the list, under the project's card: {n}", "E.2b"),
     "home": ("On the one line of tools, always", "E.3"),
     "tool": ("{t} ▾, above the page: {n}", "E.3"),
+    "on the line": ("On the line above the page: {n}", "LF.6"),
+    "report": ("Feedback ▸ More reports ▾: {n}", "LF.6"),
     "panel tab": ("The side panel's tab of the same name", UNCHANGED),
     "feedback tab": ("The side panel's Feedback tab, with the Companion inside it", "E.4"),
     "companion tab": ("Inside the side panel's Feedback tab", "E.4"),
     "chat more": ("The chat's More ▾", "E.5"),
+    "chat room": ("The chat's More ▾", "LF.8"),
     "list button": ("‹ List, at the list's head on every screen; List › on the strip while it is shut",
                     "E.2"),
     "hint": ("The list's tooltip", "E.9"),
@@ -636,8 +644,27 @@ def _walk_tabs(win: Any) -> List[Dict[str, Any]]:
 
 def _walk_ribbon(win: Any) -> List[Dict[str, Any]]:
     from src.ui import write_ribbon as wr
-    out, ribbon = [], win.manuscript_editor.current_chapter_editor.write_ribbon
+    ce = win.manuscript_editor.current_chapter_editor
+    out, ribbon = [], ce.write_ribbon
+    way = getattr(ce, "feedback_one_way", None)
+    for name, w in ribbon.line.buttons.items():          # LF.6: the line's own buttons
+        if name in ribbon.line.pages:
+            continue
+        out.append(_line({"what": "tab", "of": "ribbon", "key": name}, "ribbon",
+                         f"Write's line ▸ {name}", "on the line", name))
+        find = _find_for(win, w, "widget", "ribbon")
+        out.append(_line(find, "ribbon", f"Write's line ▸ {name}", "on the line", name))
+        out += _with_menu(win, w, find, "ribbon", f"Write's line ▸ {name}", "on the line", name)
+    if way is not None:
+        more = way.head.more_btn
+        find = {"what": "widget", "class": "QToolButton", "on": "editor",
+                "attr": "feedback_one_way.head.more_btn", "name": words(more.accessibleName())}
+        out.append(_line(find, "ribbon", "Feedback ▸ More reports", "report", find["name"]))
     for name in wr.TABS:
+        if way is not None and name in (wr.REVIEW, wr.TESTS):
+            if name == wr.TESTS:
+                out += _walk_reports(win, more, find)
+            continue
         out.append(_line({"what": "tab", "of": "ribbon", "key": name}, "ribbon",
                          f"Write's ribbon ▸ {name}", "home" if name == wr.HOME else "tool", name, name))
         row = ribbon.rows[name]
@@ -661,6 +688,13 @@ def _walk_ribbon(win: Any) -> List[Dict[str, Any]]:
     out.append(_line(_find_for(win, ribbon.details_btn), "ribbon",
                      "After the ribbon's tabs ▸ Companion (◧ Panel opens the same panel)", "ribbon bar"))
     return out
+
+
+def _walk_reports(win: Any, more: Any, find: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The entries of Feedback's More reports ▾ (LF.6), the ones it makes and
+    the ones the Tests page's own menus hold, each once."""
+    return _with_menu(win, more, find, "ribbon", "Feedback ▸ More reports", "report",
+                      find["name"])
 
 
 def _walk_panel(win: Any) -> List[Dict[str, Any]]:
@@ -690,16 +724,16 @@ def _walk_panel(win: Any) -> List[Dict[str, Any]]:
 
 
 #: The chat's parts that stay as they are, and those shown only at times.
-_CHAT_MORE = ("clear_btn", "add_event_btn", "remember_btn", "new_chat_btn", "delete_chat_btn",
+_CHAT_MORE = ("add_event_btn", "remember_btn", "new_chat_btn", "delete_chat_btn",
               "compact_btn", "preview_btn", "input_shrink_btn", "input_grow_btn",
               "input_size_reset_btn")
-_CHAT_WHEN = {"insert_combo": "Mode is Writer", "output_combo": "Mode is Writer",
-              "char_pov_combo": "Mode is Writer", "writing_pov_combo": "Mode is Writer",
+_CHAT_WHEN = {"insert_combo": "Help with is Drafting", "output_combo": "Help with is Drafting",
+              "char_pov_combo": "Help with is Drafting", "writing_pov_combo": "Help with is Drafting",
               "rating_excellent_btn": "a reply can be rated", "rating_good_btn": "a reply can be rated",
               "rating_skip_btn": "a reply can be rated"}
 
 
-_CHOOSERS = {"chats_combo": "Your chats", "mode_combo": "Mode", "insert_combo": "Insert",
+_CHOOSERS = {"chats_combo": "Your chats", "mode_combo": "Help with", "insert_combo": "Insert",
              "output_combo": "Output", "char_pov_combo": "Character", "writing_pov_combo": "Narrative"}
 
 
@@ -709,6 +743,8 @@ def _walk_chat(win: Any) -> List[Dict[str, Any]]:
     shown = [w for w in found(chat, QAbstractButton)] + list(found(chat, QComboBox))
     for w in shown:
         on, attr = _held(win, w)
+        if attr == "clear_btn":                    # LF.8: More ▾'s New chat does it
+            continue
         find = _find_for(win, w, on="chat")
         if not find["name"] and attr not in _CHOOSERS:
             continue
@@ -722,7 +758,7 @@ def _walk_chat(win: Any) -> List[Dict[str, Any]]:
     out.append(_line({"what": "widget", "class": "_ChatInput", "on": "chat", "attr": "input_field",
                       "name": ""}, "chat", "The chat's foot ▸ the box to type in", "same"))
     out.append(_line({"what": "text", "class": "QLabel", "on": "chat", "attr": "usage_label",
-                      "name": "chatUsage"}, "chat", "The chat's head: this chat's tokens", "same"))
+                      "name": "chatUsage"}, "chat", "The chat's head: this chat's tokens", "chat room"))
     out.append(_line({"what": "widget", "class": "_ShortLink", "on": "chat", "attr": "look_over_link",
                       "name": "lookOverLink"}, "chat", "The chat's head ▸ Look over replies (n)", "same",
                      when="a reply waits to be looked over"))

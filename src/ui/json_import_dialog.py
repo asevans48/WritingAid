@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, pyqtSignal
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 class JSONImportDialog(QDialog):
@@ -37,7 +38,7 @@ class JSONImportDialog(QDialog):
 
         # Header
         header = QLabel("Import AI-Generated JSON Data")
-        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {T['primary-text']}; padding: 8px;")
+        header.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {word_ink('primary-text')}; padding: 8px;")
         layout.addWidget(header)
 
         intro = QLabel(
@@ -138,7 +139,7 @@ class JSONImportDialog(QDialog):
 
         # Full rebuild options
         rebuild_group = QGroupBox("Full Rebuild (Replace All)")
-        rebuild_group.setStyleSheet(f"QGroupBox {{ color: {T['error-words']}; font-weight: bold; }}")
+        rebuild_group.setStyleSheet(f"QGroupBox {{ color: {word_ink('error-words')}; font-weight: bold; }}")
         rebuild_layout = QVBoxLayout(rebuild_group)
 
         rebuild_note = QLabel(
@@ -186,16 +187,16 @@ class JSONImportDialog(QDialog):
         self.import_btn.clicked.connect(self._import_data)
         self.import_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {T['ok-fill']};
+                background-color: {word_ink('ok-fill', 'on-primary')};
                 color: {T['on-primary']};
                 font-weight: bold;
                 padding: 10px 20px;
             }}
             QPushButton:hover {{
-                background-color: {T['ok-fill-hover']};
+                background-color: {word_ink('ok-fill-hover', 'on-primary')};
             }}
             QPushButton:disabled {{
-                background-color: {T['fill-disabled']};
+                background-color: {word_ink('fill-disabled', 'on-primary', least=3.0)};
             }}
         """)
         button_layout.addWidget(self.import_btn)
@@ -240,7 +241,7 @@ class JSONImportDialog(QDialog):
             self._update_preview()
         except json.JSONDecodeError as e:
             self.status_label.setText(f"Invalid JSON: {str(e)}")
-            self.status_label.setStyleSheet(f"color: {T['error-words']};")
+            self.status_label.setStyleSheet(f"color: {word_ink('error-words')};")
             self.import_btn.setEnabled(False)
             self.preview_tree.clear()
             self._parsed_data = {}
@@ -511,11 +512,11 @@ class JSONImportDialog(QDialog):
         # Update status
         if detected_sections:
             self.status_label.setText(f"Detected: {', '.join(detected_sections)}")
-            self.status_label.setStyleSheet(f"color: {T['ok-words']}; font-weight: bold;")
+            self.status_label.setStyleSheet(f"color: {word_ink('ok-words')}; font-weight: bold;")
             self.import_btn.setEnabled(True)
         else:
             self.status_label.setText("No recognized data sections found in JSON")
-            self.status_label.setStyleSheet(f"color: {T['warn-words']};")
+            self.status_label.setStyleSheet(f"color: {word_ink('warn-words')};")
             self.import_btn.setEnabled(False)
 
         self.preview_tree.expandAll()

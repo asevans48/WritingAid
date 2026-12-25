@@ -34,11 +34,11 @@ from typing import Any, List, Optional
 
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QKeySequence, QShortcut
-from PyQt6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
+from PyQt6.QtWidgets import (QComboBox, QLabel, QPushButton, QVBoxLayout,
                              QWidget)
 
-from src.ui import answer_scores_ui, check_outcomes_ui, final_sweep
-from src.ui.ui_kit import PALETTE, primary_button
+from src.ui import answer_scores_ui, check_outcomes_ui, final_sweep, seen
+from src.ui.ui_kit import PALETTE, FlowLayout, primary_button, short_label
 from src.ui.styles import T  # the theme's tokens (N.4)
 
 KEYS = {"accept": "Ctrl+Shift+Return", "skip": "Ctrl+Shift+]", "back": "Ctrl+Shift+[",
@@ -58,10 +58,10 @@ def before_after(before: str, after: str) -> str:
             out.append(html.escape(" ".join(a[i1:i2])))
             continue
         if i2 > i1:
-            out.append(f"<span style='{gone or ('color:' + T['error-words'] + '; text-decoration:line-through')}'>"
+            out.append(f"<span style='{gone or ('color:' + seen.read('error-words', 'card', 'surface_muted') + '; text-decoration:line-through')}'>"
                        f"{html.escape(' '.join(a[i1:i2]))}</span>")
         if j2 > j1:
-            out.append(f"<span style='{come or ('color:' + PALETTE['success'] + '; font-weight:bold')}'>"
+            out.append(f"<span style='{come or ('color:' + seen.read('success', 'card', 'surface_muted') + '; font-weight:bold')}'>"
                        f"{html.escape(' '.join(b[j1:j2]))}</span>")
     return " ".join(p for p in out if p)
 
@@ -74,6 +74,14 @@ def marked(sentence: str, excerpt: str) -> str:
     return (html.escape(sentence[:at])
             + f"<span style='background:{PALETTE['primary_tint']}; font-weight:bold'>"
             + html.escape(excerpt) + "</span>" + html.escape(sentence[at + len(excerpt):]))
+
+
+#: The Feedback tab's one coloured button (LF.5; "Find the next fixes" before).
+GET_FEEDBACK = "Get feedback on this chapter"
+FIRST = "Find what to fix next in this chapter, most important first."
+#: "Not a problem" where the row of buttons is too narrow for it (LF.13).
+DISMISS_SHORT = "It's fine"
+PRESS = "Press the button above to fill this list."
 
 
 class NextFixCard(QWidget):
@@ -103,7 +111,7 @@ class NextFixCard(QWidget):
         v.setSpacing(4)
         self.status = QLabel("")
         self.status.setWordWrap(True)
-        self.status.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        self.status.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         links = {"undo": self.undo_requested, "intended": self.intended_requested,
                  "only": self.only_requested, "three": self.three_requested}
         self.status.linkActivated.connect(
@@ -115,7 +123,8 @@ class NextFixCard(QWidget):
             else self.adapt_requested.emit(h) if h.startswith("adapt-")          # G.2
             else links.get(h, self.find_requested).emit())
         v.addWidget(self.status)
-        self.find_btn = primary_button("🎯 Find the next fixes")
+        self.head = None                                # LF.5: the tab's head, once it has the button
+        self.find_btn = primary_button(GET_FEEDBACK)
         self.find_btn.setToolTip("Check this chapter and line up what to fix, most important "
                                  "first, for the chapter's stage")
         self.find_btn.clicked.connect(self.find_requested.emit)
@@ -138,17 +147,22 @@ class NextFixCard(QWidget):
         self.options = QComboBox()
         self.options.setEditable(True)
         self.options.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        # As wide as the card, not as its longest suggestion: at 300 px one of
+        # ninety letters pushed all of Feedback off the right (LF.13).
+        self.options.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.options.setMinimumContentsLength(8)
         self.options.currentIndexChanged.connect(lambda _i: self._option_picked())
         from src.ui.kept import kept
         self.options.lineEdit().textEdited.connect(kept(self, lambda _t: self._show_option()))
         self.options.setToolTip("Pick a suggestion, or edit it, then Accept")
         v.addWidget(self.options)
-        row = QHBoxLayout()
+        row = FlowLayout()                              # LF.13: shorter words, then a second line
         self.accept_btn = primary_button("✓ Accept")
         self.accept_btn.clicked.connect(self._accept)
         self.skip_btn = QPushButton("Skip")
         self.skip_btn.clicked.connect(self.skip_requested.emit)
-        self.dismiss_btn = QPushButton("Not a problem")
+        self.dismiss_btn = short_label(QPushButton("Not a problem"), DISMISS_SHORT)
         self.dismiss_btn.clicked.connect(self.dismiss_requested.emit)
         self.goto_btn = QPushButton("Go to")
         self.goto_btn.clicked.connect(lambda: self.fix and self.goto_requested.emit(self.fix))
@@ -157,12 +171,10 @@ class NextFixCard(QWidget):
         self.more_btn.clicked.connect(lambda: self.fix and self.more_requested.emit(self.fix))
         for b in (self.accept_btn, self.skip_btn, self.dismiss_btn):
             row.addWidget(b)
-        row.addStretch()
         v.addLayout(row)
-        row2 = QHBoxLayout()
+        row2 = FlowLayout()
         for b in (self.goto_btn, self.more_btn):
             row2.addWidget(b)
-        row2.addStretch()
         v.addLayout(row2)
         self.buttons = [self.accept_btn, self.skip_btn, self.dismiss_btn, self.goto_btn,
                         self.more_btn]
@@ -186,8 +198,7 @@ class NextFixCard(QWidget):
                                      QKeySequence.SequenceFormat.NativeText) + "; "
                                  + QKeySequence(KEYS["back"]).toString(
                                      QKeySequence.SequenceFormat.NativeText) + " goes back)")
-        self.show_empty("Find what to fix next in this chapter, most important first.",
-                        loaded=False)
+        self.show_empty(self.waiting(), loaded=False)
 
     # Keys only while this card is on screen (one Companion per chapter).
     def showEvent(self, event):
@@ -197,15 +208,28 @@ class NextFixCard(QWidget):
 
     def hideEvent(self, event):
         super().hideEvent(event)
-        for k in self._keys:
+        for k in getattr(self, "_keys", ()):        # Python may have emptied it before Qt lets it go
             k.setEnabled(False)
+
+    def at_the_head(self, head: Any) -> None:
+        """LF.5: the button is at the tab's head and stays there; None: here."""
+        self.head = head
+        self.show_empty(self.waiting(), loaded=False)
+
+    def waiting(self) -> str:
+        """Said before anything has been looked for."""
+        return PRESS if self.head is not None else FIRST
+
+    def _offer(self, on: bool) -> None:
+        if self.head is None:
+            self.find_btn.setVisible(on)
 
     def show_empty(self, text: str, loaded: bool = True, links: str = "") -> None:
         self.fix = None
         text, links = _say(text), _say(links)             # F.1: the project's words
         self.status.setText(html.escape(text) + links + (
             " <a href='find'>Check again</a>" if loaded else ""))
-        self.find_btn.setVisible(not loaded)
+        self._offer(not loaded)
         for w in (self.what, self.change, self.options, *self.buttons):
             w.setVisible(False)
 
@@ -216,7 +240,7 @@ class NextFixCard(QWidget):
     def show_fix(self, fix: Any, position: int, total: int, scope_line: str,
                  note: str = "", links: str = "") -> None:
         self.fix = fix
-        self.find_btn.setVisible(False)
+        self._offer(False)
         scope_line, links = _say(scope_line), _say(links)    # F.1
         self.status.setText(f"<b>{position} of {total}</b> · {html.escape(scope_line)}"
                             + (f" · {html.escape(note)}" if note else "") + links
@@ -225,7 +249,7 @@ class NextFixCard(QWidget):
         self.what.setText(f"<b>{html.escape(label)}</b>"
                           + (f"<br><span style='color:{PALETTE['ink_soft']}'>"
                              f"{html.escape(reason)}</span>" if reason else "")
-                          + (f"<br><span style='color:{PALETTE['ink_faint']}'>The model: "
+                          + (f"<br><span style='color:{PALETTE['ink_soft']}'>The model: "
                              f"{html.escape(fix.why)}</span>" if fix.why else ""))
         self.options.blockSignals(True)
         self.options.clear()
@@ -233,6 +257,7 @@ class NextFixCard(QWidget):
             tag = "✨ " if o.by_ai else ""
             fit = f" · voice {o.voice_fit:.0%}" if o.voice_fit is not None else ""
             self.options.addItem(f"{tag}{o.text[:90]}{fit}")
+            self.options.setItemData(self.options.count() - 1, o.text, Qt.ItemDataRole.ToolTipRole)
         self.options.setCurrentIndex(0 if fix.options else -1)
         self.options.lineEdit().setText("")
         self.options.blockSignals(False)
@@ -249,6 +274,7 @@ class NextFixCard(QWidget):
         i = self.options.currentIndex()
         if 0 <= i < len(self.fix.options):
             self.options.lineEdit().setText(self.fix.options[i].text)
+            self.options.lineEdit().setCursorPosition(0)       # LF.13: its start, not its end
         self._show_option()
 
     def edit(self) -> None:
@@ -349,17 +375,21 @@ class Queue:
     def chapter_loaded(self) -> None:
         self.entries, self.fixes, self.skipped, self.index, self.report = [], {}, [], 0, None
         self.given = ""
-        self.card.show_empty("Find what to fix next in this chapter, most important first.",
-                             loaded=False, links=self._three_link())
+        self.card.show_empty(self.card.waiting(), loaded=False, links=self._three_link())
         from src.ui import ear_review; ear_review.offer(self)                  # F.5: listen first
         final_sweep.chapter_loaded(self)                                        # 9.1
         from src.ui import adapted_from_ui; adapted_from_ui.on_chapter_loaded(self)  # G.2
 
     def _three_link(self) -> str:
         """The model's three that matter most (Today's three fixes, D.6):
-        offered while a model may be set up."""
+        offered while a model may be set up. LF.5: under the button at the
+        tab's head, which is told here; then no link on the card."""
         from src.ui.companion_panel import _companion_ai_enabled
-        if getattr(self.cc, "_no_model", False) or not _companion_ai_enabled():
+        offered = not getattr(self.cc, "_no_model", False) and _companion_ai_enabled()
+        if self.card.head is not None:
+            self.card.head.offer_three(offered)
+            return ""
+        if not offered:
             return ""
         return " · <a href='three'>The three that matter most</a>"
 

@@ -100,7 +100,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 class FakeLLM:
@@ -334,7 +334,7 @@ def test_the_book_checks_reading_is_shown_with_no_call_and_ask_reads_afresh(
         assert len(llm.calls) == 1 and panel._tests[0]["by"] == ct.MODEL
         assert not panel._tests[0].get("from_book")
         html = unescape(panel.tests_label.text()).split("</div>")[0]
-        assert "<b>The book check recorded here</b><span style='color:#6b7280'> (Cydonia " \
+        assert "<b>The book check recorded here</b><span style='color:#4b5563'> (Cydonia " \
                "24B)</span>:" in html                                     # beside
     finally:
         ed.close()
@@ -444,10 +444,10 @@ def test_a_models_reading_is_drawn_kept_and_scored_once(app, tmp_path, monkeypat
         assert "<b>Sets up</b>:" in html and "— threat: someone will fire it" in html
         assert "returns in chapter 9" in html
         assert ("not returned to in what has been read: is it paid off later, or left open on "
-                "purpose?<span style='color:#6b7280'> (a question)") in html and ">Meant</a>" in html
+                "purpose?<span style='color:#4b5563'> (a question)") in html and ">Meant</a>" in html
         assert "<b>Pays off</b>:" in html
-        assert "— fully: Mara hides a brass key<span style='color:#6b7280'> (chapter 1)" in html
-        assert "— partly: the Harbour Master summons Mara<span style='color:#6b7280'> (chapter 2)" \
+        assert "— fully: Mara hides a brass key<span style='color:#4b5563'> (chapter 1)" in html
+        assert "— partly: the Harbour Master summons Mara<span style='color:#4b5563'> (chapter 2)" \
             in html
         assert "Asked against 2 earlier setups the book check recorded" in html
         assert "1 payoff named a setup not in the list (dropped)." in html

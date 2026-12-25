@@ -37,7 +37,7 @@ B2, B3 = "scene_b00000002", "scene_b00000003"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

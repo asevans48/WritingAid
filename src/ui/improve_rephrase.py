@@ -103,7 +103,7 @@ class RephraseTab:
             only = QLabel(f"Rephrase works on exactly what you highlighted: "
                           f"“{_short(d.original_text)}”")
             only.setWordWrap(True)
-            only.setStyleSheet(text_style("ink_faint", 11))
+            only.setStyleSheet(text_style("ink_soft", 11))
             lay.addWidget(only)
 
         # The choices in one line; the 25 options behind ▸ Change options.
@@ -135,7 +135,7 @@ class RephraseTab:
         # The Scene, in view, with ↻ Refresh (and a style flag's hint in it).
         scene_row = QHBoxLayout()
         scene_row.addWidget(QLabel("<b>Scene</b>"))
-        d.scene_status_label.setStyleSheet(text_style("ink_faint", 11))
+        d.scene_status_label.setStyleSheet(text_style("ink_soft", 11))
         scene_row.addWidget(d.scene_status_label, 1)
         plain(d.scene_refresh_btn)
         d.scene_refresh_btn.setAutoDefault(False)

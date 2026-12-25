@@ -22,7 +22,7 @@ def _ink_rows(img, colour, top, bottom, width):
 def test_the_stage_labels_sit_whole_inside_the_arc():
     from PyQt6.QtGui import QColor
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])          # kept: a dropped app aborts
+    app = QApplication.instance()
     assert app is not None
     from src.ui.chapter_planner_widget import ChapterArcWidget
     from src.ui.ui_kit import PALETTE

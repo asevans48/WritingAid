@@ -18,6 +18,7 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import T  # the theme's tokens (N.10)
 from src.ui.ui_kit import PALETTE, plain  # one look (D.8)
+from src.ui.seen import word_ink
 from src.ai import prompt_standard as _ps
 
 #: The card's chat's opening (S.22: in the prompt bank, word for word; ``{mode}``
@@ -136,7 +137,7 @@ class CreativeConversationPanel(QFrame):
         header = QHBoxLayout()
         title = QLabel("AI Chat")
         title.setStyleSheet(
-            f"font-weight: bold; font-size: 12px; color: {PALETTE['primary_dark']};")
+            f"font-weight: bold; font-size: 12px; color: {T['accent-ink']};")
         header.addWidget(title)
         header.addStretch()
 
@@ -175,7 +176,7 @@ class CreativeConversationPanel(QFrame):
         send_row.setSpacing(4)
 
         self._status_label = QLabel("")
-        self._status_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 10px;")
+        self._status_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 10px;")
         send_row.addWidget(self._status_label)
         send_row.addStretch()
 
@@ -328,10 +329,10 @@ class CreativeConversationPanel(QFrame):
             color = PALETTE['primary_dark']
             bg = PALETTE['primary_tint']
         elif sender == "AI":
-            color = PALETTE['success_ink']
+            color = word_ink('success_ink')
             bg = PALETTE['success_tint']
         else:
-            color = PALETTE['error_ink']
+            color = word_ink('error_ink')
             bg = PALETTE['error_tint']
 
         html = (

@@ -81,12 +81,12 @@ class PreviewTab(QWidget):
         lay.addWidget(self.sheet, 1)
         self.failed = QLabel(words.PREVIEW_FAILED)
         self.failed.setWordWrap(True)
-        self.failed.setStyleSheet(text_style("ink_faint", 12))
+        self.failed.setStyleSheet(text_style("ink_soft", 12))
         self.failed.setVisible(False)
         lay.addWidget(self.failed, 1, Qt.AlignmentFlag.AlignTop)
         self.count = QLabel("")
         self.count.setObjectName("previewCount")
-        self.count.setStyleSheet(text_style("ink_faint", 11))
+        self.count.setStyleSheet(text_style("ink_soft", 11))
         lay.addWidget(self.count)
         self.looks: List[Any] = []
         from src.ui.preview_live import Live
@@ -140,7 +140,7 @@ class PreviewTab(QWidget):
                          look.export, (words.EXPORT_LINK, words.EXPORT_LINK_TIP))
         if self.export.toolTip() != tip:
             from src.ui import theme
-            self.export.setText(f'<a href="open" style="color: {theme.color("primary-text")};">{word}</a>')
+            self.export.setText(f'<a href="open" style="color: {theme.color("accent-ink")};">{word}</a>')
             self.export.setToolTip(tip)
 
     def _chosen(self, i: int) -> None:

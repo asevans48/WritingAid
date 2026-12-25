@@ -29,7 +29,7 @@ from PyQt6.QtWidgets import (
 from src.ui.chapter_planner_widget import ChapterPlannerWidget
 from src.ui.enhanced_text_editor import EnhancedTextEditor
 from src.ui.size_box import SizeBox
-from src.ui.ui_kit import ElidedLabel, grow_with_text, plain, plain_qss, text_style
+from src.ui.ui_kit import ElidedLabel, grow_with_text, plain, plain_look, text_style
 
 
 def _tools(ce: Any) -> None:
@@ -215,7 +215,8 @@ def _tools(ce: Any) -> None:
     # Text-to-Speech — one split button: click reads / pauses, the
     # arrow holds the rest.
     ce.tts_speak_btn = QToolButton()
-    ce.tts_speak_btn.setText("🔊 Read Aloud")
+    from src.ui.layout_words import READ_ALOUD, SPEECH_SCRIPT
+    ce.tts_speak_btn.setText(READ_ALOUD)
     ce.tts_speak_btn.setToolTip("Read the chapter aloud (or the selection)")
     ce.tts_speak_btn.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
     ce.tts_speak_btn.setStyleSheet("QToolButton { font-size: 12px; padding: 2px 6px; }")
@@ -224,7 +225,7 @@ def _tools(ce: Any) -> None:
     ce.tts_stop_btn = tts_menu.addAction("⏹ Stop reading", ce._tts_stop)
     ce.tts_stop_btn.setEnabled(False)
     ce.tts_read_range_btn = tts_menu.addAction("Read chapters…", ce._tts_speak_chapter_range)
-    ce.tts_generate_btn = tts_menu.addAction("🎙 Export audio file…", ce._tts_generate_document)
+    ce.tts_generate_btn = tts_menu.addAction(f"🎙 {SPEECH_SCRIPT}", ce._tts_generate_document)
     ce.tts_speak_btn.setMenu(tts_menu)
     from src.ui import listen_mark                                    # 6.1: Listen and mark
     listen_mark.install(ce, tts_menu)
@@ -339,7 +340,7 @@ def _status(ce: Any) -> None:
 
     # Grammar engine status (LanguageTool starting / ready / basic rules)
     ce.grammar_status_label = ElidedLabel("", least_chars=3)
-    ce.grammar_status_label.setStyleSheet(text_style("ink_faint", 10, extra="padding-left: 8px;"))
+    ce.grammar_status_label.setStyleSheet(text_style("ink_soft", 10, extra="padding-left: 8px;"))
     bottom_toolbar.addWidget(ce.grammar_status_label)
     from src.ui import write_frame; write_frame.dress_status(ce)     # N.5: figures in mono
     ce.editor.writing_highlighter.grammar_status.connect(
@@ -347,7 +348,7 @@ def _status(ce: Any) -> None:
 
     bottom_toolbar.addStretch()
 
-    menu_btn_style = plain_qss("QToolButton", 11, "4px 9px")
+    menu_btn_style = plain_look("QToolButton", 11, "4px 9px")
 
     def menu_button(text: str, tip: str) -> Tuple[QToolButton, QMenu]:
         btn = QToolButton()
@@ -363,7 +364,8 @@ def _status(ce: Any) -> None:
 
     # AI analysis of this chapter
     ce.analyze_btn, analyze = menu_button("🔍 Analyze ▾", "Critiques and AI analysis of this chapter")
-    analyze.addAction("Critique this chapter (all reports)", ce.chapter_critique_requested.emit)
+    from src.ui.feedback_one_way import CRITIQUE, REPORT         # LF.5: Feedback's More reports ▾ has these
+    analyze.addAction("Critique this chapter…", ce.chapter_critique_requested.emit).setProperty(REPORT, CRITIQUE)
     analyze.addSeparator()
     for label, slot, tip in (
             ("Promises && character consistency", "promises",
@@ -381,16 +383,15 @@ def _status(ce: Any) -> None:
         act = analyze.addAction(label, lambda _=False, key=slot: __import__(   # D.19: a card
             "src.ui.review_cards", fromlist=["x"]).analyze(ce, key))
         act.setToolTip(tip + __import__("src.ui.review_cards", fromlist=["x"]).ANALYZE_TIP)
-    analyze.addSeparator()
-    analyze.addAction("Check consistency (names, spellings)…", lambda *_: __import__(
-        "src.ui.review_cards", fromlist=["x"]).consistency(ce)).setToolTip(
-        __import__("src.ui.review_cards", fromlist=["x"]).CONSISTENCY_TIP)
+        act.setProperty(REPORT, slot)
+    # "Check consistency…" is in Checks ▾ alone (LF.6).
 
     # Drafts, import / export, formatting
-    ce.draft_btn, draft = menu_button("📄 Draft ▾", "Drafts, Word import / export, formatting")
-    draft.addAction("Save draft", ce._save_revision).setToolTip(
-        "Save the current content as a new draft")
-    draft.addAction("View drafts…", ce._view_revisions)
+    ce.draft_btn, draft = menu_button("📄 Draft ▾", "Versions, Word import / export, formatting")
+    draft.addAction("Save a version", ce._save_revision).setToolTip(    # LF.6: was "Save draft"
+        "Save a version: keep a copy of this chapter as it is now")
+    draft.addAction("Earlier versions…", ce._view_revisions).setToolTip(   # was "View drafts…"
+        "Earlier versions: read, compare or go back to one you saved")
     draft.addSeparator()
     draft.addAction("Import from Word…", ce._import_from_word)
     draft.addAction("Export to Word…", ce._export_to_word)
@@ -421,8 +422,9 @@ def _panel(ce: Any) -> None:
     ce.right_panel.setVisible(False)
     ce.right_panel.setMinimumWidth(300)
     ce.right_panel.setStyleSheet("QTabWidget::pane { border: none; } QTabBar::tab { font-size: 11px; padding: 4px 10px; }"
-                                   + plain_qss(size=13, pad="8px 16px"))   # D.8: every side-panel button plain but the main one
+                                   + plain_look(size=13, pad="8px 16px"))   # D.8: every side-panel button plain but the main one
     from src.ui import tab_names; tab_names.whole(ce.right_panel, 11)   # D.13c: whole tab names
+    from src.ui import seen; ce.right_panel.setStyleSheet(ce.right_panel.styleSheet() + seen.field_edges())   # LF.8b
     # A ✕ on the tab bar closes the panel; ◧ Panel (bottom right) and the
     # "Where you left off" Details button bring it back.
     from src.ui.companion_panel import close_button
@@ -518,7 +520,7 @@ def _ribbon(ce: Any) -> None:
     """The ribbon, the line of where you left off, and the one line of tools."""
     from src.ui import write_ribbon; write_ribbon.build(ce)          # D.13: Home · Review · Insert · Draft
     from src.ui import left_off_ribbon; left_off_ribbon.install(ce)  # D.13c: the line moves to the ribbon
-    from src.ui import write_line; write_line.dress(ce)              # E.3: one line, four menus
+    from src.ui import write_line; write_line.dress(ce)              # E.3, LF.6: one line
     del ce._parts
 
 

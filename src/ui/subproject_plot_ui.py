@@ -282,11 +282,11 @@ def _style(label: Any) -> None:
     if story_look.on():
         from src.ui import fonts
         from src.ui.styles import T
-        fonts.give(label, "body", f"color: {T['text-soft']}; padding: 0 0 6px 0;")
+        fonts.give(label, "body", f"color: {T['ink_soft']}; padding: 0 0 6px 0;")
         label.setMaximumWidth(820)
     else:
         from src.ui.styles import COLORS
-        label.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 12px;")
+        label.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 12px;")
 
 
 def _holds(lay: Any, target: Any) -> bool:

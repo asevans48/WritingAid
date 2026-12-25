@@ -47,6 +47,10 @@ def _leaves(menu, path, depth=0):
         sub = a.menu()
         if sub is not None:
             sub.aboutToShow.emit()
+        if a.property(words.WRITERS_WORDS):
+            continue                             # a draft's name (LF.6): the writer's, not the app's
+        if a.property(words.A_FIGURE):
+            continue                             # Chat's "Room used" (LF.8): read, not done
         if sub is None or sub.property(words.WRITERS_WORDS):
             yield path, a.text(), a.isEnabled()
         else:
@@ -86,15 +90,18 @@ def test_every_entry_of_the_menu_bar_is_found_by_its_own_words(window):  # noqa:
     assert not lost and seen > 35
 
 
-def test_every_entry_of_the_lines_four_menus_is_found(window):  # noqa: F811
+def test_every_entry_of_the_lines_menus_and_of_more_reports_is_found(window):  # noqa: F811
     line = _ce(window).write_ribbon.line
     entries = fa.gather(window)
     menus = []
     for name, menu in line.menus.items():
         line.fill(name)
         menus.append(((name,), menu))
+    more = _ce(window).feedback_one_way.head.more_btn.menu()     # LF.6: was Review ▾ and Tests ▾
+    more.aboutToShow.emit()
+    menus.append((("Feedback", "More reports"), more))
     lost, seen = _missing(window, entries, menus)
-    assert len(menus) == 4 and not lost and seen > 60
+    assert len(menus) == 5 and not lost and seen > 60
 
 
 def test_every_screen_tab_settings_page_and_the_chats_more_is_found(window):  # noqa: F811
@@ -259,10 +266,10 @@ def test_a_tools_entry_brings_write_to_the_front_first(app, window):  # noqa: F8
     from src.ui import list_room, screen_groups
     screen_groups.show(window, window.characters_widget)
     _settle(app)
-    act = fa.match(fa.gather(window), "review checks spelling")[0]
+    act = fa.match(fa.gather(window), "checks spelling")[0]
     before = act.on
     assert fa.run(window, act) and list_room.on_write(window)
-    again = fa.match(fa.gather(window), "review checks spelling")[0]
+    again = fa.match(fa.gather(window), "checks spelling")[0]
     assert again.on != before
     fa.run(window, again)
     _settle(app)

@@ -59,7 +59,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="novel", true_story=False, facts=True):
@@ -586,9 +586,9 @@ def test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat(ap
     win.resize(1440, 900)
     win.show()
     try:
-        line = ed.write_ribbon.line               # E.3: a menu, read from the page
-        line.fill("Tests")
-        shown = [a.text() for a in line.menus["Tests"].actions()]
+        more = ed.feedback_one_way.head.more_btn.menu()      # LF.6: Feedback's, read from the page
+        more.aboutToShow.emit()
+        shown = [a.text() for a in more.actions()]
         app.processEvents()
         row = ed.tests_row
         assert row.interview.isEnabled() and "🎤 Interview" in shown
@@ -601,7 +601,7 @@ def test_the_tests_tab_interview_menu_lists_the_characters_and_opens_the_chat(ap
         chat = win.chat_widget
         assert chat.get_current_mode() == "interview"
         assert chat._interview_panel.who.text() == "🎤 Jonah ▾"
-        assert chat.mode_combo.currentText() == "Interview"
+        assert chat.mode_combo.currentText() == "An interview"
         chat.more_btn.menu().aboutToShow.emit()                       # E.5: its entry, in More ▾
         assert "📌 Remember" not in [a.text() for a in chat.more_btn.menu().actions()]
         chat.set_mode("general")                                      # nothing went to story memory
@@ -619,9 +619,9 @@ def test_a_true_story_has_no_interview(app, tmp_path):
     ed = ChapterEditor(p.manuscript.chapters[1], project=p)
     ed.show()
     try:
-        line = ed.write_ribbon.line               # E.3: a menu, read from the page
-        line.fill("Tests")
-        shown = [a.text() for a in line.menus["Tests"].actions()]
+        more = ed.feedback_one_way.head.more_btn.menu()      # LF.6: Feedback's, read from the page
+        more.aboutToShow.emit()
+        shown = [a.text() for a in more.actions()]
         assert ed.tests_row.interview.isHidden() and "🎤 Interview" not in shown
         assert ed.tests_row.hidden_why.text() in shown
     finally:

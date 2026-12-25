@@ -38,6 +38,7 @@ from src.data import release_calendar as rc
 from src.data import series_status as ss
 from src.models import project_kind as pk
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 DATE, NAME, WHERE, STATUS, LENGTH, LINK, PAIR = (
     "date", "name", "where", "status", "length", "link", "pair")
@@ -145,7 +146,7 @@ def apply(sc: Any) -> None:
 def _view_text(sc: Any, on: bool) -> str:
     this = html.escape(pk.say(sc.project, "This manuscript"))
     every = "Everything, by date"
-    link = f"color:{PALETTE['primary']}"
+    link = f"color:{word_ink('primary')}"
     if not on:
         return f"Show: <b>{this}</b> · <a href='this-all' style='{link}'>{every}</a>"
     return (f"Show: <a href='this-one' style='{link}'>{this}</a> · <b>{every}</b>"

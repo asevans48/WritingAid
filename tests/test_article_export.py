@@ -56,7 +56,7 @@ def _no_real_settings(monkeypatch):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="journalism"):

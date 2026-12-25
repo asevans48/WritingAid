@@ -158,7 +158,7 @@ class PersonPart(QGroupBox):
         note = QLabel(HIDDEN_NOTE)
         note.setWordWrap(True)
         from src.ui.ui_kit import PALETTE
-        note.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        note.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         form.addRow(note)
         self.note = note
 

@@ -24,6 +24,7 @@ from PyQt6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PyQt6.QtWidgets import QSizePolicy, QWidget
 
 from src.ui import theme
+from src.ui.seen import word_ink
 
 RULER_H, AUDIO_H, BEAT_H = 16, 16, 20
 
@@ -126,11 +127,11 @@ class Ruler(_Lane):
         y = self.height() - 1
         last = cards[-1]
         p.drawLine(int(cards[0][1]), y, int(last[1] + last[2]), y)
-        p.setPen(QColor(_c("text-soft")))
+        p.setPen(QColor(_c("ink_soft")))
         for (scene, left, width), at in zip(cards, starts([c[0] for c in cards])):
             p.setPen(QPen(line, 1))
             p.drawLine(int(left), y - 5, int(left), y)
-            p.setPen(QColor(_c("text-soft")))
+            p.setPen(QColor(_c("ink_soft")))
             p.drawText(QRectF(left + 3, 0, width - 6, y - 1),
                        int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
                        clock(at))
@@ -168,7 +169,7 @@ class AudioLane(_Lane):
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(QColor(_c("primary-tint")))
             p.drawRoundedRect(bar, 3, 3)
-            p.setPen(QColor(_c("primary-text")))
+            p.setPen(QColor(word_ink("primary-text")))
             words = fm.elidedText(sound_words(scene), Qt.TextElideMode.ElideRight,
                                   int(box.width()) - 6)
             p.drawText(box.adjusted(4, 0, -2, 0),
@@ -211,7 +212,7 @@ class BeatLane(_Lane):
                                              int(room) - 10)
                         w = room
                     else:
-                        p.setPen(QColor(_c("text-soft")))
+                        p.setPen(QColor(_c("ink_soft")))
                         p.drawText(QRectF(x, 0, room, h),
                                    int(Qt.AlignmentFlag.AlignLeft
                                        | Qt.AlignmentFlag.AlignVCenter), more)

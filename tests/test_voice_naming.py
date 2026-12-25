@@ -367,7 +367,7 @@ def test_reading_replies():
 def test_names_appear_in_the_groups_view_without_new_controls(made, monkeypatch):
     from PyQt6.QtWidgets import QApplication, QPushButton
     from src.ui.voice_groups_view import VoiceGroupsView
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     db, _ = made
     view = VoiceGroupsView(db=db, shared=False)
     view.refresh()

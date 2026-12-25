@@ -240,7 +240,7 @@ def test_no_flags_on_modern_prose_or_the_clean_benchmark():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 DOC = "She took a sneak peak at the file. The room smelled of bread.\n" + EVEN + "\n" + TOLD + "\n"

@@ -103,7 +103,7 @@ def test_left_off_card(project):
     brief = cp.left_off(project, chapter(project), "text", before, words_today=250, goal=500)
     text = "\n".join(brief.lines)
     assert "added 430 words" in text and "She checked the key again." in text
-    assert "Next beat: Slip past the patrol boat" in text
+    assert "Next event: Slip past the patrol boat" in text
     assert "To do: Plant the key earlier" in text and "250 of 500 words" in text
     assert brief.headline.startswith("Where you left off — last time added 430 words")
 
@@ -241,7 +241,7 @@ def test_quick_reader_pass_without_a_model(project):
     text = "\n".join(['"Go," Tobin said.'] * 6 + [slow] * 6)
     report = cp.reader_pass_quick(project, chapter(project), text)
     assert report.quick and report.dips and "pace" in report.dips[0][1]
-    assert "Unfinished beat: Slip past the patrol boat" in report.questions
+    assert "Unfinished event: Slip past the patrol boat" in report.questions
 
 
 # ── In the chapter editor ─────────────────────────────────────────
@@ -249,7 +249,7 @@ def test_quick_reader_pass_without_a_model(project):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def wait_tasks(app):
@@ -275,7 +275,7 @@ def test_banner_and_card_on_open(app, project):
     # are still kept, and shown in the Companion.
     assert not ed.companion_banner.isVisible()
     assert "next: Slip past the patrol boat" in ed.companion_banner.label.text()
-    assert "Next beat" in ed.companion.panel.left_off_label.text()
+    assert "Next event" in ed.companion.panel.left_off_label.text()
 
 
 def test_finished_paragraph_gets_notes_and_beat_can_be_marked(app, project):
@@ -438,7 +438,7 @@ def test_side_panel_can_always_be_closed_and_reopened():
     import os
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PyQt6.QtWidgets import QApplication, QToolButton
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.models.project import Chapter, WriterProject
     from src.ui.manuscript_editor import ChapterEditor
     ce = ChapterEditor(Chapter(id="c", number=1, title="T", content="Hi."),

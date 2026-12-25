@@ -61,7 +61,7 @@ def test_old_import_paths_give_the_same_classes():
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_saved_project_words_names_and_allowed_words_are_still_honoured(app, tmp_path, monkeypatch):

@@ -12,6 +12,7 @@ choice as the writer changes it. One call line in ``settings_dialog``
 from __future__ import annotations
 
 from typing import Any, Dict
+from src.ui.seen import word_ink
 
 OBJECT = "taskRoomLine"
 
@@ -46,7 +47,7 @@ def add(dialog: Any, form: Any) -> Dict[str, Any]:
         line = QLabel()
         line.setObjectName(OBJECT)
         line.setWordWrap(True)
-        line.setStyleSheet(f"color:{PALETTE['warning_ink']};font-size:11px;")
+        line.setStyleSheet(f"color:{word_ink('warning_ink')};font-size:11px;")
         form.insertRow(row + 1, line)
         lines[key] = line
 

@@ -197,10 +197,13 @@ def choose(needs: Needs, changed: Iterable[str]) -> Tuple[Dict[str, Tuple[int, s
 
 
 def nearest(chosen: Dict[str, Tuple[int, str]], most: int = MOST) -> List[str]:
-    """At most ``most`` files, the nearest first; ``ALWAYS`` is never cut."""
-    always = [f for f, (_, why) in chosen.items() if why == "always"]
-    rest = sorted((f for f in chosen if f not in always), key=lambda f: (chosen[f][0], f))
-    return rest[:max(0, most - len(always))] + sorted(always)
+    """At most ``most`` files, the nearest first; ``ALWAYS`` is never cut,
+    whatever reason it was first chosen for."""
+    always = {f"tests/{name}" for name in ALWAYS} & set(chosen)
+    order = sorted(chosen, key=lambda f: (chosen[f][0], f))
+    rest = [f for f in order if f not in always][:max(0, most - len(always))]
+    keep = always | set(rest)
+    return [f for f in order if f in keep]
 
 
 # ── The command ────────────────────────────────────────────────────────

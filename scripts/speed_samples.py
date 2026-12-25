@@ -221,11 +221,16 @@ def _fill(project: Any, size: Dict[str, Any], rng: random.Random) -> None:
     def text() -> str:
         return (random_text(size["words"], rng) if size["text"] == "random"
                 else ordinary_text(size["words"], cast, rng))
+    # In the folders of ``kind_samples``' short ones, which they replace: a new
+    # chapter does not write in a folder that has files in it (LF.17).
     project.manuscript.chapters = [
-        Chapter(id=f"c{i}", number=i, title=f"Chapter {i}", content=text())
+        Chapter(id=f"c{i}", number=i, title=f"Chapter {i}", content=text(),
+                folder_path=f"chapters/chapter_{i:03d}")
         for i in range(1, size["chapters"] + 1)]
-    project.subprojects[0].manuscript.chapters = [
-        Chapter(id="f1", number=1, title="Low Tide", content=text())]
+    side = project.subprojects[0]
+    side.manuscript.chapters = [
+        Chapter(id="f1", number=1, title="Low Tide", content=text(),
+                folder_path=f"{side.chapters_root}/chapter_001")]
     project.story_planning.freytag_pyramid.events = _events(size["events"], project.characters, rng)
 
 

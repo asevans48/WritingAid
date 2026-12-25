@@ -230,7 +230,7 @@ class Levels(QObject):
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(8)
         lead = QLabel(change_words.MEASURING)
-        lead.setStyleSheet(f"color: {_c('text-soft')};")
+        lead.setStyleSheet(f"color: {_c('ink_soft')};")
         h.addWidget(lead)
         self.combo = QComboBox()
         self.combo.setObjectName("proseMeasuring")
@@ -262,7 +262,7 @@ class Levels(QObject):
         q.setSpacing(8)
         self.quiet = QLabel("")
         self.quiet.setWordWrap(True)
-        self.quiet.setStyleSheet(f"color: {_c('text-soft')};")
+        self.quiet.setStyleSheet(f"color: {_c('ink_soft')};")
         q.addWidget(self.quiet, 1)
         self.stop_btn = QPushButton(change_words.STOP)
         self.stop_btn.setToolTip(change_words.STOP_TIP)
@@ -485,7 +485,7 @@ class Levels(QObject):
         if panel is not None:
             panel.title.setText(html.escape(name) + (f" {change_words.SO_FAR}" if partial else ""))
             panel.body.setText(panel._html(snap) if snap is not None else
-                               f"<span style='color:{_c('text-soft')}'>"
+                               f"<span style='color:{_c('ink_soft')}'>"
                                f"{html.escape(change_words.MEASURING_NOW)}</span>")
         self.draw_notes()
         self.draw_voice(snap, beside, name, beside_name)
@@ -495,7 +495,7 @@ class Levels(QObject):
     def draw_notes(self) -> None:
         from src.ai import prose_scope as ps
         page, scope, project = self.page, self.scope, self.project
-        soft = _c("text-soft")
+        soft = _c("ink_soft")
         if scope.level != ps.PART:
             page.notes.setText(f"<span style='color:{soft}'>"
                                f"{html.escape(change_words.PICK_A_PART)}</span>")
@@ -517,7 +517,7 @@ class Levels(QObject):
     def draw_voice(self, snap: Any, beside: Any, name: str, beside_name: str) -> None:
         from src.ai import prose_scope as ps
         page = self.page
-        soft = _c("text-soft")
+        soft = _c("ink_soft")
         if self.scope.level == ps.PROJECT:
             page.voice_card_body.setText(f"<span style='color:{soft}'>"
                                          f"{html.escape(change_words.VOICE_AT_PROJECT)}</span>")
@@ -649,9 +649,9 @@ class Levels(QObject):
             if code == here:
                 bits.append(f"<b>{html.escape(name)}</b>")
             else:
-                bits.append(f"<a href='{html.escape(code)}' style='color:{_c('text-soft')};"
+                bits.append(f"<a href='{html.escape(code)}' style='color:{_c('ink_soft')};"
                             f" text-decoration:none'>{html.escape(name)}</a>")
-        self.crumb.setText(f" <span style='color:{_c('text-soft')}'>›</span> ".join(bits))
+        self.crumb.setText(f" <span style='color:{_c('ink_soft')}'>›</span> ".join(bits))
         self.crumb.setToolTip(change_words.CRUMB_TIP)
         self.crumb.setVisible(True)
 

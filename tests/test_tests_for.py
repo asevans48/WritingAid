@@ -66,8 +66,33 @@ def test_a_change_to_conftest_runs_everything(small):
 
 
 def test_the_furthest_are_cut_first_and_never_the_ones_always_run():
-    chosen = {"t/far": (2, "x"), "t/near": (1, "x"), "t/own": (0, "changed"), "t/z": (3, "always")}
-    assert tf.nearest(chosen, 3) == ["t/own", "t/near", "t/z"]
+    kept = f"tests/{tf.ALWAYS[0]}"
+    chosen = {"t/far": (2, "x"), "t/near": (1, "x"), "t/own": (0, "changed"), kept: (3, "always")}
+    assert tf.nearest(chosen, 3) == ["t/own", "t/near", kept]
+
+
+def test_an_always_file_chosen_for_another_reason_is_not_cut(small, capsys):
+    # LF.30 (a): with conftest.py changed, each was "conftest.py", not "always".
+    for name in ("conftest.py", *tf.ALWAYS):
+        (small / "tests" / name).write_text("", encoding="utf-8")
+    always = {f"tests/{n}" for n in tf.ALWAYS}
+    chosen, left = tf.choose(tf.Needs(small), ["tests/conftest.py"])
+    for most in (1, len(always), len(always) + 2):
+        tests = tf.nearest(chosen, most)
+        assert always <= set(tests) and len(tests) == max(most, len(always))
+        assert not always & ((set(chosen) - set(tests)) | left)
+    # In its own place in the list, not moved to the end; and so is what is printed.
+    assert tests == ["tests/test_a.py", "tests/test_b.py", *sorted(always)]
+    tf.main(["tests/conftest.py", "--most", "8"], small)
+    said = capsys.readouterr().out
+    assert all(f in said for f in always) and "6 more are as near" in said
+
+
+def test_an_always_file_nearer_than_others_keeps_its_place():
+    kept = f"tests/{tf.ALWAYS[0]}"
+    chosen = {"t/a": (1, "x"), kept: (1, "x"), "z/b": (1, "x"), "z/c": (2, "x")}
+    assert tf.nearest(chosen, 4) == ["t/a", kept, "z/b", "z/c"]
+    assert tf.nearest(chosen, 2) == ["t/a", kept]
 
 
 def test_only_what_changed_since_the_start(small, capsys):

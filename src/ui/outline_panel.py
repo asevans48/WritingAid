@@ -33,7 +33,8 @@ import re
 
 from PyQt6.QtCore import QMimeData, QTimer, Qt, pyqtSignal
 from src.ui.styles import COLORS, T   # the theme's tokens (N.4)
-from PyQt6.QtGui import QDrag, QMouseEvent, QFocusEvent
+from src.ui import seen               # LF.8b: what is drawn can be read
+from PyQt6.QtGui import QDrag, QMouseEvent, QFocusEvent, QPainter, QPalette
 from PyQt6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -44,10 +45,13 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QStackedWidget,
+    QStyle,
+    QStyleOptionFrame,
     QTextEdit,
     QVBoxLayout,
     QWidget,
 )
+from src.ui.soon import soon
 from src.ui.theme import color as _tc, qcolor as _tq
 
 
@@ -86,6 +90,30 @@ class _ClickToEditLineEdit(QLineEdit):
             self.setReadOnly(True)
             # Drop any selection so the value reads cleanly.
             self.deselect()
+            self.setCursorPosition(0)              # LF.3: its start shows again
+
+    def paintEvent(self, event) -> None:
+        """Read as a label, a title too long for its room ends in "…" (LF.3)."""
+        if not self.isReadOnly() or not self.is_cut():
+            super().paintEvent(event)
+            return
+        opt = QStyleOptionFrame()
+        self.initStyleOption(opt)
+        painter = QPainter(self)
+        self.style().drawPrimitive(QStyle.PrimitiveElement.PE_PanelLineEdit, opt, painter, self)
+        painter.setPen(self.palette().color(QPalette.ColorRole.Text))
+        painter.drawText(self._room(), int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
+                         self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight,
+                                                       self._room().width()))
+
+    def _room(self):
+        opt = QStyleOptionFrame()
+        self.initStyleOption(opt)
+        inside = self.style().subElementRect(QStyle.SubElement.SE_LineEditContents, opt, self)
+        return inside.marginsRemoved(self.textMargins()).adjusted(2, 0, -2, 0)
+
+    def is_cut(self) -> bool:
+        return self.fontMetrics().horizontalAdvance(self.text()) > self._room().width()
 
 
 class _ClickToEditTextEdit(QTextEdit):
@@ -124,6 +152,7 @@ class _ClickToEditTextEdit(QTextEdit):
 
 # What a dragged beat card carries (its index), D.17.
 BEAT_MIME = "application/x-writingaid-beat"
+SURFACES = ("surface", "primary_tint", "success_tint")   # a card, chosen, done (LF.8b)
 
 # Beat heading: optional task-list marker + title.
 #   ## Beat 1: arrival
@@ -224,6 +253,7 @@ class _BeatCard(QFrame):
         self._checked = beat.checked
         self._expanded = expanded
         self._is_selected = False
+        self._number_ink, self.number_label = T['accent-ink'], None
         self._suppress_title_signal = False
         self._press_pos = None
         self.setAcceptDrops(True)
@@ -248,25 +278,19 @@ class _BeatCard(QFrame):
         self.drag_handle = QLabel("⋮", self)
         self.drag_handle.setToolTip("Drag to reorder")
         self.drag_handle.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.drag_handle.setStyleSheet(f"color: {T['text-faint']}; font-size: 11px;")
+        self.drag_handle.setStyleSheet(
+            f"color: {seen.read('text-faint', *SURFACES, least=seen.MARK)}; font-size: 11px;")
         top.addWidget(self.drag_handle, 0, Qt.AlignmentFlag.AlignTop)
         self.number_label = QLabel(f"{index + 1}.", self)
-        self.number_label.setStyleSheet(
-            f"color: {T['accent-ink']}; font-size: 11px; font-weight: 600;")
+        self.colour_number(T['accent-ink'])
         top.addWidget(self.number_label, 0, Qt.AlignmentFlag.AlignTop)
 
         self.checkbox = QCheckBox(self)
         self.checkbox.setChecked(beat.checked)
         # A box that shows when not ticked too (D.17; as the Planner's to-dos).
-        from src.ui.ui_kit import ARC_COLOURS, PALETTE
-        self.checkbox.setStyleSheet(
-            "QCheckBox::indicator { width: 14px; height: 14px; border-radius: 3px; }"
-            f" QCheckBox::indicator:unchecked {{ border: 2px solid {PALETTE['ink_disabled']};"
-            f" background-color: {PALETTE['surface']}; }}"
-            f" QCheckBox::indicator:checked {{ border: 2px solid {ARC_COLOURS['rising']};"
-            f" background-color: {ARC_COLOURS['rising']}; }}")
+        self.checkbox.setStyleSheet(seen.tick(14))
         self.checkbox.setToolTip(
-            "Mark this beat done. The check shows in the saved "
+            "Mark this event done. The check shows in the saved "
             "markdown as [x].")
         self.checkbox.toggled.connect(self._on_toggled)
         top.addWidget(
@@ -289,7 +313,7 @@ class _BeatCard(QFrame):
         self.expand_btn = QPushButton("▾", self)
         self.expand_btn.setFlat(True)
         self.expand_btn.setToolTip(
-            "Hide the beat's details (you can show them again "
+            "Hide the event's details (you can show them again "
             "with the same arrow).")
         self.expand_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.expand_btn.setStyleSheet(
@@ -312,7 +336,7 @@ class _BeatCard(QFrame):
         self.title_input = _ClickToEditLineEdit(display_title, self)
         self.title_input.setCursorPosition(0)   # a narrow card shows the start (D.17)
         self.title_input.setPlaceholderText(
-            f"Beat {index + 1} title…")
+            f"Event {index + 1} title…")
         # No tooltip on the title — the placeholder + double-click
         # affordance is enough; tooltips on text fields just block
         # the cursor when hovered.
@@ -342,17 +366,16 @@ class _BeatCard(QFrame):
         # Action buttons — ↑ ↓ × ✨
         action_btn_style = (
             "QPushButton { background: transparent; border: none; "
-            f" color: {COLORS['ink_faint']}; font-size: 12px; "
+            f" color: {COLORS['ink_soft']}; font-size: 12px; "
             " padding: 0 4px; min-width: 18px; } "
             f"QPushButton:hover {{ color: {T['accent-ink']}; "
             f"  background: {COLORS['primary_tint']}; border-radius: 3px; }} "
-            f"QPushButton:disabled {{ color: {COLORS['border_strong']}; }} "
+            f"QPushButton:disabled {{ color: {seen.read('border_strong', *SURFACES, least=seen.MARK)}; }} "
             + _TOOLTIP_RULE)
         self.up_btn = QPushButton("↑", self)
         self.up_btn.setStyleSheet(action_btn_style)
         self.up_btn.setToolTip(
-            "Move this beat up one slot. The chapter plot arc "
-            "reorders to match.")
+            "Move this event up one place. The arc follows.")
         self.up_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.up_btn.setEnabled(index > 0)
         self.up_btn.clicked.connect(
@@ -362,8 +385,7 @@ class _BeatCard(QFrame):
         self.down_btn = QPushButton("↓", self)
         self.down_btn.setStyleSheet(action_btn_style)
         self.down_btn.setToolTip(
-            "Move this beat down one slot. The chapter plot arc "
-            "reorders to match.")
+            "Move this event down one place. The arc follows.")
         self.down_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.down_btn.setEnabled(index < total - 1)
         self.down_btn.clicked.connect(
@@ -373,10 +395,9 @@ class _BeatCard(QFrame):
         self.delete_btn = QPushButton("×", self)
         self.delete_btn.setStyleSheet(
             action_btn_style.replace(
-                f"color: {COLORS['ink_faint']};", f"color: {T['error-text-strong']};"))
+                f"color: {COLORS['ink_soft']};", f"color: {T['error-text-strong']};"))
         self.delete_btn.setToolTip(
-            "Remove this beat. The matching event is also removed "
-            "from the chapter plot arc.")
+            "Delete this event. It goes from the arc too.")
         self.delete_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.delete_btn.clicked.connect(
             lambda: self.remove_requested.emit(self._index))
@@ -386,11 +407,11 @@ class _BeatCard(QFrame):
         self.ai_btn = QPushButton("✨", self)
         self.ai_btn.setStyleSheet(action_btn_style)
         self.ai_btn.setToolTip(
-            "Develop this beat with AI — opens the writer-mode "
-            "chat with the surrounding beats, chapter plot, story "
+            "Develop this event with AI — opens Chat at Drafting "
+            "with the surrounding events, chapter plot, story "
             "plots/subplots, characters, and worldbuilding pre-"
             "loaded as context. The AI will ask up to four "
-            "clarifying questions, then produce a fleshed-out beat.")
+            "clarifying questions, then write the event out in full.")
         self.ai_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         # Mark this beat as selected BEFORE firing the AI request so
         # the panel highlights it during the question rounds and the
@@ -402,6 +423,8 @@ class _BeatCard(QFrame):
         top.addWidget(self.ai_btn, 0, Qt.AlignmentFlag.AlignTop)
 
         layout.addLayout(top)
+        from src.ui import planner_fit
+        self._title_place = planner_fit.BeatRows(self, top, layout)   # LF.3
 
         # Body — rendered markdown by default; double-click to edit.
         # We round-trip through Qt's setMarkdown / toMarkdown so the
@@ -421,7 +444,8 @@ class _BeatCard(QFrame):
             " border: 1px dashed transparent; "
             " border-radius: 4px; "
             " padding: 4px 6px; "
-            f" color: {T['text-body-strong']}; font-size: 12px; }} "
+            f" color: {T['text-body-strong']}; font-size: 12px; "
+            f" placeholder-text-color: {seen.read('text-faint', 'field', 'success_tint')}; }} "
             f"QTextEdit:hover {{ border-color: {T['outline-edge']}; }} "
             f"QTextEdit:focus {{ border-color: {T['outline-edge-focus']}; "
             f"  background: {T['field']}; }}")
@@ -447,10 +471,10 @@ class _BeatCard(QFrame):
         layout.addWidget(self.body)
         self.expand_btn.setText("▾" if self._expanded else "▸")
         self.expand_btn.setToolTip(
-            "Hide the beat's details (you can show them again "
+            "Hide the event's details (you can show them again "
             "with the same arrow)."
             if self._expanded
-            else "Show the beat's details (collapsed for "
+            else "Show the event's details (collapsed for "
                  "compact view).")
 
     @staticmethod
@@ -467,6 +491,10 @@ class _BeatCard(QFrame):
             return
         self.title_edited.emit(self._index, text)
 
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._title_place.fit()                    # LF.3: beside the buttons, or under them
+
     def _on_body_edited(self) -> None:
         """User typed in the body — capture as markdown + bubble up."""
         if self._suppress_body_signal:
@@ -480,7 +508,16 @@ class _BeatCard(QFrame):
             md = self.body.toPlainText()
         self.body_edited.emit(self._index, md)
 
+    def colour_number(self, colour: str) -> None:
+        """The number in ``colour`` (its stage's), as it reads on the card (LF.8b)."""
+        self._number_ink = colour
+        on = "primary_tint" if self._is_selected else "success_tint" if self._checked else "surface"
+        self.number_label.setStyleSheet(
+            f"color: {seen.read(colour, on)}; font-size: 11px; font-weight: 600;")
+
     def _apply_card_style(self) -> None:
+        if self.number_label is not None:
+            self.colour_number(self._number_ink)
         # Selected state always wins so the user can spot the active
         # beat even when it's also marked done. Heavier indigo border
         # + faint indigo wash mirrors the brand colour used by the
@@ -603,8 +640,8 @@ class _BeatCard(QFrame):
         self.body.setVisible(self._expanded)
         self.expand_btn.setText("▾" if self._expanded else "▸")
         self.expand_btn.setToolTip(
-            "Hide beat details" if self._expanded
-            else "Show beat details")
+            "Hide the details" if self._expanded
+            else "Show the details")
 
 
 class OutlinePanel(QWidget):
@@ -617,15 +654,17 @@ class OutlinePanel(QWidget):
     beat_ai_help_requested = pyqtSignal(str, str, str)
 
     _AUTOSAVE_DEBOUNCE_MS = 600
+    # The two words of the button between the list and its text (LF.7).
+    AS_TEXT, AS_LIST = "Edit as text", "Back to the list"
+    AS_TEXT_TIP = "The events as plain text, to change many at once."
+    AS_LIST_TIP = "The events as cards again. What you typed is kept."
     _PLACEHOLDER_NO_CHAPTER = (
-        "Open a chapter to view or write its outline.\n\n"
-        "When you're in Writer mode and ask for an outline, it lands "
-        "here instead of being inserted into the chapter prose.")
+        "Open a chapter to see its events.")
+    # LF.4: the Planner draws its own (``empty_state``: these words, and the
+    # ways to fill the list); this is the outline's as text.
     _PLACEHOLDER_EMPTY = (
-        "No outline yet for this chapter.\n\n"
-        "Switch Chat to Writer mode + Output: Outline, "
-        "and ask for an outline — beats will render as a checklist "
-        "here.")
+        "The events of this chapter, in order, to tick off as you "
+        "write them.")
 
     def __init__(self) -> None:
         super().__init__()
@@ -661,6 +700,11 @@ class OutlinePanel(QWidget):
         # the part's form (``part_form_ui``): it takes the empty line's
         # place, or comes after the cards. None: nothing, as before.
         self.form_link = None
+        # LF.4: ``empty_state(container)`` gives what is drawn while a chapter
+        # has no beats; ``drawn()`` is called when what is drawn has changed.
+        self.empty_state = None
+        self.drawn = None
+        self._empty = None
 
         self._init_ui()
 
@@ -694,13 +738,10 @@ class OutlinePanel(QWidget):
             f"color: {_tc('on-fill-soft')}; font-size: 11px;")
         header_layout.addWidget(self.chapter_label)
 
-        # Mode toggle — flips between Checklist (rendered + per-beat
-        # editing via inline title field + add/move/remove buttons)
-        # and Source (raw markdown for power users).
-        self.mode_btn = QPushButton("📝 Source")
-        self.mode_btn.setProperty("kind_words_meant", True)   # Z.18: the outline's text, not a source
-        self.mode_btn.setToolTip(
-            "Switch to raw-markdown source view.")
+        # Mode toggle — flips between the list (cards) and its text
+        # (raw markdown). In the Planner its More ▾ presses it (LF.7).
+        self.mode_btn = QPushButton(self.AS_TEXT)
+        self.mode_btn.setToolTip(self.AS_TEXT_TIP)
         self.mode_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.mode_btn.setStyleSheet(
             f"QPushButton {{ background-color: {_tc('on-fill-wash')}; "
@@ -804,7 +845,9 @@ class OutlinePanel(QWidget):
             label = label[:37] + "…"
         self.chapter_label.setText(label)
         self.setEnabled(True)
-        self.editor.setPlaceholderText(self._PLACEHOLDER_EMPTY)
+        from src.models import project_kind   # LF.4: the kind's words
+        self.editor.setPlaceholderText(
+            project_kind.say(None, self._PLACEHOLDER_EMPTY))
         self._render()
 
     def set_outline_text(self, text: str) -> None:
@@ -860,6 +903,7 @@ class OutlinePanel(QWidget):
             else:
                 self.editor.setPlainText(self._source or "")
                 self._stack.setCurrentIndex(1)
+                self._say_drawn()
         finally:
             self._suppress_autosave = False
 
@@ -903,17 +947,24 @@ class OutlinePanel(QWidget):
             insert_at = 0
 
         link = self._form_link(bool(self._beats))   # Z.2: None for every part without one
+        self._empty = None
         if not self._beats and link is not None:
             layout.insertWidget(insert_at, link)
+        elif (not self._beats and self.empty_state is not None
+              and self._current_chapter_id is not None):
+            self._empty = self.empty_state(self._checklist_container)   # LF.4
+            layout.insertWidget(insert_at, self._empty)
         elif not self._beats:
             from src.models import project_kind
             from src.ui import kind_words
             empty = kind_words.app_text(QLabel(
-                project_kind.say(None, self._PLACEHOLDER_EMPTY),
+                project_kind.say(None, self._PLACEHOLDER_NO_CHAPTER
+                                 if self._current_chapter_id is None
+                                 else self._PLACEHOLDER_EMPTY),
                 self._checklist_container))
             empty.setWordWrap(True)
             empty.setStyleSheet(
-                f"QLabel {{ color: {T['text-faint']}; font-size: 12px; "
+                f"QLabel {{ color: {T['text-body']}; font-size: 12px; "
                 " padding: 12px; }")
             layout.insertWidget(insert_at, empty)
         else:
@@ -948,6 +999,7 @@ class OutlinePanel(QWidget):
                 layout.insertWidget(insert_at, link)
                 insert_at += 1
 
+        self._say_drawn()
         # "+ Add Beat" button at the bottom — always visible so the
         # user can grow the outline without diving into source mode
         # (in the Planner its + Add does this, D.17).
@@ -1093,6 +1145,14 @@ class OutlinePanel(QWidget):
         self._render_checklist()
         self._emit_outline_changed()
         return True
+
+    def empty_shown(self):
+        """LF.4: the host's empty state while it is what is drawn, or None."""
+        return self._empty if self._checklist_mode else None
+
+    def _say_drawn(self) -> None:
+        if self.drawn is not None:
+            self.drawn()
 
     def _form_link(self, has_beats: bool):
         """Z.2: the host's link for the part's form, or None."""
@@ -1251,39 +1311,39 @@ class OutlinePanel(QWidget):
             self._source = self.editor.toPlainText()
         self.outline_changed.emit(self._source)
 
+    def show_list(self) -> None:
+        """The cards, whatever is shown; what was typed as text is kept."""
+        if not self._checklist_mode:
+            self._toggle_mode()
+
     def _toggle_mode(self) -> None:
         if self._checklist_mode:
             # Checklist → Source view (raw markdown for advanced edits).
             self._checklist_mode = False
-            self.mode_btn.setText("☑ Checklist")
-            self.mode_btn.setToolTip(
-                "Switch back to the beat-by-beat checklist view.")
+            self.mode_btn.setText(self.AS_LIST)
+            self.mode_btn.setToolTip(self.AS_LIST_TIP)
             self._render()
             # Focus the source editor so the user can type
             # immediately. Deferred to the next event-loop tick
             # because calling setFocus in the middle of a stack
             # switch on macOS can race with the Cocoa focus chain
             # and (when in fullscreen) trigger a Spaces switch.
-            QTimer.singleShot(
-                0,
-                lambda: self.editor.setFocus(
-                    Qt.FocusReason.OtherFocusReason))
+            # ``soon``: the chapter may be shut before then (LF.7).
+            soon(lambda: self.editor.setFocus(
+                Qt.FocusReason.OtherFocusReason), self, self.editor)
         else:
             # Source → Checklist: capture pending source edits before
             # parsing back into beats.
             self._source = self.editor.toPlainText()
             self._checklist_mode = True
-            self.mode_btn.setText("📝 Source")
-            self.mode_btn.setToolTip(
-                "Switch to raw-markdown source view.")
+            self.mode_btn.setText(self.AS_TEXT)
+            self.mode_btn.setToolTip(self.AS_TEXT_TIP)
             self._render()
             # Focus the scroll area so wheel scroll works without
             # a second click into the panel. Deferred for the same
             # macOS-fullscreen reason as the source-mode branch.
-            QTimer.singleShot(
-                0,
-                lambda: self._checklist_scroll.setFocus(
-                    Qt.FocusReason.OtherFocusReason))
+            soon(lambda: self._checklist_scroll.setFocus(
+                Qt.FocusReason.OtherFocusReason), self, self._checklist_scroll)
             # If the user actually edited the source while in Edit
             # mode, persist now so leaving Edit mode is a commit
             # boundary. The autosave debounce may not have fired yet.

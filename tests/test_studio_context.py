@@ -353,7 +353,7 @@ def test_fitting_keeps_whole_lines_within_the_room(tmp_path):
 
 def test_shown_only_while_a_use_is_on(tmp_path):
     from PyQt6.QtWidgets import QApplication, QLabel, QPushButton
-    app = QApplication.instance() or QApplication([])  # noqa: F841
+    app = QApplication.instance()  # noqa: F841
     p, ledger = _hybrid(tmp_path)
     _plant(p, ledger)
     card = _card(p)

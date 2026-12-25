@@ -45,10 +45,6 @@
    ""
   ],
   [
-   "QWidget",
-   ""
-  ],
-  [
    "SourcesView",
    ""
   ],
@@ -86,74 +82,6 @@
   ],
   [
    "QWidget",
-   ""
-  ],
-  [
-   "QLabel",
-   ""
-  ],
-  [
-   "ReadersView",
-   ""
-  ],
-  [
-   "CollapsibleSection",
-   ""
-  ],
-  [
-   "QPushButton",
-   ""
-  ],
-  [
-   "QWidget",
-   ""
-  ],
-  [
-   "QComboBox",
-   ""
-  ],
-  [
-   "QComboBoxPrivateContainer",
-   ""
-  ],
-  [
-   "QComboBoxListView",
-   ""
-  ],
-  [
-   "QWidget",
-   "qt_scrollarea_viewport"
-  ],
-  [
-   "QWidget",
-   "qt_scrollarea_hcontainer"
-  ],
-  [
-   "QScrollBar",
-   ""
-  ],
-  [
-   "QWidget",
-   "qt_scrollarea_vcontainer"
-  ],
-  [
-   "QScrollBar",
-   ""
-  ],
-  [
-   "QComboBoxPrivateScroller",
-   ""
-  ],
-  [
-   "QComboBoxPrivateScroller",
-   ""
-  ],
-  [
-   "QLabel",
-   ""
-  ],
-  [
-   "QLabel",
    ""
   ],
   [
@@ -338,10 +266,6 @@
   ],
   [
    "QLabel",
-   ""
-  ],
-  [
-   "QPushButton",
    ""
   ],
   [
@@ -669,16 +593,64 @@
    "reviewCards"
   ],
   [
-   "QLabel",
-   "feedbackCompanion"
+   "Head",
+   "feedbackHead"
   ],
   [
-   "QFrame",
-   "analysisFrame"
+   "QToolButton",
+   "feedbackMore"
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
   ],
   [
    "QPushButton",
    ""
+  ],
+  [
+   "FromReaders",
+   "feedbackFromReaders"
+  ],
+  [
+   "QToolButton",
+   "feedbackAdd"
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
+   "QWidget",
+   ""
+  ],
+  [
+   "QPushButton",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
+   "QFrame",
+   "analysisFrame"
   ],
   [
    "QPushButton",
@@ -717,6 +689,74 @@
    ""
   ],
   [
+   "ReadersView",
+   ""
+  ],
+  [
+   "CollapsibleSection",
+   ""
+  ],
+  [
+   "QPushButton",
+   ""
+  ],
+  [
+   "QWidget",
+   ""
+  ],
+  [
+   "QComboBox",
+   ""
+  ],
+  [
+   "QComboBoxPrivateContainer",
+   ""
+  ],
+  [
+   "QComboBoxListView",
+   ""
+  ],
+  [
+   "QWidget",
+   "qt_scrollarea_viewport"
+  ],
+  [
+   "QWidget",
+   "qt_scrollarea_hcontainer"
+  ],
+  [
+   "QScrollBar",
+   ""
+  ],
+  [
+   "QWidget",
+   "qt_scrollarea_vcontainer"
+  ],
+  [
+   "QScrollBar",
+   ""
+  ],
+  [
+   "QComboBoxPrivateScroller",
+   ""
+  ],
+  [
+   "QComboBoxPrivateScroller",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
    "QWidget",
    "qt_scrollarea_hcontainer"
   ],
@@ -746,10 +786,6 @@
   ],
   [
    "QWidget",
-   ""
-  ],
-  [
-   "QLabel",
    ""
   ],
   [
@@ -1053,23 +1089,7 @@
    ""
   ],
   [
-   "QGroupBox",
-   ""
-  ],
-  [
-   "ChapterArcWidget",
-   ""
-  ],
-  [
-   "QGroupBox",
-   ""
-  ],
-  [
    "QLabel",
-   ""
-  ],
-  [
-   "QPushButton",
    ""
   ],
   [
@@ -1101,10 +1121,6 @@
    ""
   ],
   [
-   "QPushButton",
-   ""
-  ],
-  [
    "OutlinePanel",
    "plannerOutline"
   ],
@@ -1118,6 +1134,10 @@
   ],
   [
    "QLabel",
+   ""
+  ],
+  [
+   "QPushButton",
    ""
   ],
   [
@@ -1161,6 +1181,14 @@
    ""
   ],
   [
+   "EmptyPlan",
+   ""
+  ],
+  [
+   "QLabel",
+   ""
+  ],
+  [
    "QLabel",
    ""
   ],
@@ -1193,7 +1221,39 @@
    ""
   ],
   [
+   "QToolButton",
+   "plannerMore"
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
    "QPushButton",
+   ""
+  ],
+  [
+   "QPushButton",
+   ""
+  ],
+  [
+   "QPushButton",
+   ""
+  ],
+  [
+   "Section",
+   ""
+  ],
+  [
+   "QPushButton",
+   ""
+  ],
+  [
+   "QWidget",
+   ""
+  ],
+  [
+   "ChapterArcWidget",
    ""
   ],
   [
@@ -1225,12 +1285,8 @@
    ""
   ],
   [
-   "QFrame",
+   "Section",
    "ai_panel"
-  ],
-  [
-   "QPushButton",
-   ""
   ],
   [
    "QPushButton",
@@ -1242,6 +1298,10 @@
   ],
   [
    "QLabel",
+   ""
+  ],
+  [
+   "QPushButton",
    ""
   ],
   [
@@ -1302,14 +1362,6 @@
   ],
   [
    "QProgressBar",
-   ""
-  ],
-  [
-   "QFrame",
-   ""
-  ],
-  [
-   "QPushButton",
    ""
   ],
   [
@@ -1621,6 +1673,10 @@
    ""
   ],
   [
+   "QToolButton",
+   ""
+  ],
+  [
    "QWidget",
    "writeRibbonInsert"
   ],
@@ -1629,14 +1685,6 @@
    ""
   ],
   [
-   "QMenu",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
    "QToolButton",
    ""
   ],
@@ -1650,6 +1698,14 @@
   ],
   [
    "QToolButton",
+   ""
+  ],
+  [
+   "QToolButton",
+   ""
+  ],
+  [
+   "QMenu",
    ""
   ],
   [
@@ -1657,34 +1713,6 @@
    "writeRibbonReview"
   ],
   [
-   "QToolButton",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
-   "QToolButton",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
    "QFrame",
    ""
   ],
@@ -1694,10 +1722,6 @@
   ],
   [
    "QMenu",
-   ""
-  ],
-  [
-   "QToolButton",
    ""
   ],
   [
@@ -1745,7 +1769,7 @@
    ""
   ],
   [
-   "QSpinBox",
+   "SizeBox",
    ""
   ],
   [
@@ -1826,14 +1850,6 @@
   ],
   [
    "QToolButton",
-   "writeLineReview"
-  ],
-  [
-   "QMenu",
-   ""
-  ],
-  [
-   "QToolButton",
    "writeLineInsert"
   ],
   [
@@ -1850,7 +1866,7 @@
   ],
   [
    "QToolButton",
-   "writeLineTests"
+   "writeLineMore"
   ],
   [
    "QMenu",
@@ -1858,7 +1874,31 @@
   ],
   [
    "QToolButton",
-   "writeLineMore"
+   "writeLineFeedback"
+  ],
+  [
+   "QToolButton",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
+  ],
+  [
+   "QToolButton",
+   ""
+  ],
+  [
+   "QMenu",
+   ""
   ],
   [
    "QMenu",
@@ -1900,6 +1940,26 @@
   ],
   [
    "📋",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
    ""
   ],
   [
@@ -2083,11 +2143,11 @@
    ""
   ],
   [
-   "Save draft",
+   "Save a version",
    ""
   ],
   [
-   "View drafts…",
+   "Earlier versions…",
    ""
   ],
   [
@@ -2111,23 +2171,55 @@
    ""
   ],
   [
-   "",
-   ""
-  ],
-  [
-   "📝 Add annotation here\tCtrl+Shift+N",
-   ""
-  ],
-  [
-   "📋 View all annotations",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
    "🎬 Cue or speaker",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "Critique this chapter…",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "Promises && character consistency",
+   ""
+  ],
+  [
+   "Prose — tone, style && voice",
+   ""
+  ],
+  [
+   "Characters",
+   ""
+  ],
+  [
+   "Worldbuilding",
+   ""
+  ],
+  [
+   "Plot && pacing",
+   ""
+  ],
+  [
+   "Writing hints",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
    ""
   ],
   [
@@ -2363,7 +2455,7 @@
    ""
   ],
   [
-   "🎙 Export audio file…",
+   "🎙 Export text for a speech program…",
    ""
   ],
   [
@@ -2372,70 +2464,6 @@
   ],
   [
    "Marks in this chapter",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "Critique this chapter (all reports)",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "Promises && character consistency",
-   ""
-  ],
-  [
-   "Prose — tone, style && voice",
-   ""
-  ],
-  [
-   "Characters",
-   ""
-  ],
-  [
-   "Worldbuilding",
-   ""
-  ],
-  [
-   "Plot && pacing",
-   ""
-  ],
-  [
-   "Writing hints",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "Check consistency (names, spellings)…",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "",
-   ""
-  ],
-  [
-   "",
    ""
   ],
   [

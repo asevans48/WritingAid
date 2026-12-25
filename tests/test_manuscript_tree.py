@@ -24,7 +24,7 @@ from src.ui import manuscript_tree as mt
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, novellas=True):
@@ -118,8 +118,8 @@ def test_the_old_row_is_gone_and_the_counts_fall(app, tmp_path):
                if b.isVisibleTo(w) and (b.text().strip() or not b.icon().isNull())]
     # D.13: 18 became 11 (the top row and the toolbar became a ribbon whose
     # tab shows its own row). E.3: its five tabs are four menu buttons, so
-    # 15 and no tab bar at all.
-    assert "Novellas ▾" not in buttons and len(buttons) == 15, buttons
+    # 15 and no tab bar at all. LF.6: five names after ✨ Improve for four menus, 16.
+    assert "Novellas ▾" not in buttons and len(buttons) == 16, buttons
     assert not any(b.isVisibleTo(w) for b in w.findChildren(QTabBar))
     # Kept, hidden, and still kept right: other code reads them.
     assert w.subproject_tabs.count() == 2 and w.chapter_list.count() == 3
@@ -291,7 +291,7 @@ def test_a_chapters_menu_is_the_old_one_plus_move_to(app, tmp_path, monkeypatch)
     menu = captured[-1]
     labels = _labels(menu)
     # D.13: Rename is "Rename…" and edits the title in the tree.
-    for old in (mt.RENAME, "Insert Before", "New Draft", "Drafts...", "Delete Chapter",
+    for old in (mt.RENAME, "Insert Before", "New blank version…", "Earlier versions…", "Delete Chapter",
                 "🗑 Bulk Cut Chapters…"):
         assert old in labels
     assert labels.index(mt.MOVE_TO) < labels.index("Delete Chapter")

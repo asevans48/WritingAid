@@ -20,10 +20,11 @@ from src.ui.plot.plot_event_ordering import normalize_sort_orders
 from src.ui.plot.plot_timeline import PlotTimelineWidget
 from src.ui.plot.kept_words import KeptWords  # SP.7: wrapped words, their height worked out once
 from src.ui import notify  # D.9: messages that need no click
-from src.ui.ui_kit import PALETTE, main_button, make_main, plain, plain_qss  # one look (D.8)
+from src.ui.ui_kit import PALETTE, main_button, make_main, plain, plain_look  # one look (D.8)
 from src.ui.styles import T  # the theme's tokens (N.9)
 from src.ui.ui_kit import confirm_delete
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 # Plot-AI system prompt: moved to ``src/ai/chat_prompts.py`` (X.13), byte for byte.
 from src.ai.chat_prompts import PLOT_ASSISTANT as _PLOT_AI_SYSTEM   # X.13
@@ -779,7 +780,7 @@ class PlotManagerWidget(QWidget):
         help_text = KeptWords(
             "Timeline view — events ordered within each act. "
             "Use the per-card buttons to edit, reorder, or delete.")
-        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         help_text.setWordWrap(True)
         header.addWidget(help_text)
 
@@ -831,7 +832,7 @@ class PlotManagerWidget(QWidget):
         header.addStretch()
 
         help_text = QLabel("Secondary storylines tied to the main plot")
-        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         header.addWidget(help_text)
 
         layout.addLayout(header)
@@ -893,7 +894,7 @@ class PlotManagerWidget(QWidget):
         header.addStretch()
 
         help_text = QLabel("Commitments to readers about tone, plot, genre, and characters")
-        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         header.addWidget(help_text)
 
         layout.addLayout(header)
@@ -992,7 +993,7 @@ class PlotManagerWidget(QWidget):
         # otherwise the text inherits the system theme colour, which
         # on dark themes ends up white-on-our-white-background and the
         # label looks invisible until the user hovers.
-        small_btn_style = plain_qss(pad="4px 11px")
+        small_btn_style = plain_look(pad="4px 11px")
 
         prompts_menu_btn = QPushButton("Quick prompts ▼")
         prompts_menu_btn.setStyleSheet(small_btn_style)
@@ -1055,7 +1056,7 @@ class PlotManagerWidget(QWidget):
             "worldbuilding.\n"
             "• Routes through your plot-task model "
             "(Settings → CreativeOS → Plot).\n\n"
-            "Doesn't write manuscript prose — that's Writer mode.")
+            "It does not write the piece itself: that is Drafting, in Chat.")
         top_strip.addWidget(help_btn)
         layout.addLayout(top_strip)
 
@@ -1065,7 +1066,7 @@ class PlotManagerWidget(QWidget):
         # chapters · 8k chars excerpts · plot map ✓ · …").
         self._ai_ctx_label = KeptWords("Context: not yet checked.")
         self._ai_ctx_label.setStyleSheet(
-            f"color:{PALETTE['ink_faint']};font-size:11px;"
+            f"color:{PALETTE['ink_soft']};font-size:11px;"
             "padding:2px 4px;")
         self._ai_ctx_label.setWordWrap(True)
         layout.addWidget(self._ai_ctx_label)
@@ -1095,7 +1096,7 @@ class PlotManagerWidget(QWidget):
         self._ai_transcript_placeholder = QLabel(
             "Conversation will appear here.")
         self._ai_transcript_placeholder.setStyleSheet(
-            f"color: {PALETTE['ink_disabled']}; font-style: italic; padding: 12px;")
+            f"color: {word_ink('ink_disabled')}; font-style: italic; padding: 12px;")
         self._ai_transcript_placeholder.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         self._ai_transcript_layout.insertWidget(
@@ -1125,9 +1126,9 @@ class PlotManagerWidget(QWidget):
         self._ai_chat_toggle_btn = QPushButton("▼  Chat input")
         self._ai_chat_toggle_btn.setStyleSheet(
             "QPushButton { padding: 1px 8px; font-size: 10px; "
-            f" color: {PALETTE['ink_faint']}; border: none; "
+            f" color: {PALETTE['ink_soft']}; border: none; "
             " background: transparent; text-align: left; }"
-            f"QPushButton:hover {{ color: {PALETTE['info']}; }}")
+            f"QPushButton:hover {{ color: {word_ink('info')}; }}")
         self._ai_chat_toggle_btn.setToolTip(
             "Collapse the chat input area to give the transcript "
             "more room. Click again to bring it back.")
@@ -1468,14 +1469,14 @@ class PlotManagerWidget(QWidget):
               or plot_summary_n > 0 or chars_n > 0)
         if not bits:
             return (
-                f"Context: <span style='color:{PALETTE['error_ink']};'>empty</span> — "
+                f"Context: <span style='color:{word_ink('error_ink')};'>empty</span> — "
                 "add a plot event, write a chapter, or fill in the "
                 "Freytag pyramid first.",
                 False,
             )
-        prefix = (f"Context: <span style='color:{PALETTE['success_ink']};'>ready</span>"
+        prefix = (f"Context: <span style='color:{word_ink('success_ink')};'>ready</span>"
                   if ok
-                  else f"Context: <span style='color:{PALETTE['error_ink']};'>thin"
+                  else f"Context: <span style='color:{word_ink('error_ink')};'>thin"
                        "</span>")
         return (f"{prefix} — " + " · ".join(bits), ok)
 
@@ -1649,7 +1650,7 @@ class PlotManagerWidget(QWidget):
             self._ai_append_transient(
                 "Plot AI isn't wired up yet (no project context "
                 "available). Open a project first.",
-                color=PALETTE['error_ink'])
+                color=word_ink('error_ink'))
             return
 
         # Re-check context fresh at click time. The pre-flight banner
@@ -1666,7 +1667,7 @@ class PlotManagerWidget(QWidget):
                 "the AI to discuss (no plot map, no chapters, no "
                 "characters, no worldbuilding). Add at least one of "
                 "those, then try again.",
-                color=PALETTE['error_ink'])
+                color=word_ink('error_ink'))
             return
 
         self._ai_input.clear()
@@ -1690,7 +1691,7 @@ class PlotManagerWidget(QWidget):
         # harmless and keeps the rendering path simple.
         self._ai_history.append({"role": "user", "content": question})
         self._ai_render_history()
-        self._ai_append_transient("Thinking…", color=PALETTE['ink_faint'])
+        self._ai_append_transient("Thinking…", color=word_ink('ink_faint'))
         self._ai_busy = True
         self._ai_ask_btn.setEnabled(False)
         self._ai_asked_scope = self._scope_now() if callable(getattr(self, "_scope_now", None)) else getattr(self, "_ai_asked_scope", None)   # J.6
@@ -1824,7 +1825,7 @@ class PlotManagerWidget(QWidget):
         self._ai_render_history()
         self._ai_append_transient(
             f"<b>Plot AI failed:</b> {self._ai_text_to_html(error)}",
-            color=PALETTE['error_ink'])
+            color=word_ink('error_ink'))
         self._ai_busy = False
         self._ai_ask_btn.setEnabled(True)
 
@@ -1884,7 +1885,7 @@ class PlotManagerWidget(QWidget):
         frame = QFrame()
         if is_user:
             frame.setStyleSheet(
-                f"QFrame {{ background-color: {PALETTE['primary']}; "
+                f"QFrame {{ background-color: {word_ink('primary', 'on-primary')}; "
                 f"color: {_tc('on-primary')}; border-radius: 8px; "
                 "padding: 6px 10px; }"
                 f"QLabel {{ color: {_tc('on-primary')}; }}")
@@ -1931,11 +1932,11 @@ class PlotManagerWidget(QWidget):
         h.setContentsMargins(0, 2, 0, 0)
         h.setSpacing(6)
         prompt_label = QLabel(
-            f"<span style='color:{PALETTE['ink_disabled']};font-size:10px;'>"
+            f"<span style='color:{word_ink('ink_disabled')};font-size:10px;'>"
             "Was this useful?</span>")
         h.addWidget(prompt_label)
 
-        rating_btn_style = plain_qss(pad="3px 11px")
+        rating_btn_style = plain_look(pad="3px 11px")
         excellent_btn = QPushButton("⭐ Excellent")
         excellent_btn.setStyleSheet(rating_btn_style)
         excellent_btn.setToolTip(
@@ -1962,12 +1963,12 @@ class PlotManagerWidget(QWidget):
             except Exception:
                 enabled = False
             if enabled:
-                msg = (f"<span style='color:{PALETTE['success_ink']};font-size:11px;'>"
+                msg = (f"<span style='color:{word_ink('success_ink')};font-size:11px;'>"
                        f"✓ Saved as <b>{rating}</b> plot training "
                        f"data.</span>")
             else:
                 msg = (
-                    f"<span style='color:{PALETTE['warning_ink']};font-size:11px;'>"
+                    f"<span style='color:{word_ink('warning_ink')};font-size:11px;'>"
                     "⚠ Rating noted, but plot data collection is "
                     "<b>off</b> — flip it on in Settings → "
                     "CreativeOS to capture future ratings."
@@ -2048,7 +2049,7 @@ class PlotManagerWidget(QWidget):
             err = QLabel(
                 "<i>(couldn't parse the AI's suggestion JSON; "
                 "raw text below)</i>")
-            err.setStyleSheet(f"color: {PALETTE['error_ink']}; font-size: 11px;")
+            err.setStyleSheet(f"color: {word_ink('error_ink')}; font-size: 11px;")
             err.setWordWrap(True)
             v.addWidget(err)
             raw_box = QLabel(
@@ -2110,7 +2111,7 @@ class PlotManagerWidget(QWidget):
                 _replace_with_banner(
                     f"✓ <b>Added</b>"
                     + (f" — {label}" if label else ""),
-                    PALETTE['success_ink'])
+                    word_ink('success_ink'))
                 # An accepted suggestion is a strong implicit signal
                 # the AI's response was useful — capture the
                 # (prompt, response) pair as plot training data
@@ -2120,10 +2121,10 @@ class PlotManagerWidget(QWidget):
             else:
                 _replace_with_banner(
                     "✗ Couldn't add — see console for details.",
-                    PALETTE['error_ink'])
+                    word_ink('error_ink'))
 
         def on_skip():
-            _replace_with_banner("— Skipped —", PALETTE['ink_faint'])
+            _replace_with_banner("— Skipped —", word_ink('ink_faint'))
 
         add_btn.clicked.connect(on_add)
         skip_btn.clicked.connect(on_skip)
@@ -2141,7 +2142,7 @@ class PlotManagerWidget(QWidget):
             print(f"[plot-ai] create callback raised: {e}")
             return False
 
-    def _ai_append_transient(self, html: str, color: str = PALETTE['ink_faint']):
+    def _ai_append_transient(self, html: str, color: str = word_ink('ink_faint')):
         """Show a one-shot status row (Thinking…, error) below the
         rendered turns. Cleared on the next render."""
         if not hasattr(self, '_ai_transient_widgets'):
@@ -2259,7 +2260,7 @@ class PlotManagerWidget(QWidget):
         help_text = QLabel(
             "Sustained dramatic forces (internal struggles, "
             "rivalries, threats) the AI weighs when discussing plot")
-        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         header.addWidget(help_text)
         layout.addLayout(header)
 
@@ -2412,7 +2413,7 @@ class PlotManagerWidget(QWidget):
         help_text = QLabel(
             "What the story is about underneath its events — the "
             "argument the book makes")
-        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        help_text.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         header.addWidget(help_text)
         layout.addLayout(header)
 
@@ -3154,7 +3155,7 @@ class EventDescriptionPopup(QDialog):
         if self.event.related_characters:
             chars_label = QLabel(f"Characters: {', '.join(self.event.related_characters)}")
             chars_label.setWordWrap(True)
-            chars_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            chars_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             layout.addWidget(chars_label)
 
         # Buttons
@@ -3493,7 +3494,7 @@ class TensionEditor(QDialog):
             no_chars = QLabel(
                 "(No characters defined yet — add them in the "
                 "Characters tab and they'll show up here.)")
-            no_chars.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            no_chars.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             char_layout.addWidget(no_chars)
         form_layout.addRow(char_group)
 
@@ -3662,7 +3663,7 @@ class ThemeEditor(QDialog):
                 "(No characters defined yet — add them in the "
                 "Characters tab and they'll show up here.)")
             no_chars.setStyleSheet(
-                f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+                f"color: {PALETTE['ink_soft']}; font-size: 11px;")
             char_layout.addWidget(no_chars)
         form_layout.addRow(char_group)
 

@@ -147,8 +147,9 @@ def same(text: str) -> str:
 
 
 def capture(folder: Path, patch: Any = None) -> Dict[str, Dict[str, Any]]:
-    from PyQt6.QtWidgets import QApplication, QToolTip
-    app = QApplication.instance() or QApplication([])
+    from PyQt6.QtWidgets import QToolTip
+    from tests.one_app import one_app
+    app = one_app()
     undo: List[Any] = []
     # A main window sets the app's look (sheet, font, palette): put it back,
     # or a later test on this worker measures with it (test_tests_tab.py did).

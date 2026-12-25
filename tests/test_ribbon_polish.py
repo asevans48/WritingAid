@@ -31,7 +31,7 @@ TEXT = ("Rain fell on the harbor all night. Mara watched the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)
@@ -94,6 +94,8 @@ def _controls(ribbon):
             if isinstance(w, (QAbstractButton, QComboBox, QSpinBox)) and not w.isHidden() \
                     and w.parentWidget() is page:
                 out.append(w)
+    line = ribbon.line                                  # LF.6: Checks, Read aloud, … Feedback
+    out += [b for b in (line.buttons.values() if line is not None else ()) if b not in out]
     return out + [w for w in lead if w is not None and not w.isHidden()]
 
 
@@ -116,7 +118,9 @@ def test_every_ribbon_control_has_hover_text_a_name_and_words(app, tmp_path):
             text = c.text()
             # an icon (a symbol first) and its words: never icon-only
             assert any(ch.isalpha() for ch in text), text
-            assert not text[0].isalpha() or not c.icon().isNull(), text
+            # (the line's five are words alone, as its menus have been since E.3)
+            assert c in ce.write_ribbon.line.buttons.values() or not text[0].isalpha() \
+                or not c.icon().isNull(), text
     # a shortcut is named in the hover text, as this computer writes it
     for key, btn_text in (("bold", "B"), ("improve", wr.IMPROVE)):
         btn = next(c for c in controls if isinstance(c, QAbstractButton) and c.text() == btn_text)
@@ -183,7 +187,7 @@ def test_chapter_and_manuscript_menus_are_renamed_with_every_entry(app, tmp_path
     app.processEvents()
     assert ce.draft_btn.text() == wr.CHAPTER_MENU == "📄 Chapter ▾"
     assert [a.text() for a in ce.draft_btn.menu().actions() if a.text()] == [
-        "Save draft", "View drafts…", "Import from Word…", "Export to Word…",
+        "Save a version", "Earlier versions…", "Import from Word…", "Export to Word…",
         "Clean up formatting"]
     assert w.drafts_menu_btn.text() == wr.MANUSCRIPT_MENU == "📚 Manuscript ▾"
     assert [a.text() for a in w.drafts_menu_btn.menu().actions()] == [

@@ -28,6 +28,7 @@ from PyQt6.QtWidgets import QLabel
 
 from src.ui import ui_kit
 from src.ui.ui_kit import COLORS, CollapsibleSection
+from src.ui.seen import word_ink
 
 OPEN_KEY = "characters/across_book_open"
 ARC_LINK = "char:arc"
@@ -118,7 +119,7 @@ def refresh(section, sync: bool = False) -> None:
 
 
 def _quiet(text: str) -> str:
-    return f"<span style='color:{COLORS['ink_faint']}; font-style:italic;'>{text}</span>"
+    return f"<span style='color:{COLORS['ink_soft']}; font-style:italic;'>{text}</span>"
 
 
 def _link(chapter_id: str, passage: str, label: str) -> str:
@@ -162,7 +163,7 @@ def html(analysis, arc_line: str) -> str:
     """The section's text for one character."""
     from src.ai.character_analysis import MIN_LINES
     a = analysis
-    warn = f"color:{COLORS['warning_ink']};"
+    warn = f"color:{word_ink('warning_ink')};"
     parts = []
     if not a.books:
         parts.append(f"<p>{escape(a.name)} is not named in any chapter yet.</p>")
@@ -194,7 +195,7 @@ def html(analysis, arc_line: str) -> str:
         parts.append(f"<p style='{warn}'>⚠ In {_link(s.chapter_id, s.sample, s.title)}: "
                      + escape("; ".join(s.changes)) + f".{quote} Is the change intended?</p>")
     parts.append(f"<p><b>How they change:</b> {arc_line}</p>")
-    parts.append(f"<p style='color:{COLORS['ink_faint']}; font-size:11px;'>Counted from the "
+    parts.append(f"<p style='color:{COLORS['ink_soft']}; font-size:11px;'>Counted from the "
                  f"text, no model: a scan, not proof. Speech is compared in chapters where "
                  f"they have {MIN_LINES} lines or more.</p>")
     return "".join(parts)

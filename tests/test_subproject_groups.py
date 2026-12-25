@@ -26,7 +26,7 @@ from src.ui import manuscript_tree as mt, subproject_groups_ui as gu  # noqa: E4
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _copy(tmp_path, name):

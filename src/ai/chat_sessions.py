@@ -47,6 +47,8 @@ ASK_AT = 0.6
 NEW_CHAT_AT = 0.35
 #: A chat compacted this many times continues in a new one.
 MAX_COMPACTIONS = 3
+#: Shown for a chat with no title (LF.8: "New chat" reads as a button). Never its stored title.
+UNTITLED = "Untitled chat"
 KEEP_RECENT = 4                                 # messages kept word for word (two turns)
 
 
@@ -72,7 +74,7 @@ class Chat:
         return not self.turns and not self.shown
 
     def label(self) -> str:
-        return self.title or "New chat"
+        return self.title or UNTITLED
 
     @staticmethod
     def from_dict(d: Dict[str, Any]) -> "Chat":
@@ -296,10 +298,15 @@ def compact(turns: List[Dict[str, Any]], summarise: Optional[Callable[[str], str
     return prior[-1:] + recent, len(real), "left out"
 
 
+def nearly_full(used: int, room: int) -> bool:
+    """Near the model's limit: when the chat says so and compacts itself."""
+    return bool(room) and used >= COMPACT_AT * room
+
+
 def after_reply(chat: Chat) -> str:
     """What the chat needs now: "" (nothing), "compact", or "new" (continue
     in a new chat that starts from the summary)."""
-    if not chat.room or chat.used < COMPACT_AT * chat.room:
+    if not nearly_full(chat.used, chat.room):
         return ""
     if chat.compactions >= MAX_COMPACTIONS:
         return "new"

@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional
 
 from src.ui.kind_html import mine
 from src.ui.ui_kit import PALETTE, STAGE_COLOURS
+from src.ui.seen import word_ink
 
 STORY_CHECKS = ("continuity", "character_disconnects")
 MAX_SHOWN = 12
@@ -113,7 +114,7 @@ def _html(issues: Any, project: Any, ch: Any, found: List[Dict[str, Any]], need:
     answered = [n for n in found if n["key"] in dismissed]
     if not live and not answered and not need:
         return ""
-    colour = STAGE_COLOURS.get("scene", PALETTE["ink"])
+    colour = word_ink(STAGE_COLOURS.get("scene", PALETTE["ink"]), "card")
     summary = (f"{len(live)} note{'s' if len(live) != 1 else ''}, not counted" if live
                else "nothing told differently")
     from src.ai import canon_across

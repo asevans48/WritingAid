@@ -276,7 +276,7 @@ def test_readers_keep_the_apps_facts_not_the_models(tmp_path):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _settle(app):

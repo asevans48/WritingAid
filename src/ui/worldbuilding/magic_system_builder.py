@@ -299,7 +299,7 @@ class MagicSystemBuilderWidget(QWidget):
         layout.addWidget(header)
 
         subtitle = QLabel("Define the magic, power systems, and supernatural rules of your world")
-        subtitle.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; margin-bottom: 4px;")
+        subtitle.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; margin-bottom: 4px;")
         subtitle.setWordWrap(True)
         layout.addWidget(subtitle)
 

@@ -1,6 +1,6 @@
 """The chat's More ▾ (E.5; docs/publishing/simple_layout.md, *One panel*).
 
-In view the chat has its chats' chooser, Mode, the box, **Send**, 🎤 and one
+In view the chat has its chats' chooser, Help with, the box, **Send**, 🎤 and one
 **More ▾**. Its other buttons are built as they always were and stay alive
 under their names on the ``ChatWidget``; ``dress`` puts them in a box that is
 never drawn (``chat.more_kept``), so code that shows, hides, renames or turns
@@ -20,14 +20,19 @@ from typing import Any, List, Optional
 
 from src.ui import layout_words as words
 
+#: LF.8: the line that says how much room is used (``chat_head``).
+ROOM = "room"
+#: Put away with no entry: "Clear" did what "New chat" does (LF.8). What it
+#: calls, ``ChatWidget._clear_conversation``, works as before.
+NO_ENTRY = ("clear_btn",)
 #: The entries, in order; None is a line. Prompt height's three are ``HEIGHT``.
-ENTRIES = ("new_chat_btn", "clear_btn", "delete_chat_btn", "compact_btn", None,
+ENTRIES = ("new_chat_btn", "delete_chat_btn", "compact_btn", ROOM, None,
            "add_event_btn", "remember_btn", "preview_btn", None)
 HEIGHT = ("input_grow_btn", "input_shrink_btn", "input_size_reset_btn")
 
 
 def _buttons() -> List[str]:
-    return [name for name in ENTRIES if name] + list(HEIGHT)
+    return [name for name in ENTRIES if name not in (None, ROOM)] + list(NO_ENTRY) + list(HEIGHT)
 
 
 def dress(chat: Any) -> Optional[Any]:
@@ -88,11 +93,14 @@ def _add(menu: Any, chat: Any, name: str) -> None:
 
 def fill(chat: Any) -> None:
     """More ▾ as the chat's buttons are now."""
+    from src.ui import chat_head
     menu, height = chat.more_btn.menu(), chat.more_height
     menu.clear()
     for name in ENTRIES:
         if name is None:
             menu.addSeparator()
+        elif name == ROOM:
+            chat_head.add_room(menu, chat)
         else:
             _add(menu, chat, name)
     height.clear()

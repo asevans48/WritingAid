@@ -40,7 +40,7 @@ def _book(n=20, away=range(4, 14), formal=(15,), dropout_after=None):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── Without a model ────────────────────────────────────────────────────

@@ -21,7 +21,7 @@ GOOD = {"chapter": "5", "quote": "though I was but a lad of fourteen myself",
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

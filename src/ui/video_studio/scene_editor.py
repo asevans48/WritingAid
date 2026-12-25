@@ -29,6 +29,7 @@ from src.video_studio.pending_removals import PendingRemovals
 from src.ui.ui_kit import PALETTE, confirm_delete, flow_row, short_label, wrap_details
 from src.ui.video_studio.conversation_panel import CreativeConversationPanel
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class SceneEditorDialog(QDialog):
@@ -827,7 +828,7 @@ class SceneEditorDialog(QDialog):
         if n.duration_seconds:
             bits.append(f"{n.duration_seconds:.1f}s")
         if not p.exists():
-            bits.append(f"<span style='color:{_tc('words-red')}'>FILE MISSING</span>")
+            bits.append(f"<span style='color:{word_ink('words-red')}'>FILE MISSING</span>")
         self._narration_status_label.setText(
             " · ".join(bits))
 
@@ -1845,7 +1846,7 @@ class AISceneGenerationDialog(QDialog):
         self._planned_hint = QLabel("")
         self._planned_hint.setWordWrap(True)
         self._planned_hint.setStyleSheet(
-            f"color: {PALETTE['info']}; padding: 4px 0;")
+            f"color: {word_ink('info')}; padding: 4px 0;")
         layout.addWidget(self._planned_hint)
 
         buttons = QDialogButtonBox(

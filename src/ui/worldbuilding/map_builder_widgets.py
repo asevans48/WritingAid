@@ -20,6 +20,7 @@ from src.ui.worldbuilding.enhanced_map_canvas import EnhancedMapCanvas
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import scroll_dialog  # U.3b
+from src.ui.seen import swatch
 
 
 class LandmarkEditorDialog(QDialog):
@@ -67,7 +68,7 @@ class LandmarkEditorDialog(QDialog):
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
         self.current_color = QColor(PALETTE['success'])
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         style_layout.addRow("Color:", self.color_btn)
 
         self.line_width_spin = QSpinBox()
@@ -119,7 +120,7 @@ class LandmarkEditorDialog(QDialog):
 
         # Marker style
         self.current_color = QColor(self.landmark.marker_style.color)
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         self.line_width_spin.setValue(self.landmark.line_width)
 
         # Tags
@@ -130,7 +131,7 @@ class LandmarkEditorDialog(QDialog):
         color = QColorDialog.getColor(self.current_color, self, "Choose Marker Color")
         if color.isValid():
             self.current_color = color
-            self.color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.color_btn.setStyleSheet(swatch(color.name()))
 
     def _add_tag(self):
         tag, ok = QInputDialog.getText(self, "Add Tag", "Enter tag:")
@@ -228,7 +229,7 @@ class EventEditorDialog(QDialog):
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
         self.current_color = QColor(PALETTE['error'])
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         style_layout.addRow("Color:", self.color_btn)
 
         self.size_spin = QSpinBox()
@@ -304,7 +305,7 @@ class EventEditorDialog(QDialog):
 
         # Marker style
         self.current_color = QColor(self.event.marker_style.color)
-        self.color_btn.setStyleSheet(f"background-color: {self.current_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.current_color.name()))
         self.size_spin.setValue(self.event.marker_style.size)
 
         # Factions
@@ -323,7 +324,7 @@ class EventEditorDialog(QDialog):
         color = QColorDialog.getColor(self.current_color, self, "Choose Marker Color")
         if color.isValid():
             self.current_color = color
-            self.color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.color_btn.setStyleSheet(swatch(color.name()))
 
     def _add_faction(self):
         if not self.available_factions:
@@ -443,7 +444,7 @@ class MapBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Create and manage interactive maps with places, landmarks, and events")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)
@@ -481,7 +482,7 @@ class MapBuilderWidget(QWidget):
 
         label = QLabel("No maps open\n\nClick '+ New Map' to create your first map")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 14px;")
+        label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 14px;")
         welcome_layout.addWidget(label)
 
         self.map_tabs.addTab(welcome, "Welcome")

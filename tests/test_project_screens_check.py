@@ -75,7 +75,7 @@ def test_the_screens_are_left_out_by_default_in_code_and_on_request(book, capsys
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture

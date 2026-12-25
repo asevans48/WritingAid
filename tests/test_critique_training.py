@@ -140,7 +140,7 @@ def test_grader_rating_links_save_rows(monkeypatch):
     import os
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     import src.data.rephrase_database as rdb
     from src.ai.chapter_analysis_agent import CritiqueOrchestrator
     from src.ui.grader_widget import GraderWidget

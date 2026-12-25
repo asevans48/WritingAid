@@ -32,6 +32,7 @@ from PyQt6.QtWidgets import (
 
 from src.ai.mlx_utils import can_use_mlx
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.seen import word_ink
 
 
 @dataclass
@@ -823,7 +824,7 @@ class ModelPickerWidget(QGroupBox):
             "Selecting a row only previews — click <b>Download Selected "
             "Model</b> to fetch it.")
         hint.setWordWrap(True)
-        hint.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 4px;")
+        hint.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; padding: 4px;")
         layout.addWidget(hint)
 
         self.model_list = QListWidget()
@@ -845,7 +846,7 @@ class ModelPickerWidget(QGroupBox):
 
         self.status_label = QLabel("")
         self.status_label.setVisible(False)
-        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        self.status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         layout.addWidget(self.status_label)
 
         btns = QHBoxLayout()
@@ -911,7 +912,7 @@ class ModelPickerWidget(QGroupBox):
         self.downloaded_label.setVisible(False)
         self.downloaded_label.setStyleSheet(
             "font-size: 11px; padding: 6px 8px; "
-            f"background: {PALETTE['success_tint']}; border-radius: 4px; color: {PALETTE['success_ink']};")
+            f"background: {PALETTE['success_tint']}; border-radius: 4px; color: {word_ink('success_ink')};")
         layout.addWidget(self.downloaded_label)
 
     # ── catalog wiring ──
@@ -934,7 +935,7 @@ class ModelPickerWidget(QGroupBox):
                 f"{prefix}{model.display_name} — {model.size_gb}GB")
             item.setData(Qt.ItemDataRole.UserRole, model)
             if is_downloaded:
-                item.setForeground(QColor(PALETTE['success_ink']))
+                item.setForeground(QColor(word_ink('success_ink')))
                 item.setToolTip(f"✓ Downloaded: {model.model_id}")
             else:
                 item.setToolTip(f"Not downloaded: {model.model_id}")
@@ -1160,7 +1161,7 @@ class BaseModelManagerDialog(QDialog):
             "models are hidden from the Local Models Hub and from the "
             "recipes' recommendations. Tick one to bring it back.")
         intro.setWordWrap(True)
-        intro.setStyleSheet(f"color: {PALETTE['ink_faint']}; padding: 6px;")
+        intro.setStyleSheet(f"color: {PALETTE['ink_soft']}; padding: 6px;")
         layout.addWidget(intro)
 
         # Scroll area so the full catalog fits on small screens.

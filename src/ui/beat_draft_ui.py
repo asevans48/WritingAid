@@ -648,7 +648,13 @@ class Writing:
             self._said_with_undo(f"The model gave nothing for beat {k + 1}; the beats before it "
                                  f"are in the {self.host.word()}. Say “go on” to try again.")
             return
-        self.lander.add(text)
+        from src.models.own_files import NotKept
+        try:
+            self.lander.add(text)
+        except NotKept as e:                                # LF.8d: the page is as it was
+            self.awaiting = "paused"
+            self.host.say(f"{e} Say “go on” to try again.")
+            return
         self.next = k + 1
         self.words += len(text.split())
         said = (f"Beat {k + 1} of {n} is in the {self.host.word()}: "
@@ -1084,10 +1090,12 @@ class EditorLander:
             self.replaced = bool(how != bd.AFTER and have)
             self.start = 0 if self.replaced else len(editor.toPlainText())
             if self.replaced:                            # A.61: the drafts, then over it
-                try:
-                    self.ce.save_to_model()
-                except Exception as e:                      # noqa: BLE001
-                    print(f"[beat draft] typing not kept: {e}")
+                from src.ui import before_rewrite
+                try:                                        # LF.8d: kept, or nothing changes
+                    before_rewrite.take_page(self.mw, self.ce, self.chapter)
+                except before_rewrite.NotKept:
+                    self.start, self.replaced = None, False
+                    raise
                 ch = self.chapter
                 self.drafts_before = (len(ch.revisions), ch.active_revision_number)
                 pdir = None
@@ -1097,7 +1105,11 @@ class EditorLander:
                     pass
                 if pdir is None:
                     pdir = bd.project_dir_of(self.project)
-                bd.prepare(ch, how, pdir)
+                try:
+                    bd.prepare(ch, how, pdir, self.project)
+                except before_rewrite.NotKept:
+                    self.start, self.replaced, self.drafts_before = None, False, None
+                    raise
                 from PyQt6.QtGui import QTextCursor
                 cur = editor.textCursor()
                 cur.select(QTextCursor.SelectionType.Document)

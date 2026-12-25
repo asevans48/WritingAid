@@ -5,13 +5,14 @@ November ("incorporate our feedback updates from other sections in the
 Feedback tab"). The side panel had a Feedback tab and a Companion tab; now
 Feedback is the one tab, top to bottom:
 
-* its title and ＋ Feedback, with the writer's own entries;
-* **Companion**: the Companion itself, its three views and its sections;
-* **From the Critique** and **From the Improve window**
-  (``feedback_sources``), and what readers sent back, with Import Readers'
-  Comments…. "From the Companion", their first heading, is
+* the Companion itself, its three views and its sections;
+* **From the Critique** and **Saved from Improve**
+  (``feedback_sources``). "From the Companion", their first heading, is
   not shown: the Companion's own sections are above it;
-* Analysis.
+* **From readers**: the writer's own entries and what readers sent back.
+
+LF.5 (``feedback_one_way``) puts the one coloured button and More reports ▾ at
+the top and From readers at the foot; without it the tab is as E.4 left it.
 
 The Companion is **moved**, never built again: ``ce.companion.panel`` is the
 same object, with its signals, its background work and everything stored
@@ -38,20 +39,17 @@ def build(ce: Any) -> bool:
     own = panel.scroll
     try:
         _build(ce, panel, fw, tabs)
-        return True
     except Exception as e:
         print(f"[feedback] the Companion keeps its own tab: {e}")
         _put_back(ce, panel, own, tabs)
         return False
+    from src.ui import feedback_one_way; feedback_one_way.install(ce)   # LF.5: one way in
+    return True
 
 
 def _build(ce: Any, panel: Any, fw: Any, tabs: Any) -> None:
     from src.ui import feedback_sources as fs
-    from src.ui.layout_words import COMPANION_HEADING
-    from src.ui.ui_kit import section_header
     layout = fw.sources_layout
-    heading = section_header(COMPANION_HEADING)
-    heading.setObjectName("feedbackCompanion")
     tabs.removeTab(tabs.indexOf(panel))          # the tab goes, not the widget
     layout.insertWidget(1, panel)                # after the writer's own entries
     # Its sections, out of its own scroll and into the tab's.
@@ -60,7 +58,6 @@ def _build(ce: Any, panel: Any, fw: Any, tabs: Any) -> None:
     own.takeWidget()
     body.setAutoFillBackground(False)
     outer.insertWidget(outer.indexOf(own), body)
-    outer.insertWidget(0, heading)
     own.hide()
     panel.own_scroll, panel.scroll = own, fw.scroll
     body.show()

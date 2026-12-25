@@ -3,7 +3,7 @@
 The sidebar's 📋 Chapter Outline tab went; its beats are Write ▸ Planner ▸
 Events. Everything the tab did works from there (tick, edit the title and
 the text in place, move, drag, remove, ✨ help into Chat, select, the
-checklist / 📝 Source view), with the event's stage and place on the arc on
+cards and as text), with the event's stage and place on the arc on
 each card. The chat's outline and writer modes reach the same cards through
 ``outline_panel``. What is stored is unchanged. No model is run.
 """
@@ -30,7 +30,7 @@ OUTLINE = ("## [ ] Beat 1: Arrival\n\nMara counts the boats.\n\n"
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -95,7 +95,7 @@ def test_the_events_tab_shows_the_beats_once_as_cards(app):
     assert _rows(pl) == [("e1", "Arrival", False, "exposition"), ("e2", "Warning", True, "climax")]
     # The panel's own header and + Add Beat give way to the Planner's.
     assert not panel.header_frame.isVisibleTo(pl)
-    assert panel.mode_btn.isVisibleTo(pl) and pl.add_event_btn.isVisibleTo(pl)
+    assert pl.add_event_btn.isVisibleTo(pl) and not panel.mode_btn.isVisibleTo(pl)   # LF.7: in More ▾
     from PyQt6.QtWidgets import QPushButton
     assert not [b for b in panel.findChildren(QPushButton) if b.text() == "+ Add Beat"]
     ed.close()
@@ -202,7 +202,7 @@ def test_remove_asks_first(app, boxes):
     panel = pl.outline_panel
     boxes.answer = QMessageBox.StandardButton.Cancel
     panel.cards()[0].delete_btn.click()
-    assert boxes.asked[-1][0] == "Delete beat?" and "Arrival" in boxes.asked[-1][1]
+    assert boxes.asked[-1][0] == "Delete event?" and "Arrival" in boxes.asked[-1][1]
     assert len(panel.beats()) == 2 and len(pl._event_widgets) == 2   # kept
     boxes.answer = QMessageBox.StandardButton.Yes
     panel.cards()[0].delete_btn.click()
@@ -239,12 +239,12 @@ def test_select_and_the_arc_drawing_selects_a_card(app):
     ed.close()
 
 
-def test_the_checklist_and_source_views(app):
+def test_the_events_as_cards_and_as_text(app):
     ed = _editor(app)
     panel = ed.planner_widget.outline_panel
-    assert panel.mode_btn.text() == "📝 Source"
+    assert panel.mode_btn.text() == "Edit as text"
     panel.mode_btn.click()
-    assert panel.mode_btn.text() == "☑ Checklist" and panel._stack.currentIndex() == 1
+    assert panel.mode_btn.text() == "Back to the list" and panel._stack.currentIndex() == 1
     panel.editor.setPlainText(OUTLINE + "\n## [ ] Beat 3: Dive\n")
     panel.mode_btn.click()
     assert panel._stack.currentIndex() == 0
@@ -260,7 +260,7 @@ def test_what_the_planner_adds_itself_becomes_a_card(app):
     assert [t for _c, t in pl.outline_panel.beats()][-1] == "Beat 3: Dive"
     assert "Into the sea." in pl.outline_panel.get_outline_text()
     assert pl.outline_panel.cards()[2].stage_combo.currentData() == "climax"
-    # Auto-Order puts the cards in the arc's order; each beat keeps its text.
+    # Put in order puts the cards in the arc's order; each beat keeps its text.
     pl._event_widgets[0].arc_slider.setValue(95)
     pl._reorder_events_by_arc()
     assert [t for _c, t in pl.outline_panel.beats()] == [
@@ -276,14 +276,16 @@ def test_the_companion_marking_a_beat_done_ticks_its_card(app):
     ed.close()
 
 
-def test_the_planners_conversation_is_called_ask_about_the_plan(app):
+def test_the_planners_conversation_is_called_ask_about_this_plan(app):
     from src.ui.chapter_planner_widget import ChapterPlannerWidget
     pl = ChapterPlannerWidget()
-    assert pl.ai_toggle_btn.text() == "🤖 Ask about the plan ▶"
+    assert pl.ai_toggle_btn.text() == "▸  Ask about this plan"
     assert not pl.clear_chat_btn.isVisibleTo(pl)                       # folded with it
+    pl.ai_toggle_btn.click()
+    assert pl.ai_toggle_btn.text() == "▾  Ask about this plan"
+    assert pl.clear_chat_btn.isVisibleTo(pl) and pl._ai_expanded
     pl._toggle_ai_panel()
-    assert pl.ai_toggle_btn.text() == "🤖 Ask about the plan ▼"
-    assert pl.clear_chat_btn.isVisibleTo(pl)
+    assert not pl.chat_input.isVisibleTo(pl) and not pl._ai_expanded
     pl.deleteLater()
 
 
@@ -559,3 +561,185 @@ def test_a_beat_saved_with_its_number_and_stage_in_the_text_still_has_its_slider
         assert cards[2].arc_slider.value() == 80
     finally:
         ed.close()
+
+
+# ── LF.4: what the list says while there is nothing in it ──────────────
+
+LONGER = "Mara walked the pier and counted the boats twice before the tide turned. " * 4
+
+
+@pytest.fixture
+def empty_editor(app, monkeypatch):
+    """A chapter's editor with no events; ``make(text, model, project)``."""
+    from src.models import project_kind as pk
+    from src.models.project import Chapter, WriterProject
+    from src.ui import planner_empty
+    from src.ui.manuscript_editor import ChapterEditor
+    made, before = [], pk.current()
+
+    def make(text=LONGER, model=False, kind=None):
+        monkeypatch.setattr(planner_empty, "model_set", lambda _planner: model)
+        project = WriterProject(name="t")
+        if kind:
+            pk.set_kind(project, kind)
+            pk.set_current(project)
+        ed = ChapterEditor(Chapter(id="c1", number=1, title="The Pier", content=text), project=project)
+        made.append(ed)
+        ed.resize(1024, 600)
+        ed.show()
+        ed._show_right_panel(ed.planner_widget)
+        app.processEvents()
+        return ed
+    yield make
+    pk.set_current(before)
+    for ed in made:
+        ed.close()
+        ed.deleteLater()
+
+
+def _said(planner):
+    """The words, and the second line ("" when not shown)."""
+    import re
+    from src.ui import planner_empty
+    empty = planner_empty.shown(planner)
+    other = empty.other.text() if empty.other.isVisibleTo(planner) else ""
+    return empty.what.text(), re.sub("<[^>]+>", "", other)
+
+
+def test_the_empty_list_says_what_to_do_and_the_button_under_it_adds_an_event(app, empty_editor):
+    from src.ui import kind_words, planner_empty
+    from PyQt6.QtWidgets import QPushButton
+    ed = empty_editor(model=True)
+    pl = ed.planner_widget
+    panel = pl.outline_panel
+    assert pl.events_line.text() == "What happens in this chapter, in order."
+    what, other = _said(pl)
+    assert what == "No events yet. Add one, and tick it off when you have written it."
+    assert other == "Or press Outline from the text: it makes the list from what you have written."
+    for words in (what, other, panel.editor.placeholderText(), panel._PLACEHOLDER_NO_CHAPTER):
+        assert "Chat" not in words and "Writer mode" not in words and "Output" not in words
+    assert [b.text() for b in kind_words.kids(pl, QPushButton)          # there once (LF.7)
+            if b.isVisible() and planner_empty.ADD in b.text()] == [planner_empty.ADD]
+    pl.add_event_btn.click()
+    app.processEvents()
+    assert len(panel.beats()) == 1 and planner_empty.shown(pl) is None
+    card = panel.cards()[0]
+    assert panel.selected_beat_index() == 0 and not card.title_input.isReadOnly()
+    card.title_input.setText("Arrival")
+    panel._autosave_timer.stop()
+    panel._emit_outline_changed()
+    assert [r[1] for r in _rows(pl)] == ["Arrival"]
+    assert pl.add_event_btn.isVisible()
+
+
+def test_the_words_come_back_when_the_last_event_goes(app, empty_editor, boxes):
+    from src.ui import planner_empty
+    pl = empty_editor().planner_widget
+    pl.add_event_btn.click()
+    pl.outline_panel.cards()[0].delete_btn.click()
+    assert planner_empty.shown(pl) is not None and pl.add_event_btn.isVisible()
+    pl.outline_panel.mode_btn.click()                       # as text
+    assert planner_empty.shown(pl) is None and pl.add_event_btn.isVisible()
+
+
+def test_the_second_line_presses_outline_from_the_text(app, empty_editor, monkeypatch):
+    from src.ui import planner_empty
+    pl = empty_editor(model=True).planner_widget
+    asked = []
+    monkeypatch.setattr(pl, "_run_ai_job", lambda job, callback: asked.append(callback))
+    empty = planner_empty.shown(pl)
+    assert "<a href" in empty.other.text()
+    empty.other.linkActivated.emit("press")
+    assert len(asked) == 1
+    asked[0]("1. [rising] Arrival\n  Mara counts the boats.")
+    assert [r[1] for r in _rows(pl)] == ["Arrival"]
+
+
+def test_with_no_model_the_text_can_still_be_outlined_and_a_suggestion_says_it_needs_one(
+        app, empty_editor):
+    from src.ui import planner_empty
+    pl = empty_editor(model=False).planner_widget
+    assert _said(pl)[1].startswith("Or press Outline from the text")    # LF.7: the text's own parts
+    assert "<a href" in planner_empty.shown(pl).other.text()
+    pl = empty_editor(text="Mara walked the pier.", model=False).planner_widget
+    assert _said(pl)[1] == ("“Suggest an outline” proposes events. It needs a model: "
+                            "choose one in Settings.")
+    assert "<a href" not in planner_empty.shown(pl).other.text()
+
+
+def test_the_outlining_button_and_the_line_change_once_there_are_enough_words(app, empty_editor, monkeypatch):
+    from src.ui import chapter_planner_widget as cpw, planner_empty
+    ed = empty_editor(text="Mara walked the pier.", model=True)
+    pl = ed.planner_widget
+    assert _said(pl)[1].startswith("Or press Suggest an outline")
+    told = []
+    monkeypatch.setattr(cpw.notify, "empty", lambda *a, **k: told.append(a[1]))
+    monkeypatch.setattr(pl, "_run_ai_job", lambda *a: None)
+    ed.editor.setPlainText("word " * (planner_empty.ENOUGH - 1))
+    assert not planner_empty.has_words(pl)
+    pl.outline_from_text_btn.click()
+    assert told == ["Not enough text"]                      # what it says itself
+    ed.editor.setPlainText("word " * planner_empty.ENOUGH)
+    watch = pl._empty_watch
+    assert watch.timer.isActive()
+    watch.timer.stop()
+    watch.timer.timeout.emit()
+    assert _said(pl)[1].startswith("Or press Outline from the text")
+    assert pl.outline_from_text_btn.isVisible() and not pl.generate_events_btn.isVisible()
+    pl.outline_from_text_btn.click()
+    assert told == ["Not enough text"]
+
+
+def test_the_line_is_looked_at_again_when_the_window_is_come_back_to(app, empty_editor, monkeypatch):
+    from PyQt6.QtCore import QCoreApplication, QEvent
+    from src.ui import planner_empty
+    pl = empty_editor(text="", model=False).planner_widget
+    monkeypatch.setattr(planner_empty, "model_set", lambda _planner: True)     # chosen in Settings
+    QCoreApplication.sendEvent(planner_empty.shown(pl), QEvent(QEvent.Type.WindowActivate))
+    assert _said(pl)[1].startswith("Or press Suggest an outline")
+
+
+def test_a_podcasts_empty_list_says_episode(app, empty_editor):
+    pl = empty_editor(kind="podcast").planner_widget
+    assert pl.events_line.text() == "What happens in this episode, in order."
+    assert "episode" in pl.outline_panel.editor.placeholderText()
+
+
+def test_a_model_is_looked_for_the_way_the_planner_asks(monkeypatch):
+    from types import SimpleNamespace as NS
+    from src.ai import adapter, task_model
+    from src.config import ai_config
+    from src.ui import planner_empty
+
+    class Host:
+        _llm_client = None
+
+        def ask(self, prompt, name):
+            raise AssertionError("no model is asked")
+    host, settings = Host(), {}
+    planner = NS(_ai_handler=host.ask)
+    monkeypatch.setattr(adapter, "ai_off", lambda: False)
+    monkeypatch.setattr(task_model, "is_set", lambda task: False)
+    monkeypatch.setattr(ai_config, "get_ai_config", lambda: NS(get_settings=lambda: settings))
+    assert planner_empty.model_set(planner) is False
+    settings.update(local_model_id="made/up")               # named, but local models are off
+    assert planner_empty.model_set(planner) is False
+    settings.update(enable_local_models=True)
+    assert planner_empty.model_set(planner) is True
+    settings.clear()
+    host._llm_client = object()                             # an online model's key
+    assert planner_empty.model_set(planner) is True
+    host._llm_client = None
+    monkeypatch.setattr(task_model, "is_set", lambda task: task == "plot")
+    assert planner_empty.model_set(planner) is True
+    monkeypatch.setattr(adapter, "ai_off", lambda: True)
+    assert planner_empty.model_set(planner) is False
+
+
+@pytest.mark.parametrize("name", ["LIGHT", "NOCTURNE"])
+def test_the_empty_lists_words_can_be_read_in_both_themes(name):
+    from src.ui import planner_empty, theme
+    table = getattr(theme, name)
+    for tone in (planner_empty.WORDS, planner_empty.SECOND, planner_empty.LINK):
+        assert theme.contrast(table[tone], table["paper"]) >= 4.5, tone
+    assert theme.contrast("#ffffff", table[planner_empty.FILL]) >= 4.5         # the button's own words

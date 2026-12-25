@@ -670,7 +670,7 @@ heart pounding.
 Speaker 3 (Marcus): "I've been waiting for you."
 ```
 
-**Output Location**: `~/.writer_platform/tts_output/{chapter_name}_tts.txt`
+**Output Location**: asked each time; the last folder used (Documents the first time) and the chapter's title are offered
 
 ### VibeVoice Multi-Speaker Synthesis
 

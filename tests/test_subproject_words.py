@@ -33,7 +33,7 @@ KIND_WORDS = re.compile(r"\b(novellas?|seasons?|series)\b", re.IGNORECASE)
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _copy(tmp_path, name):

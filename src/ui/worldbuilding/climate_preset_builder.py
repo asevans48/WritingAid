@@ -78,7 +78,7 @@ class ClimatePresetEditor(QDialog):
         zones_layout = QVBoxLayout()
 
         zones_help = QLabel("Climate zones for this preset (one per line):")
-        zones_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        zones_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         zones_layout.addWidget(zones_help)
 
         self.zones_edit = QTextEdit()
@@ -113,7 +113,7 @@ class ClimatePresetEditor(QDialog):
         seasons_layout = QVBoxLayout()
 
         seasons_help = QLabel("Seasons for this climate (one per line):")
-        seasons_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        seasons_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         seasons_layout.addWidget(seasons_help)
 
         self.seasons_edit = QTextEdit()
@@ -141,7 +141,7 @@ class ClimatePresetEditor(QDialog):
         extreme_layout = QVBoxLayout()
 
         extreme_help = QLabel("Extreme weather events (one per line):")
-        extreme_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        extreme_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         extreme_layout.addWidget(extreme_help)
 
         self.extreme_edit = QTextEdit()
@@ -265,7 +265,7 @@ class ClimatePresetBuilderWidget(QWidget):
         header.addStretch()
 
         subtitle = QLabel("Reusable climate templates for planets")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header.addWidget(subtitle)
 
         layout.addLayout(header)
@@ -276,7 +276,7 @@ class ClimatePresetBuilderWidget(QWidget):
             "Define temperature ranges, seasons, weather patterns, and more."
         )
         help_text.setWordWrap(True)
-        help_text.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_text.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_text)
 
         # Toolbar

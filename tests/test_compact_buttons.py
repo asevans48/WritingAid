@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def styled_app():
     from PyQt6.QtWidgets import QApplication
     from src.ui.styles import get_modern_style
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     before = app.styleSheet()
     app.setStyleSheet(get_modern_style())
     yield app

@@ -110,7 +110,7 @@ def _line(text: str, where: str = "", quote: str = "") -> str:
         tail.append(_e(where))
     if quote:
         tail.append(f"“{_e(quote[:120])}”")
-    rest = f" <span style='color:{PALETTE['ink_faint']}'>· {' · '.join(tail)}</span>" \
+    rest = f" <span style='color:{PALETTE['ink_soft']}'>· {' · '.join(tail)}</span>" \
         if tail else ""
     return f"<li>{_e(text)}{rest}</li>"
 
@@ -121,12 +121,12 @@ def html_for(project: Any, scope: Optional[str], carry: Any, head: str) -> str:
     names = ", ".join(book_order.label(project, s) for s in carry.books)
     count = series_carry.summary(carry)
     out = [f"<a href='{LINK}'>{_e(head)} ▾</a>"
-           + (f" <span style='color:{PALETTE['ink_faint']}'>— {_e(count)}</span>"
+           + (f" <span style='color:{PALETTE['ink_soft']}'>— {_e(count)}</span>"
               if count else ""),
-           f"<div style='color:{PALETTE['ink_faint']}'>From {_e(names)}, as their style "
+           f"<div style='color:{PALETTE['ink_soft']}'>From {_e(names)}, as their style "
            "sheets, the plot and story memory recorded it (no model).</div>"]
     if carry.empty:
-        out.append(f"<div style='color:{PALETTE['ink_faint']}'>Nothing recorded yet: the "
+        out.append(f"<div style='color:{PALETTE['ink_soft']}'>Nothing recorded yet: the "
                    "style sheet fills in as the Critique reads each chapter with a model, "
                    "and story memory as you settle things.</div>")
         return "".join(out)

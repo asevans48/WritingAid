@@ -169,7 +169,7 @@ def plot_tick(dialog: Any, form: Any) -> Any:
             note = QLabel(cw.SHARED_PLOT.format(name=tlu.name_of(project, pending["shared"])))
             note.setWordWrap(True)
             from src.ui.ui_kit import PALETTE
-            note.setStyleSheet(f"color: {PALETTE['ink_faint']};")
+            note.setStyleSheet(f"color: {PALETTE['ink_soft']};")
             col.addWidget(note)
     else:
         tick.setChecked(state.before)

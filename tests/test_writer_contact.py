@@ -171,7 +171,7 @@ def test_pen_name_is_the_project_s_byline_and_survives_save_and_load(tmp_path):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_publishing_tab_form_stores_as_typed(app):

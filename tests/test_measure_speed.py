@@ -301,7 +301,7 @@ def test_the_kept_baseline_has_every_sample_target_and_collect():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture

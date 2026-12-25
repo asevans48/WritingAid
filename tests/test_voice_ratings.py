@@ -70,7 +70,7 @@ def rows_of(db):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── What the writer sees ─────────────────────────────────────────────

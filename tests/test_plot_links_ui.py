@@ -26,7 +26,7 @@ from src.models.project import PlotEvent, StoryPromise, Subplot, SubplotNote, Wr
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture(autouse=True)

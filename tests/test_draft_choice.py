@@ -107,7 +107,7 @@ def test_a_new_draft_is_its_own_draft_and_the_old_one_stays(tmp_path):
     _take_length_and_write(host)
     assert not any("already holds" in s for s in host.said)     # not asked twice
     assert len(_beat_prompts(w)) == 4 and PARAS[0] not in ch.content
-    assert len(ch.revisions) == 2                                # 📄 Chapter ▾ ▸ View drafts…
+    assert len(ch.revisions) == 2                                # 📄 Chapter ▾ ▸ Earlier versions…
     old, new = ch.revisions
     assert old.content == OLD and ch.active_revision_number == new.revision_number
 
@@ -456,7 +456,7 @@ class _Window:
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -465,7 +465,7 @@ def no_languagetool(monkeypatch):
     monkeypatch.setattr(pf.LanguageToolEngine, "ensure_started", lambda self: False)
 
 
-def test_the_button_is_next_to_analyze_with_its_words(app, no_languagetool):
+def test_the_button_is_first_in_draft_with_its_words(app, no_languagetool):
     from src.models.project import Chapter, WriterProject
     from src.ui import write_ribbon as wr
     from src.ui.manuscript_editor import ChapterEditor
@@ -475,8 +475,10 @@ def test_the_button_is_next_to_analyze_with_its_words(app, no_languagetool):
         btn = ce.write_draft_btn
         assert btn.text() == dch.BUTTON and not btn.text().startswith(" ")
         assert btn.toolTip().startswith("Write a draft")
-        row = ce.write_ribbon.rows[wr.REVIEW]
-        assert row.indexOf(btn) == row.indexOf(ce.analyze_btn) + 1  # right after Analyze ▾
+        assert ce.write_ribbon.rows[wr.DRAFT].indexOf(btn) == 0         # LF.6: Draft ▾'s first
+        line = ce.write_ribbon.line
+        line.fill(wr.DRAFT)
+        assert line.menus[wr.DRAFT].actions()[0].text() == dch.BUTTON == "✍ Write a draft…"
     finally:
         ce.close()
         ce.deleteLater()

@@ -197,7 +197,7 @@ class PreviewDialog(QDialog):
             none = QLabel("No speaker labels in this file: its words come in without labels. "
                           "Label speakers afterwards with 🎬 Cue or speaker ▸ Speaker.")
             none.setWordWrap(True)
-            none.setStyleSheet(text_style("ink_faint"))
+            none.setStyleSheet(text_style("ink_soft"))
             lay.addWidget(none)
         grid = QGridLayout()
         grid.setHorizontalSpacing(GAP * 2)
@@ -207,7 +207,7 @@ class PreviewDialog(QDialog):
             grid.addWidget(name, i, 0)
             said = QLabel(f"{turns} turn{'s' if turns != 1 else ''}, {words:,} word"
                           f"{'s' if words != 1 else ''}")
-            said.setStyleSheet(text_style("ink_faint"))
+            said.setStyleSheet(text_style("ink_soft"))
             grid.addWidget(said, i, 1)
             grid.addWidget(self._speaker_combo(key, label), i, 2)
         grid.setColumnStretch(2, 1)
@@ -225,7 +225,7 @@ class PreviewDialog(QDialog):
                               "minutes, or none")
         times.addWidget(self.every, 1)
         self.no_times = QLabel("No times in this file.")
-        self.no_times.setStyleSheet(text_style("ink_faint"))
+        self.no_times.setStyleSheet(text_style("ink_soft"))
         times.addWidget(self.no_times)
         has = transcript.has_times
         self.every.setVisible(has)
@@ -485,7 +485,7 @@ def start(tree: Any, scope: Optional[str], path: str = "") -> Optional[Any]:
     tree.announce(
         f"Made {_word(project, scope)} {ch.number} “{title}” from the transcript: {words:,} "
         f"words, {length}, marked Recorded. The checks for the ear are off for it to start "
-        "(✓ Checks ▾ ▸ Style checks turns them on). Ctrl+Z in Write empties it again."
+        "(Checks ▾ ▸ Style checks turns them on). Ctrl+Z in Write empties it again."
         + (f" Added to {_word(project, scope, 'characters', capital=True)}: "
            + ", ".join(c.name for c in added) + "." if added else ""),
         undo=False)

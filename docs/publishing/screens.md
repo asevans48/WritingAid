@@ -66,7 +66,7 @@ a difference of one or two as noise, not as a change.
 |---|---|---|---|---|
 | Write (chapter editor, panel closed) | **24** | **29** (✓ Checks ▾, 🔍 Analyze ▾, 📄 Draft ▾, 🗣 Read Aloud ▾) | 0 | manuscript bar (main + one per novella) |
 | Write side panel | — | — | — | **4**: Planner, Style, Feedback, Companion (since D.6: **3**, the Style tab retired) |
-| · Planner | 8 | 0 | 2 | 5: Events, Description, Todo List, Notes, Subplots |
+| · Planner | 5 (8 before LF.7) | 0 (its More ▾, 4, is filled as it opens) | 2 | 5: Events, About, To do, Notes, Subplots |
 | · Style (retired in D.6) | 15 (now 0) | 0 | 0 | 0 |
 | · Feedback | 3 | 0 | 0 | 0 |
 | · Companion | 18 | 0 | **7** | 0 |
@@ -158,7 +158,7 @@ The right-click menu itself has 12 to 22 items.
 | 13 | **Review** menu | menu bar | critique of the chapter, main manuscript, each novella, continuity across novellas | runs the Critique; opens Consistency; opens the Critique tab |
 | 14 | **Consistency** (`ConsistencyDialog`) | Checks menu, Analyze menu, Style tab, Review menu (four ways in) | names, spellings, hyphenation, capitals, numbers and punctuation that vary across the manuscript or project | pick the form to keep, Change all, jump to each occurrence |
 | 15 | **Feedback** tab (`FeedbackWidget`) | side panel | the writer's own notes from beta readers, editors and workshops, per chapter | add, edit, delete entries; Analyze (needs a model) |
-| 16 | **Planner** "Check vs Chapter" | side panel, Planner | whether the chapter follows its planned events | — |
+| 16 | **Planner** "Compare with the chapter" (was "Check vs Chapter") | side panel, Planner ▸ Events ▸ More ▾ | whether the chapter follows its planned events | — |
 | 17 | **Attributions** tab | top-level tab | every annotation (note, attribution, recommendation) across all chapters | filter, jump to the chapter |
 | 18 | **📋 annotations list** | Write toolbar | this chapter's annotations | view, jump |
 | 19 | **AI Assistant** | sidebar | anything the writer asks, including critique suggestions sent from the Critique tab | conversation |

@@ -22,7 +22,7 @@ LABELS = ["🔑  API Keys", "⚙️  Model Settings", "🤗  Local Models", "�
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _page(name, extra=None):

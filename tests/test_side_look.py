@@ -35,7 +35,7 @@ def test_light_keeps_every_old_value():
 
 def test_light_side_look_does_nothing():
     from PyQt6.QtWidgets import QApplication, QLabel, QTabBar
-    app = QApplication.instance() or QApplication([])          # kept: a dropped app aborts
+    app = QApplication.instance()
     assert app is not None
     from src.ui import side_look
     bar, label = QTabBar(), QLabel("x")
@@ -52,11 +52,12 @@ def test_the_diffs_are_as_they_were_without_styles():
     assert diff_html("a cold night", "a warm night") == (
         "a <span style='color:#b91c1c;text-decoration:line-through'>cold</span>"
         "<span style='color:#15803d;font-weight:600'>warm</span> night")
-    from src.ui.styles import T
-    from src.ui.ui_kit import PALETTE
+    from src.ui import seen, theme
+    out, new = (seen.read(n, "card", "surface_muted") for n in ("error-words", "success"))   # LF.8b
+    assert min(theme.contrast(c, s) for c in (out, new) for s in ("#ffffff", "#f3f4f6")) >= 4.5
     assert before_after("a cold night", "a warm night") == (
-        f"a <span style='color:{T['error-words']}; text-decoration:line-through'>cold</span> "
-        f"<span style='color:{PALETTE['success']}; font-weight:bold'>warm</span> night")
+        f"a <span style='color:{out}; text-decoration:line-through'>cold</span> "
+        f"<span style='color:{new}; font-weight:bold'>warm</span> night")
 
 
 def test_nocturne_diffs_sit_on_the_washes():
@@ -80,17 +81,19 @@ def test_nocturne_companion_row_is_segmented_and_keeps_its_three_views():
 import json
 from PyQt6.QtWidgets import QApplication, QTabBar
 app = QApplication([])
-from src.ui import side_look
+from src.ui import fonts, side_look
 from src.ui.companion_views import NAMES
 bar = QTabBar()
 for n in NAMES:
     bar.addTab(n)
 side_look.segment_bar(bar)
 print(json.dumps([bar.count(), [bar.tabText(i) for i in range(bar.count())], bar.expanding(),
-                  "QTabBar::tab:selected" in bar.styleSheet()]))
+                  "QTabBar::tab:selected" in bar.styleSheet(),
+                  bar.styleSheet().count(f"font-size: {fonts.px('inner-tab')}px")]))
 """)
-    count, names, expanding, styled = got
-    assert count == 3 and names == ["This chapter", "Whole book", "Results"]
+    count, names, expanding, styled, sizes = got
+    assert sizes == 2                     # LF.13: the bar measures a name at the size it is drawn
+    assert count == 3 and names == ["This chapter", "Whole book", "Reports"]
     assert expanding and styled
 
 

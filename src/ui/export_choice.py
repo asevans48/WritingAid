@@ -205,7 +205,7 @@ class ExportChoice(QWidget):
                                    "type your own word. Remembered for each manuscript.")
         self.hint = QLabel("")
         self.hint.setWordWrap(True)
-        self.hint.setStyleSheet(f"color: {PALETTE['ink_faint']};")
+        self.hint.setStyleSheet(f"color: {PALETTE['ink_soft']};")
         form.addRow("Call it", self.call_combo)
         form.addRow("", self.hint)
         self._call_label = form.labelForField(self.call_combo)

@@ -37,6 +37,7 @@ from src.video_studio.models import (
     SlideDeckProject, SlideGroup, SlidePage,
 )
 from src.ui.ui_kit import PALETTE, stay_plain  # one look (D.8)
+from src.ui.seen import word_ink
 
 
 class SlidePreviewWindow(QDialog):
@@ -153,7 +154,7 @@ class SlidePreviewWindow(QDialog):
         self._image_label.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
         self._image_label.setStyleSheet(
-            f"background: {PALETTE['console_bg']}; color: {PALETTE['ink_disabled']}; "
+            f"background: {PALETTE['console_bg']}; color: {word_ink('ink_disabled')}; "
             f"border: 1px solid {PALETTE['ink']};")
         self._image_label.setSizePolicy(
             QSizePolicy.Policy.Expanding,
@@ -192,7 +193,7 @@ class SlidePreviewWindow(QDialog):
         transport.addStretch()
         self._position_label = QLabel("")
         self._position_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         transport.addWidget(self._position_label)
         outer.addLayout(transport)
 

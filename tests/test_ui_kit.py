@@ -12,7 +12,7 @@ QWIDGETSIZE_MAX = (1 << 24) - 1
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -274,3 +274,33 @@ def test_colour_for_falls_back_quietly(kit):
     assert kit.colour_for("proof") == kit.STAGE_COLOURS["proof"]
     assert kit.colour_for("success") == kit.PALETTE["success"]
     assert kit.colour_for("no such kind").startswith("#")
+
+
+def test_an_open_section_is_as_tall_as_its_words_are_where_it_is_narrow(app):
+    """LF.10: a section's ceiling was its height at the width its words would like. In the
+    panel at 300 px they wrap onto more lines, and what was over came off the heading: 10 px
+    of "Where you left off" in Nocturne, with empty room under it."""
+    from PyQt6.QtWidgets import QLabel, QVBoxLayout, QWidget
+    from src.ui.ui_kit import CollapsibleSection
+    page = QWidget()
+    column = QVBoxLayout(page)
+    section = CollapsibleSection("Where you left off", "left_off")
+    labels = [QLabel("The boats knocked together in the slow grey rain. " * n) for n in (1, 3, 2)]
+    for label in labels:
+        label.setWordWrap(True)
+        section.body_layout.addWidget(label)
+    column.addWidget(section)
+    column.addStretch()
+    for width in (900, 200, 300, 900):
+        page.resize(width, 1200)
+        page.show()
+        for _ in range(3):
+            app.processEvents()
+        assert section.header.height() == section.header.sizeHint().height(), width
+        for label in labels:
+            assert label.height() >= label.heightForWidth(label.width()), width
+    section.set_open(False)
+    for _ in range(3):
+        app.processEvents()
+    assert section.height() < section.header.sizeHint().height() + 10        # shut: its heading alone
+    page.close()

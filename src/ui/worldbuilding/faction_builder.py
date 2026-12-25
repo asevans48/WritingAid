@@ -19,6 +19,7 @@ from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import CHART_COLOURS, PALETTE, FlowLayout, main_button  # D.8; U.3b
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class FactionRelationshipGraph(QWidget):
@@ -172,11 +173,11 @@ class FactionRelationshipGraphDialog(QDialog):
         legend_layout.addWidget(QLabel("Legend:"))
 
         ally_label = QLabel("━ Allies")
-        ally_label.setStyleSheet(f"color: {PALETTE['success']}; font-weight: bold;")
+        ally_label.setStyleSheet(f"color: {word_ink('success')}; font-weight: bold;")
         legend_layout.addWidget(ally_label)
 
         enemy_label = QLabel("- - Enemies")
-        enemy_label.setStyleSheet(f"color: {T['error-words']}; font-weight: bold;")
+        enemy_label.setStyleSheet(f"color: {word_ink('error-words')}; font-weight: bold;")
         legend_layout.addWidget(enemy_label)
 
         legend_layout.addStretch()
@@ -315,7 +316,7 @@ class FactionEditor(QDialog):
         territory_layout = QVBoxLayout(territory_group)
 
         territory_help = QLabel("Planets and locations controlled by this faction")
-        territory_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        territory_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         territory_layout.addWidget(territory_help)
 
         self.territory_list = QListWidget()
@@ -340,7 +341,7 @@ class FactionEditor(QDialog):
         resources_layout = QVBoxLayout(resources_group)
 
         resources_help = QLabel("Resource name and quantity")
-        resources_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        resources_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         resources_layout.addWidget(resources_help)
 
         self.resources_list = QListWidget()
@@ -377,7 +378,7 @@ class FactionEditor(QDialog):
         allies_layout = QVBoxLayout(allies_group)
 
         allies_help = QLabel("Select allied factions from the dropdown")
-        allies_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        allies_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         allies_layout.addWidget(allies_help)
 
         self.allies_list = QListWidget()
@@ -402,7 +403,7 @@ class FactionEditor(QDialog):
         enemies_layout = QVBoxLayout(enemies_group)
 
         enemies_help = QLabel("Select enemy factions from the dropdown")
-        enemies_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        enemies_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         enemies_layout.addWidget(enemies_help)
 
         self.enemies_list = QListWidget()
@@ -458,7 +459,7 @@ class FactionEditor(QDialog):
             "• Planets (Territory)\n"
             "• Mythology (Beliefs & Legends)"
         )
-        connections_info.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 8px;")
+        connections_info.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; padding: 8px;")
         connections_layout.addWidget(connections_info)
 
         layout.addRow(connections_group)
@@ -695,7 +696,7 @@ class FactionBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Central hub - factions connect to all other worldbuilding elements")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)
@@ -759,7 +760,7 @@ class FactionBuilderWidget(QWidget):
                 margin: 2px;
             }}
             QListWidget::item:selected {{
-                background-color: {PALETTE['primary']};
+                background-color: {word_ink('primary', 'on-primary')};
                 color: {_tc('on-primary')};
             }}
         """)

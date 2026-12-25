@@ -91,7 +91,7 @@ HEX = re.compile(r"#[0-9a-fA-F]{6}\b|['\":\s]#[0-9a-fA-F]{3}\b")
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.mark.parametrize("name", CLEANED)
@@ -161,14 +161,14 @@ def test_a_project_from_before_the_piece_shows_and_saves_unchanged(app, old_proj
 
 def test_the_companion_has_one_coloured_button(app):
     """The side panel draws every button plain; the Companion's main action
-    (Find the next fixes) keeps its own primary style."""
+    (Get feedback on this chapter) keeps its own primary style."""
     from src.ui.companion_panel import CompanionPanel
-    from src.ui.ui_kit import PRIMARY_BUTTON
+    from src.ui.ui_kit import MAIN_BUTTON
     panel = CompanionPanel()
     coloured = [b.text() for b in panel.findChildren(type(panel.queue.find_btn))
-                if b.styleSheet() == PRIMARY_BUTTON]
-    assert "🎯 Find the next fixes" in coloured
-    assert all(t in ("🎯 Find the next fixes", "✓ Accept") for t in coloured), coloured
+                if b.styleSheet() == MAIN_BUTTON]
+    assert "Get feedback on this chapter" in coloured
+    assert all(t in ("Get feedback on this chapter", "✓ Accept") for t in coloured), coloured
 
 
 def _coloured(widget):

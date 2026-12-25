@@ -44,6 +44,7 @@ from src.ui import fonts
 from src.ui.model_controls import ONLINE, LauncherControls, WriteControls, _deleted
 from src.ui.styles import T
 from src.ui.kind_words import kids
+from src.ui.seen import word_ink
 
 MAIN = ("Main", "violet_ink")
 
@@ -53,7 +54,7 @@ MAIN = ("Main", "violet_ink")
 def _label(text: str, role: str, colour: str, wrap: bool = False) -> QLabel:
     label = QLabel(text)
     label.setWordWrap(wrap)
-    fonts.give(label, role, f"color: {T[colour]}; background: transparent;")
+    fonts.give(label, role, f"color: {word_ink(colour)}; background: transparent;")
     return label
 
 
@@ -84,7 +85,7 @@ class Fold(QWidget):
         self.button.setCheckable(True)
         self.button.setFlat(True)
         self.button.setToolTip(f"{words}: every setting these pages had before, all kept.")
-        self.button.setStyleSheet(f"QPushButton {{ text-align: left; color: {T['text-soft']};"
+        self.button.setStyleSheet(f"QPushButton {{ text-align: left; color: {T['ink_soft']};"
                                   " border: none; padding: 4px 0; }")
         self.button.toggled.connect(self.open)
         lay.addWidget(self.button)
@@ -122,7 +123,7 @@ class Card(QFrame):
         mark.setObjectName("modelMark")
         mark.setFixedSize(34, 34)
         mark.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        mark.setStyleSheet(f"QLabel#modelMark {{ background: {T['card']}; color: {T['primary']};"
+        mark.setStyleSheet(f"QLabel#modelMark {{ background: {T['card']}; color: {word_ink('primary')};"
                            f" border: 1px solid {T['border']}; border-radius: {T['radius-md']}px; }}")
         row.addWidget(mark, 0, Qt.AlignmentFlag.AlignTop)
         words = QVBoxLayout()
@@ -145,7 +146,7 @@ class Card(QFrame):
             self.chips.append(c)
         top.addStretch(1)
         words.addLayout(top)
-        self.line = _label(entry.get("line", ""), "hint", "text-soft", wrap=True)
+        self.line = _label(entry.get("line", ""), "hint", "ink_soft", wrap=True)
         words.addWidget(self.line)
         row.addLayout(words, 1)
         self.button = button
@@ -203,7 +204,7 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
                          and m.url.rstrip("/") == url.rstrip("/")), "")
         servers.append({"kind": "server", "id": f"server:{url}",
                         "name": saved_as or model or "Your model server",
-                        "chips": [("Server", "text-soft")], "tip": url,
+                        "chips": [("Server", "ink_soft")], "tip": url,
                         "line": f"Your model server at {_host(url)} · OpenAI-compatible",
                         "main": kind == "server"})
     for m, on_disk in _rows(controls.host):
@@ -213,7 +214,7 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
             uses = _uses(m)
             servers.append({"kind": "saved", "id": m.model_id, "model": m, "own": True,
                             "name": m.display_name, "tip": f"{m.model} at {_host(m.url)}",
-                            "chips": [("Server", "text-soft"), ("Added", "text-soft")],
+                            "chips": [("Server", "ink_soft"), ("Added", "ink_soft")],
                             "line": f"{m.model} at {_host(m.url)}" + (f" · {uses}" if uses else ""),
                             "main": False})
             continue
@@ -223,7 +224,7 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
         e = {"kind": "local", "id": m.model_id, "model": m, "here": on_disk, "own": own,
              "name": m.display_name, "tip": m.model_id,
              "chips": [("On this computer", "success-text") if on_disk
-                       else ("Not downloaded", "text-soft")] + ([("Added", "text-soft")]
+                       else ("Not downloaded", "ink_soft")] + ([("Added", "ink_soft")]
                                                                 if own else []),
              "line": " · ".join(b for b in (size, uses) if b),
              "main": kind == "local" and m.model_id == main_id}
@@ -237,7 +238,7 @@ def entries(controls: Any) -> List[Dict[str, Any]]:
         uses = (words.get("uses") or "").strip()
         online.append({"kind": "online", "id": key, "name": called, "given": given,
                        "tip": f"{model_name or name}: {name} ({maker}), online",
-                       "chips": [("Online", "text-soft")] + ([] if given else
+                       "chips": [("Online", "ink_soft")] + ([] if given else
                                                             [("Needs a key", "warning-text")]),
                        "line": f"{name}, from {maker}" + (f" · {uses}" if uses else ""),
                        "main": kind == "online" and main_id == key})
@@ -316,7 +317,7 @@ class ModelsPage:
         lay.addWidget(_label("Run the writing tools on this computer with no internet "
                              "needed, on a server of yours, or online. The main model is "
                              f"used unless {self.c.routing} gives a task its own.",
-                             "body", "text-soft", wrap=True))
+                             "body", "ink_soft", wrap=True))
         from src.ui.settings_look import readiness_card
         self.readiness = readiness_card()
         lay.addWidget(self.readiness)
@@ -353,7 +354,7 @@ class ModelsPage:
         kl.setSpacing(4)
         kl.addWidget(_label("Hugging Face key", "group-title", "text"))
         kl.addWidget(_label("For gated models (Llama, some Gemma). Get one at "
-                            "huggingface.co/settings/tokens.", "hint", "text-soft", wrap=True))
+                            "huggingface.co/settings/tokens.", "hint", "ink_soft", wrap=True))
         for w in self.c.hf_parts():
             kl.addWidget(w)
         lay.addWidget(key)
@@ -676,7 +677,7 @@ def _inner(page: QWidget) -> QWidget:
 
 def _fold_in(page: "ModelsPage", parts: List[Any]) -> None:
     for words, w in parts:
-        page.more.addWidget(_label(words, "eyebrow", "text-soft"))
+        page.more.addWidget(_label(words, "eyebrow", "ink_soft"))
         page.more.addWidget(w)
 
 

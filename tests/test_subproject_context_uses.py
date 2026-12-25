@@ -338,8 +338,6 @@ def test_a_note_resting_on_another_subproject_goes_with_the_continuity_notes(tmp
 def test_the_critique_tabs_worker_gives_its_reports_the_block(tmp_path, monkeypatch):
     """The call line in ``CritiqueWorker.run``: the block reaches a report's
     request, and a note resting on another subproject is moved."""
-    from PyQt6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
     from src.ai import task_llm
     from src.ai.chapter_analysis_agent import ReportType
     from src.ui import grader_widget as gw

@@ -30,6 +30,7 @@ from src.video_studio.models import ActionImage, SceneAction
 from src.video_studio.pending_removals import PendingRemovals
 from src.ui.ui_kit import PALETTE, confirm_delete, flow_row, short_label, wrap_details
 from src.ui.video_studio.conversation_panel import CreativeConversationPanel
+from src.ui.seen import word_ink
 
 
 class SceneActionDialog(QDialog):
@@ -274,12 +275,12 @@ class SceneActionDialog(QDialog):
         self._character_badges = QLabel("")
         self._character_badges.setWordWrap(True)
         self._character_badges.setStyleSheet(
-            f"color: {PALETTE['primary_dark']}; padding: 2px 0;")
+            f"color: {word_ink('accent-ink')}; padding: 2px 0;")
         badges_layout.addWidget(self._character_badges)
         self._location_badges = QLabel("")
         self._location_badges.setWordWrap(True)
         self._location_badges.setStyleSheet(
-            f"color: {PALETTE['success_ink']}; padding: 2px 0;")
+            f"color: {word_ink('success_ink')}; padding: 2px 0;")
         badges_layout.addWidget(self._location_badges)
         layout.addWidget(self._badges_box)
 
@@ -337,7 +338,7 @@ class SceneActionDialog(QDialog):
         self._image_preview.setMinimumHeight(260)
         self._image_preview.setStyleSheet(
             f"QLabel {{ border: 1px solid {PALETTE['border_strong']}; "
-            f"background: {PALETTE['surface_soft']}; color: {PALETTE['ink_faint']}; "
+            f"background: {PALETTE['surface_soft']}; color: {PALETTE['ink_soft']}; "
             "border-radius: 4px; padding: 8px; }")
         images_layout.addWidget(self._image_preview, stretch=1)
 
@@ -823,7 +824,7 @@ class SceneActionDialog(QDialog):
             char = chars_by_name.get(name.lower())
             if char is None:
                 result.append(
-                    f"<span style='color:{PALETTE['error_ink']}'>{name} "
+                    f"<span style='color:{word_ink('error_ink')}'>{name} "
                     f"(no entry — backend will use only the "
                     f"name)</span>")
                 continue
@@ -851,7 +852,7 @@ class SceneActionDialog(QDialog):
             place = places_by_name.get(name.lower())
             if place is None:
                 result.append(
-                    f"<span style='color:{PALETTE['error_ink']}'>{name} "
+                    f"<span style='color:{word_ink('error_ink')}'>{name} "
                     f"(no worldbuilding entry)</span>")
                 continue
             flags: List[str] = []

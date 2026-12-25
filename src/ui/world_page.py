@@ -38,6 +38,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.ui import theme
+from src.ui.seen import word_ink
 
 SPECS: Dict[str, Tuple[str, str]] = {          # builder class → (main list, edit method)
     "FactionBuilderWidget": ("faction_list", "_edit_faction"),
@@ -220,10 +221,10 @@ class CardDelegate(QStyledItemDelegate):
             painter.setBrush(QColor(theme.tint(_c("primary"), 0.18, "card")))
             painter.drawRoundedRect(chip, 3, 3)
             painter.setFont(mono)
-            painter.setPen(QColor(_c("primary-text")))
+            painter.setPen(QColor(word_ink("primary-text")))
             painter.drawText(chip, int(Qt.AlignmentFlag.AlignCenter), kind)
         painter.setFont(option.font)
-        painter.setPen(QColor(_c("text-soft")))
+        painter.setPen(QColor(_c("ink_soft")))
         desc = (getattr(e, "description", "") or "").replace("\n", " ")
         fm = option.fontMetrics
         painter.drawText(QRect(x, r.top() + 10 + nfm.height(), w, fm.height()),
@@ -239,7 +240,7 @@ class CardDelegate(QStyledItemDelegate):
                 bits.append(f"{len(rel[1])} enem{'ies' if len(rel[1]) != 1 else 'y'}")
             line = " · ".join(x for x in (line, ", ".join(bits)) if x)
         painter.setFont(mono)
-        painter.setPen(QColor(_c("text-faint") if not chosen else _c("text-soft")))
+        painter.setPen(QColor(word_ink("text-faint") if not chosen else _c("ink_soft")))
         painter.drawText(QRect(x, r.bottom() - mfm.height() - 6, w, mfm.height()),
                          int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
                          mfm.elidedText(line, Qt.TextElideMode.ElideRight, w))
@@ -264,7 +265,7 @@ class ElementDetail(QWidget):
         self.pic.setFixedSize(96, 96)
         self.pic.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.pic.setStyleSheet(f"background: {_c('field')}; border-radius: 8px;"
-                               f" color: {_c('text-soft')};")
+                               f" color: {_c('ink_soft')};")
         top.addWidget(self.pic, 0, Qt.AlignmentFlag.AlignTop)
         words = QVBoxLayout()
         self.kind = QLabel("")
@@ -318,7 +319,7 @@ class ElementDetail(QWidget):
         if not on:
             self.kind.setText("")
             self.name.setText("")
-            self.in_text.setText(f"<span style='color:{_c('text-soft')}'>Choose one in the "
+            self.in_text.setText(f"<span style='color:{_c('ink_soft')}'>Choose one in the "
                                  "list to see it here.</span>")
             self.facts.setText("")
             self.pic.setText("")
@@ -326,7 +327,7 @@ class ElementDetail(QWidget):
             self.big.setVisible(False)
             return
         kind = type_of(e)
-        self.kind.setText(f"<span style='color:{_c('primary-text')}'>{html.escape(kind)}</span>"
+        self.kind.setText(f"<span style='color:{word_ink('primary-text')}'>{html.escape(kind)}</span>"
                           if kind else "")
         self.name.setText(e.name or "")
         times, n_ch, first = named_in_text(e.name or "", self.chapters())
@@ -337,10 +338,10 @@ class ElementDetail(QWidget):
                 f"{'s' if times != 1 else ''} in {n_ch} chapter{'s' if n_ch != 1 else ''}</a>",
                 self))
         else:
-            self.in_text.setText(_say(f"<span style='color:{_c('text-soft')}'>Never named in "
+            self.in_text.setText(_say(f"<span style='color:{_c('ink_soft')}'>Never named in "
                                       "the manuscript</span>", self))
         cells = "".join(
-            f"<td style='padding:4px 18px 0 0'><span style='color:{_c('text-soft')};"
+            f"<td style='padding:4px 18px 0 0'><span style='color:{_c('ink_soft')};"
             f" font-size:10px'>{html.escape(k.upper())}</span><br>{html.escape(v)}</td>"
             for k, v in facts(e))
         self.facts.setText(f"<table><tr>{cells}</tr></table>" if cells else "")
@@ -361,7 +362,7 @@ class ElementDetail(QWidget):
         rels = relations(self.builder, e)
         colour = {"ally": "ok-words", "enemy": "error-words"}
         self.rel.setText(" · ".join(
-            f"<a href='{rid}' style='color:{_c(colour[w])}; text-decoration:none'>"
+            f"<a href='{rid}' style='color:{word_ink(colour[w])}; text-decoration:none'>"
             f"{html.escape(name)} ({w})</a>" for w, rid, name in rels))
         self.rel.setVisible(bool(rels))
 

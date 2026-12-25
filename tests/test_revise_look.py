@@ -65,7 +65,7 @@ def _run(code: str, theme: str = "nocturne", width: int = 1300):
 
 def test_light_revise_look_does_nothing():
     from PyQt6.QtWidgets import QApplication, QLabel, QTableWidget
-    app = QApplication.instance() or QApplication([])          # kept: a dropped app aborts
+    app = QApplication.instance()
     assert app is not None
     from src.ui import revise_look
     table = QTableWidget()

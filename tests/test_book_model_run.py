@@ -93,7 +93,7 @@ def test_the_estimate_reads_plainly():
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _wait(qapp, sc):

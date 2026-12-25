@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (
 )
 
 from src.video_studio.audio_edit import (
-    AudioEditResult, edit_audio, ffmpeg_available,
+    AudioEditResult, edit_audio, ffmpeg_available, put_in_place, seconds_of,
 )
 from src.video_studio.tts.base import probe_audio_duration_seconds
 from src.ui.ui_kit import PALETTE, flow_row, scroll_dialog, short_label
@@ -88,7 +88,7 @@ class AudioEditorDialog(QDialog):
         outer.setContentsMargins(10, 10, 10, 10)
         info = QLabel(
             f"<b>{self._source_path.name}</b><br>"
-            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_soft']};font-size:11px;'>"
             f"{self._source_path}<br>"
             f"Duration: {self._duration_seconds:.2f} s</span>")
         info.setWordWrap(True)
@@ -119,8 +119,9 @@ class AudioEditorDialog(QDialog):
         short_label(self._preview_trim_btn, "🎧 Preview trim")
         flow_row(transport)
         self._status_label = QLabel("Ready.")
+        self._status_label.setWordWrap(True)
         self._status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         outer.addWidget(self._status_label)
 
         # Edits.
@@ -402,15 +403,18 @@ class AudioEditorDialog(QDialog):
             QMessageBox.warning(
                 self, "Edit failed", result.error)
             return
+        kept = ""
         if overwrite:
             try:
-                self._source_path.unlink(missing_ok=True)
-                dest.rename(self._source_path)
+                put_in_place(dest, self._source_path)   # LF.17: the old one goes only as the new arrives
                 dest = self._source_path
             except Exception as e:
-                self._status_label.setText(
-                    f"Saved as {dest.name} (overwrite failed: "
-                    f"{e})")
+                if not dest.exists() or seconds_of(dest) <= 0:
+                    self._status_label.setText(
+                        f"Failed: {e}. The recording is as it was.")
+                    return
+                kept = (f" The old recording could not be replaced ({e}), "
+                        f"so it is kept as {self._source_path.name}.")
         new_duration = result.duration_seconds
         if new_duration <= 0:
             new_duration = probe_audio_duration_seconds(dest)
@@ -419,7 +423,7 @@ class AudioEditorDialog(QDialog):
         except Exception as e:
             print(f"[audio_editor] on_applied failed: {e}")
         self._status_label.setText(
-            f"Saved {dest.name} (~{new_duration:.2f} s).")
+            f"Saved {dest.name} (~{new_duration:.2f} s).{kept}")
         # Refresh the player + in/out limits.
         self._duration_seconds = new_duration
         self._in_spin.setMaximum(max(0.0, new_duration))

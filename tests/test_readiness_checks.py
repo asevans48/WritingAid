@@ -249,4 +249,4 @@ def test_whole_manuscript_row_on_the_scorecard(qapp, tmp_path, monkeypatch):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()

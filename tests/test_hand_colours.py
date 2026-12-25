@@ -157,7 +157,7 @@ print(json.dumps([tree.styleSheet(), theme.qcolor("annotation-margin").name(),
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_same_parts_are_as_they_were_in_light(app):

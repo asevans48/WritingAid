@@ -35,7 +35,10 @@ def test_draws_the_three_screens_the_brief_names(tmp_path):
     # Counts were taken at the baseline size and match it.
     baseline = json.loads(h.BASELINE.read_text())
     assert h.compare_counts(report["counts"], baseline) == []
-    assert report["counts"]["screens"]["companion"]["sections"] == 7
+    # LF.5: a section with nothing in it is not drawn, so fewer than the seven.
+    assert report["counts"]["screens"]["companion"]["sections"] == 5
+    # LF.10: More reports ▾ is filled as it opens, and is counted.
+    assert report["counts"]["screens"]["companion"]["menu_items"] == 27
 
 
 def test_a_rise_above_the_baseline_is_reported():

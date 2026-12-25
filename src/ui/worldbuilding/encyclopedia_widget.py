@@ -173,7 +173,7 @@ class EncyclopediaWidget(QWidget):
         detail_layout.addWidget(self.detail_title)
 
         self.detail_summary = QLabel("")
-        self.detail_summary.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']}; font-style: italic;")
+        self.detail_summary.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']}; font-style: italic;")
         self.detail_summary.setWordWrap(True)
         detail_layout.addWidget(self.detail_summary)
 

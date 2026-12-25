@@ -67,7 +67,7 @@ class ConversationPanel(QWidget):
         row.addWidget(self.remember_btn)
         layout.addLayout(row)
         self.status = QLabel("")
-        self.status.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 10px; font-style: italic;")
+        self.status.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 10px; font-style: italic;")
         layout.addWidget(self.status)
         self._html: list = []
         self._last_author = ""

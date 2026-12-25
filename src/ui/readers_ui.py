@@ -5,7 +5,7 @@ The reading and placing are ``src/data/reader_import.py`` and the store
 writer works:
 
 * **Import readers' comments…** in File (beside Export Chapter / Book…)
-  and at the foot of the side panel's Feedback tab. A Word file (its
+  and in Feedback ▸ From readers ▸ Add ▾. A Word file (its
   comments and tracked changes) or a list of notes (.txt, .md, .csv),
   brought into the open manuscript.
 * **A preview first** ("Import readers' comments"): the file, each reader
@@ -27,7 +27,7 @@ writer works:
 
 Readers' names reach no model: nothing here asks one, the card's model
 rewrites are not asked for a reader's suggestion, and the Feedback tab's
-Analyze reads only the writer's own entries.
+"Which of these have I dealt with?" reads only the writer's own entries.
 """
 
 from __future__ import annotations
@@ -189,7 +189,7 @@ class PreviewDialog(QDialog):
                                 "tracked change comes in as a suggestion you accept or decline "
                                 "on the fix card."))
         self.note.setWordWrap(True)
-        self.note.setStyleSheet(text_style("ink_faint"))
+        self.note.setStyleSheet(text_style("ink_soft"))
         lay.addWidget(self.note)
         buttons = QHBoxLayout()
         buttons.addStretch(1)
@@ -317,9 +317,9 @@ def start(parent: Any, project: Any, scope: Optional[str] = None, ce: Any = None
     from src.ui import notify
     notify.done(parent, TITLE, _say(project, scope, (
         f"Brought in {added} note{'s' if added != 1 else ''} from "
-        + ", ".join(readers) + ": in the side panel's Feedback tab, under Readers."
+        + ", ".join(readers) + ": in the side panel's Feedback tab, under From readers."
         + (f" {suggestions} suggested change{'s' if suggestions != 1 else ''} wait on the "
-           "fix card (Feedback ▸ Readers ▸ Go through them); the text has not changed."
+           "fix card (Feedback ▸ From readers ▸ Go through them); the text has not changed."
            if suggestions else " The text has not changed."))))
     return added
 
@@ -410,6 +410,8 @@ def dress_card(queue: Any, entry: Any) -> None:
     """The call line in ``Queue.show``: "Not a problem" reads Decline for a
     reader's suggestion (and back again for anything else)."""
     try:
+        from src.ui.next_fixes import DISMISS_SHORT
+        from src.ui.ui_kit import full_text, short_label
         card = queue.card
         btn = card.dismiss_btn
         if not hasattr(card, "_not_a_problem_tip"):
@@ -417,10 +419,12 @@ def dress_card(queue: Any, entry: Any) -> None:
         if is_reader(entry):
             card.more_btn.setVisible(False)       # Suggestions would send its words to a model
             btn.setText(DECLINE)
+            short_label(btn, None)                # short enough as it is
             btn.setToolTip("Decline the reader's suggestion: the text stays as it is. It is "
                            "kept in the Feedback tab as declined (Bring back there).")
-        elif btn.text() != NOT_A_PROBLEM:
+        elif full_text(btn) != NOT_A_PROBLEM:
             btn.setText(NOT_A_PROBLEM)
+            short_label(btn, DISMISS_SHORT)       # LF.13: in a narrow panel
             btn.setToolTip(card._not_a_problem_tip)
     except Exception as e:                       # noqa: BLE001
         print(f"[readers] {e}")
@@ -538,14 +542,14 @@ class ReadersView(QWidget):
         self.status = QLabel("")
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.RichText)
-        self.status.setStyleSheet(text_style("accent_ink", 10))
+        self.status.setStyleSheet(text_style("accent_ink", 10, grey=True))
         self.status.setVisible(False)
         self.status.linkActivated.connect(self._link)
         lay.addWidget(self.status)
         self.import_link = QLabel(f"<a href='import'>{_esc(ENTRY)}</a>")
         self.import_link.setTextFormat(Qt.TextFormat.RichText)
         self.import_link.setToolTip(ENTRY_TIP)
-        self.import_link.setStyleSheet(text_style("ink_faint", 10) + "padding-top: 4px;")
+        self.import_link.setStyleSheet(text_style("ink_soft", 10) + "padding-top: 4px;")
         self.import_link.linkActivated.connect(self._link)
         lay.addWidget(self.import_link)
         self._timer = QTimer(self)
@@ -682,7 +686,7 @@ class ReadersView(QWidget):
             body = (_esc(_short(str(n.get("text") or ""), 200)) + "<br>"
                     + before_after(str(n["before"]), str(n.get("after") or "")))
         elif n.get("quote") and place != "words":
-            body += (f"<br><span style='color:{c['ink_faint']}'>“"
+            body += (f"<br><span style='color:{c['ink_soft']}'>“"
                      f"{_esc(_short(_plain(n['quote']), 120))}”</span>")
         links = []
         quote = str(n.get("quote") or n.get("before") or "")
@@ -692,7 +696,7 @@ class ReadersView(QWidget):
             links.append(f"<a href='back:{i}'>Bring back</a>")
         links.append(f"<a href='dismiss:{i}'>Dismiss</a>")
         label = KeptWords(
-            f"<div style='color:{c['ink_faint']};font-size:10px'>{_esc(head)}</div>"
+            f"<div style='color:{c['ink_soft']};font-size:10px'>{_esc(head)}</div>"
             f"<div style='color:{c['ink']}'>{body}</div>"
             f"<div style='font-size:11px'>{' · '.join(links)}</div>")
         label.setTextFormat(Qt.TextFormat.RichText)
@@ -750,8 +754,8 @@ class ReadersView(QWidget):
             if not name or not ask(self, "Dismiss notes?", _say(
                     project, scope, f"Dismiss {name}'s {count} note{'s' if count != 1 else ''} "
                     "in this manuscript?\n\nThey are hidden from the Feedback tab and the fix "
-                    "card, and kept with the project: Readers ▸ Bring them back shows them "
-                    "again.")):
+                    "card, and kept with the project: From readers ▸ Bring them back shows "
+                    "them again.")):
                 return
             self._undo = rn.dismiss_reader(project, scope, name)
             self.reader = EVERYONE

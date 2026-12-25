@@ -18,18 +18,18 @@ from typing import Optional, Tuple
 
 BACKGROUND_KEY = "critique/judge_in_background"
 TESTS_KEY = "critique/read_for_tests"          # L.5: and read it for the Tests tab
-TESTS_TICK = "And read it for the Tests tab"
-TESTS_TIP = ("After the check, the same model reads each chapter for the Tests tab (Who "
+TESTS_TICK = "And read it for the tests in Feedback"
+TESTS_TIP = ("After the check, the same model reads each chapter for the tests in Feedback (Who "
              "knows what, Hook and opening, and each scene's Tone, Pacing and Setups). "
              "What it finds is kept and shown when you press a test, even with no model "
              "or the server off. Unchanged chapters are not read again.")
 READER_KEY = "critique/read_with_reader_eye"   # P.7: and read it with a reader's eye
 READER_TICK = "And read it with a reader's eye"
-READER_TIP = ("After the check, the same model reads each chapter as a first reader (the "
-              "Companion's Reader's eye): where a reader is hooked, where they may put the "
+READER_TIP = ("After the check, the same model reads each chapter as a first reader "
+              "(Feedback's Reader's eye): where a reader is hooked, where they may put the "
               "book down, and how the chapter leaves them. One request a chapter. It is kept "
               "and shown in the scorecard's Hooks and drop-offs row, the editorial letter and "
-              "the Companion, even with no model or the server off. Chapters already read as "
+              "Feedback, even with no model or the server off. Chapters already read as "
               "they are now are not read again.")
 # The story read (which also records the chapter's facts for the style
 # sheet), the chapter's outline, proofreading, and about one request per

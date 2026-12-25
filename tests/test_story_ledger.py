@@ -126,7 +126,7 @@ def test_grouped_for_showing():
 
 def test_the_style_sheet_is_shown_from_the_whole_manuscript_row(tmp_path):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.readiness_issues import ChapterIssues
     p = _project(tmp_path)
     report = rd.book_report(p, llm=FakeLLM())
@@ -175,7 +175,7 @@ def test_the_writer_can_reword_remove_and_put_back_a_fact(tmp_path):
 
 def test_the_scorecard_changes_the_sheet_from_its_links(tmp_path, monkeypatch):
     from PyQt6.QtWidgets import QApplication, QInputDialog
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.scorecard_widget import ScorecardWidget
     p = _project(tmp_path)
     report = rd.book_report(p, llm=FakeLLM())

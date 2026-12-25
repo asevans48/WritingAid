@@ -95,7 +95,7 @@ def test_empty_reply_is_explained():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def wait(dlg, app):

@@ -43,6 +43,7 @@ from src.data.model_test_store import (
 )
 from src.ui.ui_kit import PALETTE, compact_button, plain  # narrow buttons show their symbol; D.8
 from src.ui.ui_kit import scroll_dialog, wrap_details  # U.3b: fit a small screen
+from src.ui.seen import word_ink
 
 
 # ── Star rating widget ─────────────────────────────────────
@@ -70,7 +71,7 @@ class _StarRating(QWidget):
             btn.setStyleSheet(
                 "QPushButton { font-size: 18px; "
                 "background: transparent; border: none; }"
-                f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
+                f"QPushButton:hover {{ color: {word_ink('warning')}; }}")
             compact_button(btn)  # narrow: show its symbol
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.clicked.connect(
@@ -100,15 +101,15 @@ class _StarRating(QWidget):
             if i <= self._value:
                 btn.setText("★")
                 btn.setStyleSheet(
-                    f"QPushButton {{ font-size: 18px; color: {PALETTE['warning']}; "
+                    f"QPushButton {{ font-size: 18px; color: {word_ink('warning', least=3.0)}; "
                     "background: transparent; border: none; padding: 0px; min-width: 28px; }"  # U.3b
-                    f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
+                    f"QPushButton:hover {{ color: {word_ink('warning')}; }}")
             else:
                 btn.setText("☆")
                 btn.setStyleSheet(
-                    f"QPushButton {{ font-size: 18px; color: {PALETTE['border_strong']}; "
+                    f"QPushButton {{ font-size: 18px; color: {word_ink('border_strong', least=3.0)}; "
                     "background: transparent; border: none; padding: 0px; min-width: 28px; }"  # U.3b
-                    f"QPushButton:hover {{ color: {PALETTE['warning']}; }}")
+                    f"QPushButton:hover {{ color: {word_ink('warning')}; }}")
 
 
 # ── Rating panel (post-test) ──────────────────────────────
@@ -354,7 +355,7 @@ class TestHistoryDialog(QDialog):
             f"<b>Overall</b>: {s.n_tests} tests · "
             f"{s.n_rated} rated · "
             f"<b>{s.mean_rating:.2f}/5</b> mean rating  "
-            f"<span style='color:{PALETTE['ink_faint']};font-size:11px;'>"
+            f"<span style='color:{PALETTE['ink_soft']};font-size:11px;'>"
             f"(distribution: "
             f"{', '.join(f'{n}★×{s.rating_distribution.get(n, 0)}' for n in (5,4,3,2,1) if s.rating_distribution.get(n, 0))}"
             f")</span>")
@@ -427,7 +428,7 @@ class TestHistoryDialog(QDialog):
             del_btn.setFixedSize(24, 24)
             del_btn.setToolTip("Delete this test record")
             del_btn.setStyleSheet(
-                f"QPushButton {{ color: {PALETTE['error_ink']}; }}")
+                f"QPushButton {{ color: {word_ink('error_ink')}; }}")
             compact_button(del_btn)  # narrow: show its symbol
             del_btn.clicked.connect(
                 lambda _checked=False, rid=r.id: self._on_delete(rid))

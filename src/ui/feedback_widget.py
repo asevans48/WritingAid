@@ -13,7 +13,9 @@ import uuid
 import copy
 
 from src.ui.styles import SYSTEM_FONT
-from src.ui.ui_kit import PALETTE, compact_button, plain_qss, text_style  # shared parts (U.1, D.8)
+from src.ui import seen  # LF.8b
+from src.ui.styles import T
+from src.ui.ui_kit import PALETTE, compact_button, plain_look, text_style  # shared parts (U.1, D.8)
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import confirm_delete
 
@@ -29,11 +31,20 @@ FEEDBACK_SOURCES = [
     "Other",
 ]
 
+# The question asked of the writer's own cards, and the heading over its answer (LF.5).
+ASK = "Which of these have I dealt with?"
+ASK_TIP = ("Which of these have I dealt with?: a model reads the chapter beside the notes you typed "
+           "here and says which it has dealt with. Only the notes typed here are sent, each with "
+           "its title; who it came from is not, nor are the comments you imported. Your text is "
+           "not changed. It needs a model.")
+ANSWER = "What you have dealt with"
+
 
 class FeedbackWidget(QWidget):
     """Widget for collecting and analyzing feedback on chapter writing."""
 
     feedback_changed = pyqtSignal()
+    cards_changed = pyqtSignal()                 # a card came or went (LF.5)
     _ai_response_ready = pyqtSignal(object)
 
     def __init__(self, parent=None):
@@ -53,14 +64,14 @@ class FeedbackWidget(QWidget):
 
         # Header
         header = QHBoxLayout()
-        title = QLabel("Feedback")
-        title.setStyleSheet("font-weight: bold; font-size: 13px;")
-        header.addWidget(title)
+        self.title_label = QLabel("Feedback")     # LF.5: not drawn, the tab says it
+        self.title_label.setStyleSheet("font-weight: bold; font-size: 13px;")
+        header.addWidget(self.title_label)
         header.addStretch()
 
         self.add_feedback_btn = QPushButton("+ Feedback")
         self.add_feedback_btn.setFixedHeight(24)
-        self.add_feedback_btn.setStyleSheet(plain_qss(pad="2px 8px"))
+        self.add_feedback_btn.setStyleSheet(plain_look(pad="2px 8px"))
         self.add_feedback_btn.clicked.connect(self._add_feedback_entry)
         header.addWidget(self.add_feedback_btn)
         layout.addLayout(header)
@@ -76,12 +87,12 @@ class FeedbackWidget(QWidget):
         self.sources_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.sources_layout.setSpacing(3)
         self.sources_layout.setContentsMargins(0, 0, 0, 0)
-        entries = QWidget()
-        self.entries_layout = QVBoxLayout(entries)
+        self.entries = QWidget()
+        self.entries_layout = QVBoxLayout(self.entries)
         self.entries_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.entries_layout.setSpacing(3)
         self.entries_layout.setContentsMargins(0, 0, 0, 0)
-        self.sources_layout.addWidget(entries)
+        self.sources_layout.addWidget(self.entries)
         self.scroll.setWidget(self.container)
         layout.addWidget(self.scroll, 1)          # D.13c: the lists get the room; Analysis its own size
 
@@ -93,22 +104,22 @@ class FeedbackWidget(QWidget):
         analysis_layout.setContentsMargins(6, 4, 6, 6)
         analysis_layout.setSpacing(4)
 
-        analysis_header = QHBoxLayout()
-        self.analysis_toggle = QPushButton("\u25bc Analysis")
+        self.analysis_header = QHBoxLayout()
+        self.analysis_toggle = QPushButton(f"\u25bc {ANSWER}")
         self.analysis_toggle.setStyleSheet(
-            text_style("primary_dark", 11, extra="border: none; font-weight: 600; text-align: left; padding: 0;")
+            text_style("accent-ink", 11, extra="border: none; font-weight: 600; text-align: left; padding: 0;")
         )
         self.analysis_toggle.clicked.connect(self._toggle_analysis)
-        analysis_header.addWidget(self.analysis_toggle)
-        analysis_header.addStretch()
+        self.analysis_header.addWidget(self.analysis_toggle)
+        self.analysis_header.addStretch()
 
-        self.analyze_btn = QPushButton("Analyze")
+        self.analyze_btn = QPushButton(ASK)
         self.analyze_btn.setFixedHeight(24)
-        self.analyze_btn.setToolTip("Compare chapter against feedback using AI")
-        self.analyze_btn.setStyleSheet(plain_qss(pad="2px 10px"))   # E.4: the tab's one coloured button is Find the next fixes
+        self.analyze_btn.setToolTip(ASK_TIP)
+        self.analyze_btn.setStyleSheet(plain_look(pad="2px 10px"))   # E.4: the tab's one coloured button is Get feedback on this chapter
         self.analyze_btn.clicked.connect(self._run_analysis)
-        analysis_header.addWidget(self.analyze_btn)
-        analysis_layout.addLayout(analysis_header)
+        self.analysis_header.addWidget(self.analyze_btn)
+        analysis_layout.addLayout(self.analysis_header)
 
         self.analysis_content = QWidget()
         analysis_content_layout = QVBoxLayout(self.analysis_content)
@@ -124,9 +135,8 @@ class FeedbackWidget(QWidget):
         self.analysis_display = QTextEdit()
         self.analysis_display.setReadOnly(True)
         self.analysis_display.setPlaceholderText(
-            "Click \"Analyze\" to compare your chapter against the collected feedback. "
-            "The analysis will highlight which feedback points have been addressed "
-            "and offer gentle suggestions — your creative vision always comes first."
+            "Which of the notes your chapter has dealt with shows here, with gentle "
+            "suggestions — your creative vision always comes first."
         )
         from src.ui.kind_words import app_text; app_text(self.analysis_display)   # F.15
         self.analysis_display.setFont(QFont(SYSTEM_FONT, 10))
@@ -177,6 +187,7 @@ class FeedbackWidget(QWidget):
         }
         self._feedback_data.append(entry)
         self._add_entry_widget(entry, len(self._entry_widgets), focus_title=True)
+        self.cards_changed.emit()
         from src.ui import panel_tabs; panel_tabs.scroll_to(self.scroll, self._entry_widgets[-1]['frame'])   # E.4
         self.feedback_changed.emit()
 
@@ -212,6 +223,7 @@ class FeedbackWidget(QWidget):
         self._entry_widgets.clear()
         for i, entry in enumerate(self._feedback_data):
             self._add_entry_widget(entry, i)
+        self.cards_changed.emit()
 
     def _add_entry_widget(self, entry: dict, index: int, focus_title: bool = False):
         collapsed = entry.get('collapsed', False)
@@ -250,10 +262,11 @@ class FeedbackWidget(QWidget):
         title_edit.setPlaceholderText("Feedback title...")
         title_edit.setStyleSheet(
             f"font-weight: 600; font-size: 11px; color: {PALETTE['warning_ink']}; background: transparent;"
-            "border: none; padding: 0px 2px;"
+            f"border: none; padding: 0px 2px;{seen.placeholder('warning_tint')}"
         )
         title_edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         header_layout.addWidget(title_edit)
+        from src.ui.planner_fit import from_the_start; from_the_start(title_edit)   # LF.13
 
         del_btn = QPushButton("\u00d7")
         del_btn.setFixedSize(20, 18)
@@ -277,7 +290,7 @@ class FeedbackWidget(QWidget):
         source_row = QHBoxLayout()
         source_row.setSpacing(4)
         source_label = QLabel("Source:")
-        source_label.setStyleSheet(text_style("ink_faint", 10))
+        source_label.setStyleSheet(text_style("ink_soft", 10))
         source_row.addWidget(source_label)
         source_combo = QComboBox()
         source_combo.setAttribute(wa_no_activate)
@@ -290,8 +303,13 @@ class FeedbackWidget(QWidget):
         else:
             source_combo.setCurrentIndex(-1)
             source_combo.lineEdit().setPlaceholderText("Select or type...")
-        source_combo.setStyleSheet("font-size: 10px;")
+        source_combo.setStyleSheet(                     # LF.13: the app's own room round the words cut them
+            "QComboBox { font-size: 10px; padding: 0 4px; min-height: 0; }"
+            " QComboBox QLineEdit { font-size: 10px; padding: 0; min-height: 0; border: none; }")
+        source_combo.lineEdit().setStyleSheet(seen.placeholder())   # LF.8b
         source_combo.setFixedHeight(22)
+        source_combo.setMinimumWidth(130)                  # "Select or type..." whole
+        from src.ui.planner_fit import from_the_start; from_the_start(source_combo.lineEdit())
         source_row.addWidget(source_combo)
         source_row.addStretch()
         body_layout.addLayout(source_row)
@@ -303,7 +321,7 @@ class FeedbackWidget(QWidget):
         editor.setFont(QFont(SYSTEM_FONT, 10))
         editor.setMinimumHeight(50)
         editor.setMaximumHeight(140)
-        editor.setStyleSheet(f"border: 1px solid {PALETTE['border']}; border-radius: 3px; background: {PALETTE['surface']};")
+        editor.setStyleSheet(f"border: 1px solid {seen.EDGE}; border-radius: 3px; background: {PALETTE['surface']};")
         body_layout.addWidget(editor)
 
         body_widget.setVisible(not collapsed)
@@ -334,7 +352,7 @@ class FeedbackWidget(QWidget):
         self._analysis_visible = not self._analysis_visible
         self.analysis_content.setVisible(self._analysis_visible)
         self.analysis_toggle.setText(
-            "\u25bc Analysis" if self._analysis_visible else "\u25b6 Analysis"
+            f"\u25bc {ANSWER}" if self._analysis_visible else f"\u25b6 {ANSWER}"
         )
 
     def _run_analysis(self):
@@ -345,7 +363,7 @@ class FeedbackWidget(QWidget):
         self._save_current_entries()
         feedback_items = [e for e in self._feedback_data if e.get('content', '').strip()]
         if not feedback_items:
-            notify.empty(self, "No Feedback", "Add some feedback entries first.")
+            notify.empty(self, "No Feedback", "Type what the note says first.")
             return
 
         chapter_content = ""
@@ -357,12 +375,9 @@ class FeedbackWidget(QWidget):
 
         # Build feedback summary
         feedback_parts = []
-        for entry in feedback_items:
-            label = entry.get('title', '') or 'Untitled'
-            source = entry.get('source', '')
-            if source:
-                label = f"{label} ({source})"
-            feedback_parts.append(f"- {label}: {entry['content'].strip()}")
+        for n, entry in enumerate(feedback_items, 1):       # by number and title: a source can
+            label = entry.get('title', '') or 'Untitled'    # be a reader's name (LF.8c)
+            feedback_parts.append(f"{n}. {label}: {entry['content'].strip()}")
         feedback_text = "\n".join(feedback_parts)
 
         prompt = f"""You are a thoughtful writing assistant. A writer has collected feedback on their chapter and would like a gentle analysis.
@@ -440,14 +455,14 @@ Keep your response concise and respectful of the writer's craft. Use a warm, col
                     html_lines.append('</ul>')
                     in_list = False
                 inner = html_mod.escape(stripped[2:-2])
-                html_lines.append(f'<div style="font-weight:bold;color:{PALETTE["primary_dark"]};margin-top:8px;">{inner}</div>')
+                html_lines.append(f'<div style="font-weight:bold;color:{T["accent-ink"]};margin-top:8px;">{inner}</div>')
                 continue
             if stripped.startswith('## '):
                 if in_list:
                     html_lines.append('</ul>')
                     in_list = False
                 inner = html_mod.escape(stripped[3:])
-                html_lines.append(f'<div style="font-weight:bold;color:{PALETTE["primary_dark"]};margin-top:8px;">{inner}</div>')
+                html_lines.append(f'<div style="font-weight:bold;color:{T["accent-ink"]};margin-top:8px;">{inner}</div>')
                 continue
             if stripped.startswith('- ') or stripped.startswith('* '):
                 if not in_list:

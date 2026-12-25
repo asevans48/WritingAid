@@ -108,6 +108,16 @@ def _words(widget) -> List[tuple]:
     return []
 
 
+def near(widget) -> str:
+    """The app's own part a widget sits in, by its class: where to look for its
+    colour (LF.14)."""
+    while widget is not None:
+        if type(widget).__module__.startswith("src."):
+            return type(widget).__name__
+        widget = widget.parentWidget()
+    return ""
+
+
 def _pixels(image, rect) -> Counter:
     from PyQt6.QtGui import QImage
     crop = image.copy(rect).convertToFormat(QImage.Format.Format_RGB32)
@@ -126,6 +136,9 @@ def measure(top, pixmap) -> List[Dict[str, Any]]:
     image = pixmap.toImage()
     dpr = image.devicePixelRatio() or 1.0
     found: List[Dict[str, Any]] = []
+    # What an open menu is drawn over cannot be judged by its colours (LF.8b).
+    menu = getattr(top, "harness_menu", None)
+    over = QRect(top.mapFromGlobal(menu.pos()), menu.size()) if menu is not None else QRect()
     for widget in [top] + top.findChildren(QWidget):
         try:
             if not widget.isVisible() or not widget.isEnabled():
@@ -151,6 +164,8 @@ def measure(top, pixmap) -> List[Dict[str, Any]]:
             if rect.width() < 4 or rect.height() < 4:
                 continue
             r = rect.translated(origin)
+            if r.intersects(over):
+                continue
             px = QRect(int(r.x() * dpr), int(r.y() * dpr), int(r.width() * dpr), int(r.height() * dpr))
             counts = _pixels(image, px)
             if not counts:
@@ -170,7 +185,7 @@ def measure(top, pixmap) -> List[Dict[str, Any]]:
             if value < LIMIT:
                 found.append({"words": " ".join(text.split())[:40], "ratio": round(value, 2),
                               "text": f"#{text_colour:06x}", "behind": f"#{background:06x}",
-                              "widget": type(widget).__name__})
+                              "widget": type(widget).__name__, "in": near(widget)})
     return found
 
 

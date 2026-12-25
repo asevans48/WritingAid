@@ -758,7 +758,7 @@ def test_a_server_that_cuts_the_prompt_silently_is_believed_next_time(too_long_b
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_box_shows_the_context_and_the_writers_figure_is_kept(qapp):

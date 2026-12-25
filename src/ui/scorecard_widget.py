@@ -37,6 +37,7 @@ from src.ui.ui_kit import (
     PALETTE, STAGE_COLOURS, CollapsibleSection, FlowLayout, empty_state, plain, primary_button,
     relayout, size_class, stack_when_narrow,
 )
+from src.ui.seen import word_ink
 
 HONEST_LINE = ("This covers the mechanics an edit would fix. It cannot tell you whether the "
                "story works, or whether an agent or publisher will take it: that turns on "
@@ -175,7 +176,7 @@ class ScorecardWidget(QWidget):
         words.addWidget(self.figure_caption)
         honest = app_text(QLabel(HONEST_LINE))     # F.15: the kind's words
         honest.setWordWrap(True)
-        honest.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        honest.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         words.addWidget(honest)
         figure_row.addLayout(words, 1)
         self.trend_label = QLabel("")             # change since the last check, and a trend (2.4)
@@ -262,7 +263,7 @@ class ScorecardWidget(QWidget):
         outer.addWidget(self.issues)
 
         self.status_label = QLabel("")
-        self.status_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic;")
+        self.status_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-style: italic;")
         outer.addWidget(self.status_label)
         revise_look.cards(self)                              # N.8: the parts in cards (Nocturne)
         self._show_empty("Open a project to see its path to publish.")
@@ -825,9 +826,9 @@ class ScorecardWidget(QWidget):
             n = abs(delta)
             noun = f"major issue{'s' if n != 1 else ''}"
             if delta < 0:
-                text, colour = f"▼ {n} {noun} since {when}", PALETTE["success"]
+                text, colour = f"▼ {n} {noun} since {when}", word_ink("success")
             elif delta > 0:
-                text, colour = f"▲ {n} {noun} since {when}", PALETTE["error"]
+                text, colour = f"▲ {n} {noun} since {when}", word_ink("error")
             else:
                 text, colour = f"＝ no change since {when}", PALETTE["ink_soft"]
             text = f"<span style='color:{colour}'>{text}</span>"
@@ -838,7 +839,7 @@ class ScorecardWidget(QWidget):
                                        round((v - lo) / (hi - lo) * (len(self.SPARK) - 1))]
                             for v in vals)
             text = (text + "&nbsp;&nbsp;" if text else "") + \
-                f"<span style='color:{PALETTE['primary']}; letter-spacing:1px'>{spark}</span>"
+                f"<span style='color:{word_ink('primary')}; letter-spacing:1px'>{spark}</span>"
             tip = "\n".join(f"{e['date']}: {e['majors']} major issue"
                             f"{'s' if e['majors'] != 1 else ''}" for e in hist)
         self.trend_label.setText(text)
@@ -897,16 +898,16 @@ class ScorecardWidget(QWidget):
             return alt
         parts = []
         for stage in STAGES:
-            colour = STAGE_COLOURS.get(stage, PALETTE["ink"])
+            colour = word_ink(STAGE_COLOURS.get(stage, PALETTE["ink"]))
             label = STAGE_LABELS[stage]
             if stage in stages_with_checks:
                 mark = " ▸" if self._collapsed(stage) else ""
                 parts.append(f"<a href='{stage}' style='color:{colour}; font-weight:bold; "
                              f"text-decoration:none'>{label}{mark}</a>")
             else:
-                parts.append(f"<span style='color:{PALETTE['ink_faint']}' "
+                parts.append(f"<span style='color:{PALETTE['ink_soft']}' "
                              f"title='No checks for this stage yet'>{label}</span>")
-        hint = (f"<span style='color:{PALETTE['ink_faint']}; font-size:11px'>"
+        hint = (f"<span style='color:{PALETTE['ink_soft']}; font-size:11px'>"
                 "&nbsp;&nbsp;(click a stage to show or hide its checks)</span>")
         return " › ".join(parts) + hint
 
@@ -973,12 +974,12 @@ class ScorecardWidget(QWidget):
             tip.append(check_outcomes_ui.header_tip(self.project, spec.name))   # 4.3
             return (f"{group}\n{shown}", (group, shown), "\n\n".join(t for t in tip if t),
                     PALETTE["ink_faint"] if spec.name in toned
-                    else STAGE_COLOURS.get(spec.stage, PALETTE["ink"]))
+                    else word_ink(STAGE_COLOURS.get(spec.stage, PALETTE["ink"])))
         stage, specs = col[1], col[2]
         return (f"{rd.STAGE_LABELS.get(stage, stage)} ▸\n"
                 f"{len(specs)} check{'s' if len(specs) != 1 else ''}", None,
                 "Click the stage in the ribbon above to see each check.",
-                STAGE_COLOURS.get(stage, PALETTE["ink"]))
+                word_ink(STAGE_COLOURS.get(stage, PALETTE["ink"])))
 
     @staticmethod
     def _side(ch, say) -> tuple:

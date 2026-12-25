@@ -174,7 +174,7 @@ def test_chat_critique_runs_reports_and_promise_check(monkeypatch):
     from PyQt6.QtWidgets import QApplication
     import tests.test_critique_canon_reports as canon
     from src.models.project import StoryPromise
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     import src.ai.task_llm as tl
     llm = canon.LocalLLM()
     orig = llm.generate_text

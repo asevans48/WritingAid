@@ -42,7 +42,7 @@ def _quiet(monkeypatch, tmp_path):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
     # kind_words' filter is a child of this application, which may go with
     # this file: let the next file's application get one of its own.

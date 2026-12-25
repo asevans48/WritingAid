@@ -10,6 +10,7 @@ from PyQt6.QtGui import QColor
 from typing import List
 
 from src.models.worldbuilding_objects import WorldMap, Planet
+from src.ui.seen import swatch
 
 
 class MapSettingsDialog(QDialog):
@@ -81,7 +82,7 @@ class MapSettingsDialog(QDialog):
         self.grid_color_btn = QPushButton("Choose Color")
         self.grid_color_btn.clicked.connect(self._choose_grid_color)
         self.grid_color = QColor("#000000")
-        self.grid_color_btn.setStyleSheet(f"background-color: {self.grid_color.name()};")
+        self.grid_color_btn.setStyleSheet(swatch(self.grid_color.name()))
         grid_form.addRow("Grid Color:", self.grid_color_btn)
 
         self.grid_opacity_spin = QSpinBox()
@@ -150,7 +151,7 @@ class MapSettingsDialog(QDialog):
 
             self.grid_size_spin.setValue(self.world_map.grid_settings.cell_size)
             self.grid_color = QColor(self.world_map.grid_settings.color)
-            self.grid_color_btn.setStyleSheet(f"background-color: {self.grid_color.name()};")
+            self.grid_color_btn.setStyleSheet(swatch(self.grid_color.name()))
             self.grid_opacity_spin.setValue(int(self.world_map.grid_settings.opacity * 100))
             self.snap_to_grid_check.setChecked(self.world_map.grid_settings.snap_to_grid)
 
@@ -182,7 +183,7 @@ class MapSettingsDialog(QDialog):
         color = QColorDialog.getColor(self.grid_color, self, "Choose Grid Color")
         if color.isValid():
             self.grid_color = color
-            self.grid_color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.grid_color_btn.setStyleSheet(swatch(color.name()))
 
     def _save(self):
         """Save settings."""
@@ -249,7 +250,7 @@ class ShapeToolDialog(QDialog):
         color_layout.addWidget(QLabel("Color:"))
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
-        self.color_btn.setStyleSheet(f"background-color: {self.selected_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.selected_color.name()))
         color_layout.addWidget(self.color_btn)
         color_layout.addStretch()
         shape_layout.addLayout(color_layout)
@@ -272,7 +273,7 @@ class ShapeToolDialog(QDialog):
         color = QColorDialog.getColor(self.selected_color, self, "Choose Shape Color")
         if color.isValid():
             self.selected_color = color
-            self.color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.color_btn.setStyleSheet(swatch(color.name()))
 
     def get_shape_info(self) -> tuple:
         """Get selected shape type and color."""
@@ -319,7 +320,7 @@ class TerrainToolDialog(QDialog):
         color_layout.addWidget(QLabel("Color:"))
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
-        self.color_btn.setStyleSheet(f"background-color: {self.selected_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.selected_color.name()))
         color_layout.addWidget(self.color_btn)
         color_layout.addStretch()
         terrain_layout.addLayout(color_layout)
@@ -353,7 +354,7 @@ class TerrainToolDialog(QDialog):
         elif "swamp" in terrain_lower:
             self.selected_color = QColor("#4A5D23")  # Dark olive green
 
-        self.color_btn.setStyleSheet(f"background-color: {self.selected_color.name()};")
+        self.color_btn.setStyleSheet(swatch(self.selected_color.name()))
         self.selected_terrain = terrain_lower.split("/")[0]
 
     def _choose_color(self):
@@ -361,7 +362,7 @@ class TerrainToolDialog(QDialog):
         color = QColorDialog.getColor(self.selected_color, self, "Choose Terrain Color")
         if color.isValid():
             self.selected_color = color
-            self.color_btn.setStyleSheet(f"background-color: {color.name()};")
+            self.color_btn.setStyleSheet(swatch(color.name()))
 
     def get_terrain_info(self) -> tuple:
         """Get selected terrain type and color."""
@@ -394,7 +395,7 @@ class PenToolDialog(QDialog):
         color_layout.addWidget(QLabel("Color:"))
         self.color_btn = QPushButton("Choose Color")
         self.color_btn.clicked.connect(self._choose_color)
-        self.color_btn.setStyleSheet(f"background-color: {self.selected_color.name()}; color: white;")
+        self.color_btn.setStyleSheet(swatch(self.selected_color.name()))
         color_layout.addWidget(self.color_btn)
         color_layout.addStretch()
         settings_layout.addLayout(color_layout)

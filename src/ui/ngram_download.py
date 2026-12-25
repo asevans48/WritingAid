@@ -15,7 +15,8 @@ from PyQt6.QtWidgets import (
     QPushButton, QVBoxLayout,
 )
 
-from src.ui.ui_kit import PALETTE, plain_qss
+from src.ui.styles import T  # the theme's tokens
+from src.ui.ui_kit import PALETTE, plain_look
 from src.utils import lt_ngrams
 
 
@@ -32,7 +33,7 @@ class NgramDataGroup(QGroupBox):
             "“breaks” for “brakes”). Optional: without it, "
             "grammar checking works as before.")
         desc.setWordWrap(True)
-        desc.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; padding-bottom: 8px;")
+        desc.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; padding-bottom: 8px;")
         layout.addWidget(desc)
 
         frame = QFrame()
@@ -48,16 +49,16 @@ class NgramDataGroup(QGroupBox):
         self.title_label.setWordWrap(True)
         row.addWidget(self.title_label, 1)
         self.action_btn = QPushButton()
-        self.action_btn.setStyleSheet(plain_qss(size=13, pad="8px 16px"))
+        self.action_btn.setStyleSheet(plain_look(size=13, pad="8px 16px"))
         self.action_btn.clicked.connect(self._on_action)
         row.addWidget(self.action_btn)
         fl.addLayout(row)
         self.detail_label = QLabel()
         self.detail_label.setWordWrap(True)
-        self.detail_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        self.detail_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         fl.addWidget(self.detail_label)
         used = QLabel("Used for: grammar check (confused words)")
-        used.setStyleSheet(f"color: {PALETTE['primary_dark']}; font-size: 10px;")
+        used.setStyleSheet(f"color: {T['accent-ink']}; font-size: 10px;")
         fl.addWidget(used)
         layout.addWidget(frame)
 
@@ -66,7 +67,7 @@ class NgramDataGroup(QGroupBox):
         layout.addWidget(self.progress)
         self.status_label = QLabel("")
         self.status_label.setWordWrap(True)
-        self.status_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        self.status_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         layout.addWidget(self.status_label)
 
         self._timer = QTimer(self)

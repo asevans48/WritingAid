@@ -31,9 +31,9 @@ from PyQt6.QtWidgets import QSizePolicy, QToolButton
 DETAILS = "Details"              # the blue line's own button (shown only without a ribbon)
 # D.15 (the writer, 29 Nov: one name): the ribbon's button says Companion, as
 # the panel's tab does. Its place, object name and what it opens are as before.
-COMPANION = "Companion"
-TIP = ("Companion: show or hide the side panel (Companion, Feedback, Planner), "
-       "opening on Where you left off.")
+# LF.8: "Companion" is no name on screen any more; what it opens is in Feedback.
+COMPANION = "Feedback"
+TIP = "Feedback: show or hide the side panel, opening on Where you left off."
 
 
 def install(ce: Any) -> Optional[QToolButton]:

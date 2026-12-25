@@ -170,13 +170,25 @@ def find(text: str, quote: str, line_hint: int = 1) -> Optional[Tuple[int, int]]
     return None if best is None else (best, best + len(quote))
 
 
+def _before_the_blank(project: Any, chapter: Any) -> str:
+    from pathlib import Path
+    from src.models import blank_version
+    path = getattr(project, "project_path", None)
+    try:
+        return blank_version.words_before(chapter, Path(path).parent if path else None)
+    except Exception as e:                       # noqa: BLE001 - it could not be read
+        print(f"[source links] the version before was not read: {e}")
+        return ""
+
+
 def settle(project: Any, chapter: Any, text: str,
            live: Optional[Dict[str, Tuple[int, int]]] = None, *,
            force: bool = False) -> Dict[str, int]:
     """After an edit, before the chapter is saved: each link takes the
     words it now covers (``live``: link id → (start, end) in ``text``, from
     the open editor) and their line; a link with no live place is looked
-    for by its words; one that is found nowhere goes. Returns counts
+    for by its words; one that is found nowhere goes, unless the version in
+    use began blank and the one before it has the words. Returns counts
     {"kept", "moved", "dropped"}. Only for a true story."""
     counts = {"kept": 0, "moved": 0, "dropped": 0}
     if not (force or applies(project)) or chapter is None:
@@ -184,7 +196,7 @@ def settle(project: Any, chapter: Any, text: str,
     from src.data import sources_store
     names = {s["id"]: sources_store.outside_name(s) for s in sources_store.sources(project)}
     live = live or {}
-    gone = []
+    gone, left = [], None
     for a in links_in(chapter):
         span = live.get(a.id)
         if span is not None and span[1] > span[0] and text[span[0]:span[1]].strip():
@@ -193,7 +205,10 @@ def settle(project: Any, chapter: Any, text: str,
         else:
             where = find(text, a.content, a.line_number)
             if where is None:
-                gone.append(a.id)
+                if left is None:                 # LF.8c: begun blank: the words are in the version before
+                    left = _before_the_blank(project, chapter)
+                if not (a.content and a.content in left):
+                    gone.append(a.id)
                 continue
             quote = text[where[0]:where[1]]
         line = line_of(text, where[0])

@@ -58,7 +58,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _podcast(tmp_path, texts=(E1, E2, E3, E4), kind="podcast"):

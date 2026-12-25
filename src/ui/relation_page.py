@@ -38,7 +38,7 @@ TIP = ("How they see each other: choose another character who shares a chapter w
        "one. Shows the chapters they share, the lines where each names the other and what "
        "each assumes about the other; with a model, how each sees the other chapter by "
        "chapter (trust, warmth, tension), the turning points and anything against your "
-       "notes. Reads the whole book, so it is here and not on the Tests tab.")
+       "notes. Reads the whole book, so it is here and not in Feedback.")
 READ = "rel:read"
 SHOWN = 12                                         # partners listed in the menu
 ROWS = 12                                          # chapters given a row of their own
@@ -152,7 +152,7 @@ def _link(chapter_id: str, passage: str, label: str) -> str:
 
 def _quiet(text: str) -> str:
     from src.ui.ui_kit import COLORS
-    return f"<span style='color:{COLORS['ink_faint']};'>{text}</span>"
+    return f"<span style='color:{COLORS['ink_soft']};'>{text}</span>"
 
 
 def _short(text: str, n: int = 70) -> str:

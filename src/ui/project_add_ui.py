@@ -214,7 +214,7 @@ class PreviewDialog(QDialog):
             name.setToolTip("The new subproject's name (you can rename it later too)")
             row.addWidget(name, 1)
             kind = QLabel(pk.label(part.kind))
-            kind.setStyleSheet(text_style("ink_faint"))
+            kind.setStyleSheet(text_style("ink_soft"))
             kind.setToolTip(f"Its kind: {pk.label(part.kind)}")
             row.addWidget(kind)
             inner.addLayout(row)
@@ -228,7 +228,7 @@ class PreviewDialog(QDialog):
             inner.addWidget(facts)
             plot = QLabel()
             plot.setWordWrap(True)
-            plot.setStyleSheet(text_style("ink_faint"))
+            plot.setStyleSheet(text_style("ink_soft"))
             inner.addWidget(plot)
             lines = QLabel("\n".join(part_lines(plan.source, part)))
             lines.setWordWrap(True)
@@ -248,7 +248,7 @@ class PreviewDialog(QDialog):
         lay.addWidget(section_header("Not brought"))
         nb = QLabel("\n".join(f"· {line}" for line in pa.NOT_BROUGHT))
         nb.setWordWrap(True)
-        nb.setStyleSheet(text_style("ink_faint"))
+        nb.setStyleSheet(text_style("ink_soft"))
         lay.addWidget(nb)
         lay.addStretch(1)
         self.world_page: Optional[WorldPage] = None
@@ -420,14 +420,14 @@ class WorldPage(QWidget):
         self.secret = QLabel("A real person's secret stays behind: this project is not a true "
                              "story, so a model could read it here.")
         self.secret.setWordWrap(True)
-        self.secret.setStyleSheet(text_style("ink_faint"))
+        self.secret.setStyleSheet(text_style("ink_soft"))
         lay.addWidget(self.secret)
         if wp.sources_file or getattr(wp, "interviews_file", False):
             src_line = QLabel("The sources list is not brought: a person's linked source stays "
                               "behind." + (" So do the interviews brought in for its sources."
                                            if getattr(wp, "interviews_file", False) else ""))
             src_line.setWordWrap(True)
-            src_line.setStyleSheet(text_style("ink_faint"))
+            src_line.setStyleSheet(text_style("ink_soft"))
             lay.addWidget(src_line)
         self.ticks: List[QCheckBox] = []
         self.boxes: Dict[int, QComboBox] = {}
@@ -457,7 +457,7 @@ class WorldPage(QWidget):
                     theirs = QLabel(f"Theirs: {e.name} · {e.line}")
                     for w in (mine, theirs):
                         w.setWordWrap(True)
-                        w.setStyleSheet(text_style("ink_faint"))
+                        w.setStyleSheet(text_style("ink_soft"))
                         inner.addWidget(w)
                     box = choice_box(e)
                     box.currentIndexChanged.connect(
@@ -465,14 +465,14 @@ class WorldPage(QWidget):
                     inner.addWidget(box)
                     fill = QLabel()
                     fill.setWordWrap(True)
-                    fill.setStyleSheet(text_style("ink_faint"))
+                    fill.setStyleSheet(text_style("ink_soft"))
                     inner.addWidget(fill)
                     self.boxes[i] = box
                     self.fill_labels[i] = fill
                 else:
                     line = QLabel(e.line)
                     line.setWordWrap(True)
-                    line.setStyleSheet(text_style("ink_faint"))
+                    line.setStyleSheet(text_style("ink_soft"))
                     inner.addWidget(line)
                     sw.mark(line)
                 sw.mark(name)

@@ -49,7 +49,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _harness():
@@ -106,16 +106,26 @@ def test_each_kinds_counts_stay_at_their_recorded_figures_and_a_novel_is_unchang
     assert set(k.split(" ", 1)[0] for k in baseline["kinds"]) == set(NEW) | hybrid | offer
     report = h.run(["write"], tmp_path, sizes=[h.COUNT_AT])[h._tag(*h.COUNT_AT)]
     counts = report["counts"]
+    # LF.10: 16 buttons and 25 menu entries on Write, as the writer agreed (LF.6 (a)), are in
+    # the baseline, and the menus filled as they open are counted. Nothing may rise.
     assert h.compare_counts(counts, baseline) == []
     assert counts["screens"]["write"] == {**baseline["screens"]["write"],
                                           "menu_items_itemised":
                                               counts["screens"]["write"]["menu_items_itemised"]}
-    assert counts["right_click"] == baseline["right_click"]                 # a Novel: 7 / 11
+    # A Novel: 6 with nothing chosen (7 until LF.6: reading the whole chapter is in Read
+    # aloud ▾ alone), 11 with words chosen.
+    assert counts["right_click"] == baseline["right_click"] \
+        == {"text_no_selection": 6, "text_selection": 11}
     for kind in NEW:                                    # every main screen of every kind
         for screen in ("write", "plot", "characters", "world", "visuals", "prose_profile",
                        "critique", "video_studio", "publishing", "companion", "planner",
                        "feedback"):
             assert f"{kind} {screen}" in counts["kinds"], (kind, screen)
+        # LF.10: the menus filled as they open (More reports ▾, Add ▾, the Planner's More ▾)
+        # are counted, each at its recorded figure, so that none can grow unseen.
+        for screen in ("companion", "feedback", "planner"):
+            now, base = (d["kinds"][f"{kind} {screen}"]["menu_items"] for d in (counts, baseline))
+            assert now == base > 0, (kind, screen)
     for kind in hybrid:
         assert f"{kind} write" in counts["kinds"] and f"{kind} companion" in counts["kinds"]
     assert "error" not in counts["kinds"]["novel_offer video_studio"]

@@ -88,7 +88,7 @@ class ConsistencyDialog(QDialog):
                       "Only the open chapter's changes can be undone (Ctrl+Z in it); the "
                       "other chapters are changed directly, with no undo.")   # D.14: true words
         hint.setWordWrap(True)
-        hint.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        hint.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         sv.addWidget(hint)
         split.addWidget(side)
         split.setSizes([560, 260])

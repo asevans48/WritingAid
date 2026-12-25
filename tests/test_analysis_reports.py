@@ -39,7 +39,7 @@ class FakeLLM:
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project():
@@ -358,9 +358,9 @@ def test_analyze_menu_entries_run_in_the_critique(qapp, no_real_model, monkeypat
     ce = ChapterEditor(p.manuscript.chapters[0], project=p, manuscript=p.manuscript, parent=mw)
     menu = ce.analyze_btn.menu()
     labels = [a.text() for a in menu.actions() if a.text()]
-    assert labels == ["Critique this chapter (all reports)", "Promises && character consistency",
+    assert labels == ["Critique this chapter…", "Promises && character consistency",
                       "Prose — tone, style && voice", "Characters", "Worldbuilding",
-                      "Plot && pacing", "Writing hints", "Check consistency (names, spellings)…"]
+                      "Plot && pacing", "Writing hints"]            # Check consistency…: Checks ▾ (LF.6)
     hints = next(a for a in menu.actions() if a.text() == "Writing hints")
     hints.trigger()
     qapp.processEvents()

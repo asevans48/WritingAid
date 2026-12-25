@@ -18,7 +18,7 @@ CLEAN = ("The rain fell on the roofs of the town. She walked to the harbor.\n"
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, texts=(TEXT, CLEAN), novella=None):

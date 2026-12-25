@@ -68,7 +68,7 @@ def test_readiness_follows_the_setting(tmp_path):
 
 def test_the_settings_page_has_both_switches(monkeypatch):
     from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.spelling_settings import SpellingOptions
     w = QWidget()
     opts = SpellingOptions(QVBoxLayout(w), {sv.KEY_BRITISH: True})

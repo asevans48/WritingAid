@@ -65,7 +65,7 @@ class KeysNote(QWidget):
         layout.setSpacing(4)
         self.line = QLabel(LINES[self.state])
         self.line.setWordWrap(True)
-        self.line.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        self.line.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         layout.addWidget(self.line)
         self.keep = QCheckBox("Keep them in the file as well")
         self.keep.setToolTip(KEEP_TIP)

@@ -7,6 +7,7 @@ the piece). Nocturne is DESIGN.md's, readable, and chosen only at start.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,7 @@ BEFORE = json.loads((ROOT / "tests" / "data" / "theme_light_before_n1.json").rea
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _lum(hex_colour: str) -> float:
@@ -96,6 +97,12 @@ def test_light_is_todays_app_character_for_character():
     # asked for ("lights pages should be rounded as well", 1 Dec).
     assert now["MODERN_STYLE"].endswith(styles.PAGE_CORNERS)
     now["MODERN_STYLE"] = now["MODERN_STYLE"][:-len(styles.PAGE_CORNERS)]
+    # LF.1: the pickers' chevron comes just before it (23 Dec).
+    assert now["MODERN_STYLE"].endswith(styles.PICKER_ARROW)
+    now["MODERN_STYLE"] = now["MODERN_STYLE"][:-len(styles.PICKER_ARROW)]
+    # LF.8b: what Light's own words need to be read comes before that (24 Dec).
+    assert now["MODERN_STYLE"].endswith(styles.LIGHT_SEEN)
+    now["MODERN_STYLE"] = now["MODERN_STYLE"][:-len(styles.LIGHT_SEEN)]
     now["MODERN_STYLE"] = _without_icons(now["MODERN_STYLE"])
     for key, value in now.items():
         assert value == BEFORE[key], key
@@ -115,10 +122,30 @@ def test_light_in_its_own_process_is_todays_app_too():
     got = _in_theme("light", DUMP)
     from src.ui import styles
     got["MODERN_STYLE"] = _without_icons(
-        got["MODERN_STYLE"].replace(styles.PAGE_CORNERS, ""))   # N.6 and N.12, asked for
+        got["MODERN_STYLE"].replace(styles.PAGE_CORNERS, "")    # N.6 and N.12, asked for
+        .replace(styles.PICKER_ARROW, "")                       # LF.1, the pickers' chevron
+        .replace(styles.LIGHT_SEEN, ""))                        # LF.8b, everything can be seen
     for key in ("COLORS", "MODERN_STYLE", "FLAG_COLOURS", "STAGE_COLOURS", "KINDS",
                 "PRIMARY_BUTTON", "REMOVE_BUTTON", "TINTS"):
         assert got[key] == BEFORE[key], key
+
+
+@pytest.mark.parametrize("theme", ["light", "nocturne"])
+def test_a_pickers_arrow_is_a_picture_that_exists(theme):
+    """LF.1: Light drew the arrow out of borders, which Qt paints as a small
+    grey square. The rule that wins gives a picture and no border."""
+    sheet = _in_theme(theme, DUMP)["MODERN_STYLE"]
+    said = {}
+    for rule in re.findall(r"QComboBox::down-arrow\s*\{([^}]*)\}", sheet):
+        for line in filter(str.strip, rule.split(";")):
+            name, _, value = line.partition(":")
+            if name.strip() == "border":            # takes the earlier edges with it
+                said = {k: v for k, v in said.items() if not k.startswith("border-")}
+            said[name.strip()] = value.strip()
+    picture = re.fullmatch(r"url\((.+)\)", said["image"])
+    assert picture and Path(picture.group(1)).is_file()
+    assert said["border"] == "none"
+    assert not [k for k in said if k.startswith("border-")]
 
 
 def test_nocturne_holds_the_design_and_keeps_every_old_name():

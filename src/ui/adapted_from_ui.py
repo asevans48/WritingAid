@@ -50,12 +50,20 @@ MAX_NOTES = 3
 
 def open_compare(parent: Any, chapter: Any, project_dir: Path, name: str, text: str) -> None:
     """The chapter's Drafts window, the saved copy beside the current text."""
+    from src.ui import blank_version
     from src.ui.revision_dialog import RevisionDialog
+    page = blank_version.page_of(parent, chapter)       # LF.8c: open in Write, maybe with new words
+    if page is not None:
+        page.save_to_model()
     dlg = RevisionDialog(chapter=chapter, project_dir=project_dir,
                          current_content=chapter.content or "",
                          current_html=getattr(chapter, "html_content", "") or "",
                          parent=parent, saved_copy=(name, text))
     dlg.setWindowTitle(f"What changed - {chapter.title}")
+    if page is not None:
+        dlg.page = page
+        dlg.revision_restored.connect(
+            lambda text, rich: page.editor.setHtml(rich) if rich else page.editor.setPlainText(text))
     dlg.exec()
 
 

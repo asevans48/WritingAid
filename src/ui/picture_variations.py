@@ -322,7 +322,7 @@ def paint_heading(painter: Any, option: Any, index: Any) -> bool:
     f = QFont(option.font)
     f.setWeight(QFont.Weight.DemiBold)
     painter.setFont(f)
-    painter.setPen(QColor(theme.color("text-soft")))
+    painter.setPen(QColor(theme.color("ink_soft")))
     r = QRectF(option.rect).adjusted(8, 8, -8, -8)
     text = QFontMetrics(f).elidedText(index.data(Qt.ItemDataRole.DisplayRole) or "",
                                       Qt.TextElideMode.ElideRight, int(r.width()) * 3)

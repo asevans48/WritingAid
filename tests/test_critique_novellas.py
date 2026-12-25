@@ -17,7 +17,7 @@ from src.ui import grader_widget as gw
 
 @pytest.fixture(scope="module")
 def app():
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def chapter(cid, title, text="She went to the pier."):

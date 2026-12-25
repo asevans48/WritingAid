@@ -15,6 +15,7 @@ from PyQt6.QtGui import QColor
 from typing import Optional
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
 from src.ui.styles import T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 class _DownloadWorker(QThread):
@@ -121,14 +122,14 @@ class KnowledgeSettingsWidget(QWidget):
             "The AI tools search these via RAG when generating suggestions."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         layout.addWidget(desc)
 
         # Disk usage bar
         usage_row = QHBoxLayout()
         usage_row.addWidget(QLabel("Disk usage:"))
         self.usage_label = QLabel("calculating...")
-        self.usage_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
+        self.usage_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_soft']};")
         usage_row.addWidget(self.usage_label)
         usage_row.addStretch()
         layout.addLayout(usage_row)
@@ -182,7 +183,7 @@ class KnowledgeSettingsWidget(QWidget):
         layout.addWidget(self.progress_bar)
 
         self.progress_label = QLabel("")
-        self.progress_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_faint']};")
+        self.progress_label.setStyleSheet(f"font-size: 11px; color: {COLORS['ink_soft']};")
         self.progress_label.setVisible(False)
         layout.addWidget(self.progress_label)
 
@@ -203,7 +204,7 @@ class KnowledgeSettingsWidget(QWidget):
         builtin.setText(1, "Always available")
         builtin.setText(2, "62")
         builtin.setText(3, "< 1")
-        builtin.setForeground(1, QColor(f"{COLORS['success_ink']}"))
+        builtin.setForeground(1, QColor(word_ink('success_ink')))
         builtin.setFlags(builtin.flags() & ~Qt.ItemFlag.ItemIsSelectable)
 
         # Registered datasets by category
@@ -226,7 +227,7 @@ class KnowledgeSettingsWidget(QWidget):
                     item.setText(1, "Installed")
                     item.setText(2, f"{count:,}")
                     item.setText(3, f"{size:.1f}")
-                    item.setForeground(1, QColor(f"{COLORS['success_ink']}"))
+                    item.setForeground(1, QColor(word_ink('success_ink')))
                     total_size += size
                 else:
                     item.setText(1, "Not installed")
@@ -257,7 +258,7 @@ class KnowledgeSettingsWidget(QWidget):
                 size = info.get("size_mb", 0)
                 item.setText(2, f"{count:,}")
                 item.setText(3, f"{size:.1f}")
-                item.setForeground(1, QColor(f"{COLORS['success_ink']}"))
+                item.setForeground(1, QColor(word_ink('success_ink')))
                 total_size += size
 
         self.tree.expandAll()

@@ -272,7 +272,7 @@ def test_keep_whole_keeps_the_heading_of_blocks():
 
 def test_no_found_item_is_cut_mid_sentence_in_the_chats_prompt():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from src.ui.main_window import ChatWorker
     ctx = {"rag_context": _chat_lines(20), "reference_context": _chat_lines(8)}
     prompt = ChatWorker("the harbour bell", ctx, "general")._build_context_prompt()

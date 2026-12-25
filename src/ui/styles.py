@@ -428,6 +428,131 @@ PAGE_SHEET = (f"\nEnhancedTextEditor {{\n"
 from pathlib import Path as _Path
 _UI = (_Path(__file__).resolve().parent.parent.parent / "assets" / "ui").as_posix()
 
+# The arrow of a picker and of the size box, in a grey that shows on the
+# theme's field (LF.8b): Light's was 2.6 to 1, and is now its ``ink_faint``.
+ARROW_DOWN, ARROW_UP = (f"{_UI}/arrow-{way}{'' if _theme.is_nocturne() else '-light'}.svg"
+                        for way in ("down", "up"))
+
+# A picker's arrow, the same chevron in both themes (LF.1). Light's own rule
+# above draws a triangle out of borders, which Qt paints as a grey square, so
+# this is added after it: Light's older text is kept as it was.
+PICKER_ARROW = f"""QComboBox::down-arrow {{
+    image: url({ARROW_DOWN});
+    border: none;
+    width: 10px;
+    height: 10px;
+}}
+"""
+
+# Light's words and fills that every screen shares, in the scheme's darker grey
+# and violet, so that they can be read (LF.8b; the writer, 23 Dec: "stick to the
+# color scheme but make sure everything is visible"). Added after Light's older
+# text, which is kept as it was: tabs, a field's grey words when it is empty, the
+# white words on violet, the status bar.
+LIGHT_SEEN = f"""
+QLineEdit, QTextEdit, QPlainTextEdit {{
+    placeholder-text-color: {COLORS['ink_faint']};
+}}
+QTabBar::tab {{
+    color: {COLORS['ink_soft']};
+}}
+QTabBar::tab:selected, QTabBar::tab:hover {{
+    color: {T['accent-ink']};
+}}
+QTabBar::tab:disabled {{
+    color: {COLORS['ink_faint']};
+}}
+QGroupBox::title {{
+    color: {T['accent-ink']};
+}}
+QPushButton[secondary="true"] {{
+    color: {T['accent-ink']};
+}}
+QPushButton:default {{
+    background-color: {T['primary-fill-hover']};
+    border-color: {T['primary-fill-hover']};
+}}
+QPushButton:default:hover {{
+    background-color: {COLORS['primary_ink']};
+}}
+QListWidget::item:selected, QMenu::item:selected {{
+    background-color: {T['primary-fill-hover']};
+}}
+QComboBox QAbstractItemView {{
+    selection-background-color: {T['primary-fill-hover']};
+}}
+QStatusBar, QLabel[muted="true"] {{
+    color: {COLORS['ink_soft']};
+}}
+
+/* LF.14, every screen: where a field ends (a white one on a white card), as
+   Write's panel has had since LF.8b. What only shows words keeps its pale edge,
+   and so does the page. */
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox {{
+    border-color: {T['text-grey-888']};
+}}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:hover {{
+    border-color: {COLORS['primary']};
+}}
+QTextEdit[readOnly="true"], QPlainTextEdit[readOnly="true"], EnhancedTextEditor {{
+    border-color: {T['border-field']};
+}}
+EnhancedTextEditor:focus {{
+    border-color: {COLORS['primary']};
+}}
+/* Words chosen in a field. */
+QLineEdit, QPlainTextEdit {{
+    selection-background-color: {T['primary-fill-hover']};
+    selection-color: {T['on-primary']};
+}}
+/* The chosen row of a tree or a table, as a list's is. */
+QTreeView, QTableView {{
+    selection-background-color: {T['primary-fill-hover']};
+    selection-color: {T['on-primary']};
+}}
+
+/* LF.28: the tick box of a row, in every list, tree and table (the writer, 24 Dec:
+   "we should keep the theme we chose"). It was left to the computer, whose edge was
+   the colour of a list's row. The size is the computer's own, 18 px with its edge,
+   so no word moves. On the chosen row the edge is white. */
+QListView::indicator, QTreeView::indicator, QTableView::indicator {{
+    width: 16px;
+    height: 16px;
+    border: 1px solid {COLORS['ink_faint']};
+    border-radius: 4px;
+    background-color: {COLORS['surface']};
+}}
+QListView::indicator:checked, QTreeView::indicator:checked, QTableView::indicator:checked,
+QListView::indicator:indeterminate, QTreeView::indicator:indeterminate, QTableView::indicator:indeterminate {{
+    background-color: {T['primary-fill-hover']};
+    border-color: {T['primary-fill-hover']};
+    image: url({_UI}/check.svg);
+}}
+QListView::indicator:indeterminate, QTreeView::indicator:indeterminate, QTableView::indicator:indeterminate {{
+    image: url({_UI}/partly.svg);
+}}
+QListView::indicator:disabled, QTreeView::indicator:disabled, QTableView::indicator:disabled {{
+    background-color: {COLORS['surface_muted']};
+    border-color: {T['text-grey-888']};
+}}
+QListView::indicator:checked:disabled, QTreeView::indicator:checked:disabled,
+QTableView::indicator:checked:disabled, QListView::indicator:indeterminate:disabled,
+QTreeView::indicator:indeterminate:disabled, QTableView::indicator:indeterminate:disabled {{
+    background-color: {T['text-grey-888']};
+}}
+QListView::indicator:selected, QTreeView::indicator:selected, QTableView::indicator:selected {{
+    border-color: {T['on-primary']};
+}}
+
+/* A dialog's coloured button while it cannot be pressed (LF.24 (a)): it kept the
+   violet and the white words. ``seen.OFF`` says the same for the others. */
+QPushButton:default:disabled {{
+    background-color: {COLORS['border_strong']};
+    border-color: {COLORS['border_strong']};
+    color: {COLORS['ink_faint']};
+}}
+"""
+
 NOCTURNE_PARTS = f"""
 /* Plain button: no fill, a thin edge; hover lifts it a step. */
 QPushButton {{
@@ -495,13 +620,7 @@ QSpinBox {{
 QComboBox:hover {{
     border-color: {T['border-strong']};
 }}
-QComboBox::down-arrow {{
-    image: url({_UI}/arrow-down.svg);
-    border: none;
-    width: 10px;
-    height: 10px;
-}}
-QComboBox QAbstractItemView {{
+{PICKER_ARROW}QComboBox QAbstractItemView {{
     background-color: {T['card']};
     border: 1px solid {T['border-strong']};
     border-radius: 8px;
@@ -699,8 +818,30 @@ QDialog {{
 }}
 """
 
-if _theme.is_nocturne():
-    MODERN_STYLE += NOCTURNE_PARTS
+# What Nocturne's own words and marks need to be seen (LF.20), after its parts, as
+# ``LIGHT_SEEN`` is after Light's: words that cannot be used yet, on the grey of a
+# coloured button and on a tinted card (they were 2.2 to 2.8 to 1); and the tick
+# boxes of a list's rows, whose edge was the colour of the row. The box is the
+# size it was (18 px with its edge).
+NOCTURNE_SEEN = f"""
+QPushButton:default:disabled, QCheckBox:disabled, QRadioButton:disabled {{
+    color: {T['ink_disabled']};
+}}
+QListView::indicator, QTreeView::indicator, QTableView::indicator {{
+    width: 16px;
+    height: 16px;
+    border: 1px solid {T['border-field']};
+    border-radius: 4px;
+    background-color: {T['panel']};
+}}
+QListView::indicator:checked, QTreeView::indicator:checked, QTableView::indicator:checked {{
+    background-color: {T['primary-fill']};
+    border-color: {T['primary-fill']};
+    image: url({_UI}/check.svg);
+}}
+"""
+
+MODERN_STYLE += NOCTURNE_PARTS + NOCTURNE_SEEN if _theme.is_nocturne() else LIGHT_SEEN + PICKER_ARROW
 
 # The page comes last, so its rules win over the general ones (N.6).
 MODERN_STYLE += PAGE_SHEET if _theme.is_nocturne() else PAGE_CORNERS

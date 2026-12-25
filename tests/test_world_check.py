@@ -17,7 +17,7 @@ from src.models.project import Chapter, Character, Manuscript, WriterProject
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path):

@@ -16,7 +16,7 @@ for folder in ("tests", "scripts"):
 
 from src.ai.companion import Note, ReaderReport  # noqa: E402
 from src.data import companion_state as cs  # noqa: E402
-from src.ui import feedback_sources as fs, feedback_whole, panel_tabs as pt  # noqa: E402
+from src.ui import feedback_sources as fs, feedback_whole, panel_tabs as pt, ui_kit  # noqa: E402
 from test_left_off_feedback import (  # noqa: E402,F401
     TEXT, _done, _editor, _feedback, _project, _settle, _store_readiness, app, fresh_session,
     no_languagetool)
@@ -61,17 +61,15 @@ def test_the_order_and_one_coloured_button(app, ed):  # noqa: F811
     ed._show_right_panel(fw)
     _settle(app, 6)
     view = ed.feedback_sources
-    tops = _tops(ed, fw._entry_widgets[0]["frame"], ed.companion.panel, view.sections[fs.CRITIQUE],
-                 view.sections[fs.IMPROVE], ed.readers_view.import_link, fw.analysis_frame)
-    assert tops == sorted(tops) and len(set(tops)) == 6
+    way, panel = ed.feedback_one_way, ed.companion.panel
+    tops = _tops(ed, way.head, panel.views.bar, panel.sections["fixes"], panel.sections["left_off"],
+                 way.readers, fw._entry_widgets[0]["frame"], fw.analyze_btn)
+    assert tops == sorted(tops) and len(set(tops)) == 7
     assert view.sections[fs.COMPANION].isHidden()            # built, not shown
-    from src.ui.ui_kit import PALETTE
-    coloured = [b.text() for b in fw.findChildren(QPushButton) if b.isVisible()
-                and f"background: {PALETTE['primary']}" in (b.styleSheet() or "").split(":hover")[0]
-                and not b.isCheckable()]
-    assert len(coloured) <= 1 and not any("Analyze" in t for t in coloured)
-    assert fw.analyze_btn.styleSheet() != ed.companion.panel.queue.find_btn.styleSheet() \
-        if hasattr(ed.companion.panel.queue, "find_btn") else True
+    coloured = [b.text() for b in fw.findChildren(QPushButton) if b.isVisibleTo(fw)
+                and ui_kit.PRIMARY_BUTTON in (b.styleSheet() or "")]
+    assert coloured == ["Get feedback on this chapter"]      # LF.5: one, and it is this
+    assert ui_kit.PRIMARY_BUTTON not in panel.queue.accept_btn.styleSheet()
 
 
 def test_a_new_entry_is_brought_into_view(app, ed):  # noqa: F811

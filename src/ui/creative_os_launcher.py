@@ -22,6 +22,7 @@ from src.config.creativeos_config import (
     CreativeOSTool, default_tools, get_creativeos_config,
 )
 from src.ui.styles import COLORS, T  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 class _ToolTile(QFrame):
@@ -76,14 +77,14 @@ class _ToolTile(QFrame):
         desc = QLabel(tool.description)
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc.setWordWrap(True)
-        desc.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 11px;")
+        desc.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 11px;")
         layout.addWidget(desc)
 
         if not tool.available:
             badge = QLabel("Coming Soon")
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
             badge.setStyleSheet(
-                f"color: {T['badge-text']}; font-size: 10px; font-weight: 600; "
+                f"color: {word_ink('badge-text')}; font-size: 10px; font-weight: 600; "
                 f"background-color: {COLORS['surface_hover']}; border-radius: 8px; padding: 2px 8px;")
             layout.addWidget(badge)
 
@@ -131,7 +132,7 @@ class CreativeOSLauncher(QMainWindow):
         header.addWidget(title)
 
         subtitle = QLabel("• Pick a tool to start creating")
-        subtitle.setStyleSheet(f"color: {COLORS['ink_faint']}; font-size: 14px; "
+        subtitle.setStyleSheet(f"color: {COLORS['ink_soft']}; font-size: 14px; "
                                "padding-left: 8px;")
         header.addWidget(subtitle)
         from src.ui import window_look; window_look.launcher_title(title, subtitle)   # N.11
@@ -159,7 +160,7 @@ class CreativeOSLauncher(QMainWindow):
                 "launcher (\"Ask CreativeOS what to do\"). Until then, click "
                 "a tool below.")
             hint.setStyleSheet(
-                f"color: {COLORS['ink_faint']}; font-size: 12px; font-style: italic; "
+                f"color: {COLORS['ink_soft']}; font-size: 12px; font-style: italic; "
                 f"background-color: {COLORS['surface_soft']}; padding: 10px 14px; "
                 f"border-radius: 8px; border: 1px dashed {COLORS['border']};")
             hint.setWordWrap(True)
@@ -216,9 +217,9 @@ class CreativeOSLauncher(QMainWindow):
 
         self.ask_btn = QPushButton("Go")
         self.ask_btn.setStyleSheet(
-            f"QPushButton {{ background-color: {T['info-fill']}; color: {T['on-primary']}; "
+            f"QPushButton {{ background-color: {word_ink('info-fill', 'on-primary')}; color: {T['on-primary']}; "
             "border: none; border-radius: 6px; padding: 6px 16px; }"
-            f"QPushButton:hover {{ background-color: {T['info-fill-hover']}; }}")
+            f"QPushButton:hover {{ background-color: {word_ink('info-fill-hover', 'on-primary')}; }}")
         self.ask_btn.clicked.connect(self._ask_submitted)
         layout.addWidget(self.ask_btn)
 

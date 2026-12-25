@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 _chart_serial = [0]
 
@@ -76,7 +77,7 @@ def scene_line(issues: Any, comp: Any, index: int) -> str:
     change = f" · <a href='{issues._link('plan', m.key)}'>change</a>"
     if not m.event_ids:
         why = "your choice" if m.source == "yours" else "no planned event shares its words"
-        return (f"<br><span style='color:{PALETTE['warning_ink']}'>Not in the plan</span>"
+        return (f"<br><span style='color:{word_ink('warning_ink')}'>Not in the plan</span>"
                 f"<span style='color:{PALETTE['ink_faint']}'> ({why})</span>{change}")
     from src.ui.kind_html import mine                     # F.15: the writer's own words
     labels = "; ".join(mine(_e(comp.event(i).label)) for i in m.event_ids if comp.event(i))
@@ -90,11 +91,11 @@ def after_html(comp: Any) -> str:
     if comp is None:
         return ""
     if not comp.missing:
-        return (f"<div style='color:{PALETTE['success_ink']}'>Every planned event has a "
+        return (f"<div style='color:{word_ink('success_ink')}'>Every planned event has a "
                 "scene.</div>")
     from src.ui.kind_html import mine                     # F.15: the writer's own words
     rows = "".join(f"<li>{mine(_e(e.label))}</li>" for e in comp.missing)
-    return (f"<div style='color:{PALETTE['warning_ink']}; font-weight:bold'>Planned, not "
+    return (f"<div style='color:{word_ink('warning_ink')}; font-weight:bold'>Planned, not "
             f"found in the draft ({len(comp.missing)}):</div><ul style='margin-top:2px'>"
             f"{rows}</ul><div style='color:{PALETTE['ink_faint']}'>Matched by shared names "
             "and words, so check it: “change” beside a scene puts it right.</div>")
@@ -104,7 +105,7 @@ def no_plan_html(issues: Any) -> str:
     if _project(issues) is None:
         return ""
     return (f"<div style='color:{PALETTE['ink_faint']}'>No planned events for this chapter "
-            "to compare with. Add them in the chapter's outline in the side panel.</div>")
+            "to compare with. Add them on Write, in Planner ▸ Events.</div>")
 
 
 # ── The chart ───────────────────────────────────────────────────────
@@ -173,11 +174,11 @@ def chart_html(issues: Any, chapter_report: Any, text: str) -> str:
     n_ch = len({p.chapter_id for p in points})
     scope = "the book" if n_ch > 1 else "this chapter"
     if tension:
-        legend = (f"<span style='color:{PALETTE['error_ink']}'>—</span> tension, from the "
+        legend = (f"<span style='color:{word_ink('error_ink')}'>—</span> tension, from the "
                   f"model · <span style='color:{PALETTE['primary_border']}'>■</span> words per "
                   "scene")
     else:
-        legend = (f"<span style='color:{PALETTE['primary']}'>■</span> words per scene"
+        legend = (f"<span style='color:{word_ink('primary')}'>■</span> words per scene"
                   + (" (this chapter in colour)" if n_ch > 1 else "")
                   + f" · <span style='color:{PALETTE['accent_ink']}'>—</span> share in "
                   "dialogue. Without a model this shows pacing, not tension.")

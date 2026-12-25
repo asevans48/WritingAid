@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.ui_kit import PALETTE, make_main, plain, stay_plain  # one look (D.8)
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 _KEEP = "keep"
@@ -63,7 +64,7 @@ class _ParagraphRow(QFrame):
 
         head = QLabel(
             f"<b>Paragraph {self._index + 1}</b> "
-            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_soft']};font-size:10px;'>"
             f"({len(self._source_text)} chars)</span>")
         outer.addWidget(head)
 
@@ -80,7 +81,7 @@ class _ParagraphRow(QFrame):
 
         # Working text — what ends up in the new draft.
         work_label = QLabel(
-            f"<span style='color:{PALETTE['ink_faint']};font-size:10px;'>"
+            f"<span style='color:{PALETTE['ink_soft']};font-size:10px;'>"
             "Your version (edits go in here):</span>")
         outer.addWidget(work_label)
         self._work_box = QPlainTextEdit()
@@ -98,12 +99,12 @@ class _ParagraphRow(QFrame):
         actions = QHBoxLayout()
         actions.setSpacing(6)
         self._keep_btn = self._mk_action_btn(
-            "✓ Keep", PALETTE['success_ink'], _KEEP,
+            "✓ Keep", word_ink('success_ink', 'on-primary'), _KEEP,
             "Keep this paragraph (uses the working text exactly as "
             "shown above).")
         actions.addWidget(self._keep_btn)
         self._reject_btn = self._mk_action_btn(
-            "✗ Reject", PALETTE['error_ink'], _REJECT,
+            "✗ Reject", word_ink('error_ink', 'on-primary'), _REJECT,
             "Drop this paragraph from the new draft.")
         actions.addWidget(self._reject_btn)
         reset_btn = QPushButton("↺ Reset to source")
@@ -308,7 +309,7 @@ class CheckpointManifestDialog(QDialog):
             empty = QLabel(
                 "<i>(no paragraphs detected — source text is empty "
                 "or whitespace-only)</i>")
-            empty.setStyleSheet(f"color:{PALETTE['ink_faint']};padding:20px;")
+            empty.setStyleSheet(f"color:{PALETTE['ink_soft']};padding:20px;")
             scroll_lay.addWidget(empty)
         else:
             ai_cb = (self._on_ask_ai
@@ -371,9 +372,9 @@ class CheckpointManifestDialog(QDialog):
         emit_count = kept + edited
         self._counter_label.setText(
             f"<b>{len(self._rows)}</b> paragraphs in source · "
-            f"<span style='color:{PALETTE['success_ink']};'>kept {kept}</span> · "
-            f"<span style='color:{PALETTE['warning']};'>edited {edited}</span> · "
-            f"<span style='color:{PALETTE['error_ink']};'>rejected {rejected}</span>"
+            f"<span style='color:{word_ink('success_ink')};'>kept {kept}</span> · "
+            f"<span style='color:{word_ink('warning')};'>edited {edited}</span> · "
+            f"<span style='color:{word_ink('error_ink')};'>rejected {rejected}</span>"
             f"  →  new draft will have <b>{emit_count}</b> paragraphs")
         self._save_btn.setEnabled(emit_count > 0)
 

@@ -10,7 +10,7 @@ from tests.conftest import _close_windows
 
 @pytest.fixture(scope="module")
 def app():
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_a_window_let_go_is_deleted_and_another_is_not(app):
@@ -153,3 +153,190 @@ def test_no_new_timer_touches_a_window_without_looking():
                      "manuscript_editor.py", "passage_changes.py", "release_calendar_ui.py",
                      "review_cards.py", "source_links_ui.py", "timeline_links_ui.py",
                      "video_studio/bring_in_ui.py", "window_start.py"}
+
+
+def test_no_timer_is_given_a_signals_emit():
+    """PyQt keeps no hold on the window whose signal it is: with the window
+    gone, the timer reads freed memory and the app ends (LF.15; the writer's
+    own app, as it was closed, 23 Dec)."""
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "src"
+    assert [p.name for p in sorted(root.rglob("*.py")) if not p.name.startswith("._")
+            and re.search(r"singleShot\([^)]*\.emit\)", p.read_text(encoding="utf-8"))] == []
+
+
+def test_a_reading_that_starts_or_stops_as_its_editor_goes(app, monkeypatch):
+    """The reading's word (closing the window stops it) reaches an editor that
+    is there, and is let be for one that has gone. This ended the process."""
+    from src.ui.enhanced_text_editor import EnhancedTextEditor
+    monkeypatch.setattr(EnhancedTextEditor, "_init_tts", lambda self: None)
+    told = []
+    for gone in (False, True):
+        ed = EnhancedTextEditor()
+        ed.tts_started.connect(lambda: told.append("started"))
+        ed.tts_stopped.connect(lambda: told.append("stopped"))
+        ed._on_tts_start()
+        ed._on_tts_end()
+        if gone:
+            sip.delete(ed)
+        for _ in range(5):
+            app.processEvents()
+        assert told == ["started", "stopped"]
+        if not gone:
+            sip.delete(ed)
+
+
+# ── What the voice says from its own thread (LF.19) ───────────────────
+
+@pytest.fixture
+def voice(monkeypatch):
+    """Read aloud with an online voice that is not there: the real service and
+    its real thread, with no sound and nothing asked of the network."""
+    import sys
+    from types import SimpleNamespace
+    from src.services import tts_service
+    from src.ui.enhanced_text_editor import EnhancedTextEditor
+    svc = tts_service.TTSService()
+    svc.set_engine(tts_service.TTSEngine.EDGE)
+    asked = []
+
+    class Communicate:
+        fault = "no answer from the voice"
+        waits = None
+
+        def __init__(self, text, _voice):
+            asked.append(text)
+
+        async def save(self, path):
+            if self.waits is not None:
+                assert self.waits.wait(10)
+            if self.fault:
+                raise RuntimeError(self.fault)
+
+    svc.fake, svc.asked, svc.played = Communicate, asked, []
+    monkeypatch.setitem(sys.modules, "edge_tts", SimpleNamespace(Communicate=Communicate))
+    monkeypatch.setattr(svc, "_play_pausable", lambda path, *a: svc.played.append(path))
+    monkeypatch.setattr(tts_service, "_tts_service", svc)
+    monkeypatch.setattr(EnhancedTextEditor, "_apply_tts_settings", lambda self: None)
+    yield svc
+    svc.stop()
+
+
+def _reader(told, name=""):
+    from src.ui.enhanced_text_editor import EnhancedTextEditor
+    ed = EnhancedTextEditor()
+    ed.tts_started.connect(lambda: told.append(name + "started"))
+    ed.tts_stopped.connect(lambda: told.append(name + "stopped"))
+    ed.tts_error.connect(lambda words: told.append(name + words))
+    ed.tts_progress.connect(lambda words: told.append(name + words))
+    return ed
+
+
+def _said(app, svc, thread=None):
+    """Its thread has ended, so all it had to say is on its way; then our turns."""
+    thread = thread or svc._speech_thread
+    thread.join(10)
+    assert not thread.is_alive()
+    for _ in range(10):
+        app.processEvents()
+
+
+def test_a_voice_that_fails_in_its_own_thread_is_heard_of(app, voice):
+    """The reading just stopped: a timer started in the voice's thread never rang."""
+    told = []
+    ed = _reader(told)
+    ed.speak_text("The pier was dark.")
+    _said(app, voice)
+    assert told == ["started", "no answer from the voice", "stopped"]
+    sip.delete(ed)
+
+
+def test_a_reading_of_many_paragraphs_fails_once(app, voice):
+    """Each paragraph would have failed, each with a box; the rest is not tried."""
+    told = []
+    ed = _reader(told)
+    voice.set_paragraph_pause_ms(1)
+    ed.speak_text("One.\n\nTwo.\n\nThree.")
+    _said(app, voice)
+    assert told == ["started", "no answer from the voice", "stopped"] and voice.asked == ["One."]
+    sip.delete(ed)
+
+
+def test_a_paragraph_with_no_words_is_a_silence_not_a_failure(app, voice):
+    voice.fake.fault = ""
+    voice.set_paragraph_pause_ms(1)
+    voice.speak("One.\n\n* * *\n\nTwo.")
+    _said(app, voice)
+    assert voice.asked == ["One.", "Two."] and len(voice.played) == 2
+
+
+def test_a_voice_that_ends_is_heard_of_once_and_in_order(app, voice):
+    """A second reading begun before the window had its turn: its start comes
+    after the first one's end, or the button would say nothing is read."""
+    told = []
+    ed = _reader(told)
+    voice.fake.fault = ""
+    for text in ("One.", "Two."):
+        ed.speak_text(text)
+        voice._speech_thread.join(10)
+    _said(app, voice)
+    assert told == ["started", "Playing audio...", "stopped"] * 2
+    sip.delete(ed)
+
+
+def test_an_editor_let_go_while_the_voice_runs_hears_nothing(app, voice):
+    import threading
+    told = []
+    voice.fake.waits = threading.Event()
+    ed = _reader(told)
+    ed.speak_text("The pier was dark.")
+    thread = voice._speech_thread
+    for _ in range(5):
+        app.processEvents()
+    sip.delete(ed)
+    voice.fake.waits.set()
+    _said(app, voice, thread)
+    assert told == ["started"]
+
+
+def test_a_reading_the_writer_stopped_has_not_failed(app, voice):
+    import threading
+    told = []
+    voice.fake.waits = threading.Event()
+    ed = _reader(told)
+    ed.speak_text("The pier was dark.")
+    thread = voice._speech_thread
+    ed.stop_speaking()                                   # let go of, still being made
+    voice.fake.waits.set()
+    _said(app, voice, thread)
+    assert told[0] == "started" and set(told[1:]) == {"stopped"}
+    sip.delete(ed)
+
+
+def test_the_voice_speaks_to_the_editor_that_reads(app, voice):
+    """Not to the one made last: the next chapter's, built ahead and not seen."""
+    import threading
+    told = []
+    voice.fake.waits = threading.Event()
+    reads, before = _reader(told, "reads "), _reader(told, "before ")
+    reads.speak_text("The pier was dark.")
+    after = _reader(told, "after ")                      # built while it reads
+    voice.fake.waits.set()
+    _said(app, voice)
+    assert told == ["reads started", "reads no answer from the voice", "reads stopped"]
+    assert voice._on_end.__self__ is reads
+    for ed in (reads, before, after):
+        sip.delete(ed)
+
+
+def test_the_words_for_a_voice_that_failed():
+    from src.ui import voice_says as vs
+    assert vs.failed_words("No sound.", "kokoro") == (
+        "Read aloud has stopped, because the voice failed (Kokoro).\n\n"
+        "What went wrong: No sound.\n\n"
+        "To hear it, choose another voice in Settings ▸ Voice & Audio, then click Read aloud again.")
+    assert "needs the internet" in vs.failed_words("no host", "edge")
+    assert "it gave no reason" in vs.failed_words("", "system")
+    long = vs.failed_words("line\n" * 500 + "RuntimeError: out of room", "vibevoice")
+    assert "out of room" in long and len(long) < 700

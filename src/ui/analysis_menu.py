@@ -159,7 +159,7 @@ def tab_links(kind: Any) -> str:
     links = [f"<a href='analysis:again:{key}'>Run again</a>",
              f"<a href='analysis:copy:{key}'>Copy</a>"]
     return (f"<p style='font-size:12px; color:{PALETTE['ink_faint']};'>"
-            "From 🔍 Analyze ▾ in Write · " + " · ".join(links) + "</p>")
+            "From More reports ▾ in Write's Feedback · " + " · ".join(links) + "</p>")
 
 
 def on_link(grader, url: str) -> None:

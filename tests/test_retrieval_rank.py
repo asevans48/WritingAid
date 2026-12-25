@@ -221,7 +221,7 @@ def test_the_gate_fails_when_a_never_item_is_given():
 @pytest.fixture(scope="module")
 def bench(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])     # noqa: F841
+    app = QApplication.instance()     # noqa: F841
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("rank")

@@ -26,6 +26,7 @@ from PyQt6.QtWidgets import (
 )
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 def _human_bytes(n: int) -> str:
@@ -147,7 +148,7 @@ class ProjectCheckpointsDialog(QDialog):
             f"QPushButton {{ background-color:{T['remove-fill']};color:{T['on-primary']};"
             " padding:6px 14px;border-radius:5px;font-weight:bold; }"
             f"QPushButton:hover {{ background-color:{T['remove-fill-press']}; }}"
-            f"QPushButton:disabled {{ background-color:{T['remove-fill-faint']}; }}")
+            f"QPushButton:disabled {{ background-color:{word_ink('remove-fill-faint', 'on-primary', least=3.0)}; }}")
         self._restore_btn.setEnabled(False)
         self._restore_btn.clicked.connect(self._on_restore)
         actions.addWidget(self._restore_btn)

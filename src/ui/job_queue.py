@@ -58,11 +58,11 @@ DIED = "The book check stopped with an error. Chapters already judged are kept."
 
 #: kind → what it is called (one line per kind).
 KINDS: Dict[str, str] = {job_store.KIND_BOOK: "Book check",
-                         job_store.KIND_TESTS: "Read for the Tests tab",    # L.5
+                         job_store.KIND_TESTS: "Read for the tests in Feedback",    # L.5
                          job_store.KIND_READER: "Reader's eye",             # P.7
                          job_store.KIND_RELATION: "How they see each other"}  # C.10
 #: "The … for <name> stopped with an error", for each kind but the book check.
-_THE = {job_store.KIND_TESTS: "The read for the Tests tab",
+_THE = {job_store.KIND_TESTS: "The read for the tests in Feedback",
         job_store.KIND_READER: "The reader's eye read",
         job_store.KIND_RELATION: "The read of how they see each other"}   # C.10
 
@@ -76,7 +76,7 @@ def _say(project: Any, text: str) -> str:
 
 
 def _the(job: Dict[str, Any]) -> str:
-    """"The book check" (as before), or "The read for the Tests tab" (L.5)."""
+    """"The book check" (as before), or "The read for the tests in Feedback" (L.5)."""
     return _THE.get(job.get("kind"), "The book check")
 
 
@@ -611,7 +611,7 @@ class JobQueue(QObject):
                 job_store.update(project, jid, state="done", why="", finished=job_store.now(),
                                  done=total, total=total, tasks={}, gone_since=None)
                 if getattr(report, "no_model", False):
-                    self._notice("No model is set up, so nothing was read for the Tests tab."
+                    self._notice("No model is set up, so nothing was read for the tests in Feedback."
                                  if tests else "No model is set up, so nothing was read with "
                                  "a reader's eye." if reader else
                                  "No model is set up, so nothing was read of how they see "
@@ -620,7 +620,7 @@ class JobQueue(QObject):
                 elif tests:
                     n = len(getattr(report, "read", []) or [])
                     kept = int(getattr(report, "skipped", 0) or 0)
-                    self._notice(_say(project, f"Read for the Tests tab: {n} chapter"
+                    self._notice(_say(project, f"Read for the tests in Feedback: {n} chapter"
                                                f"{'s' if n != 1 else ''} read"
                                                + (f"; {kept} unchanged since the last read."
                                                   if kept else ".")))

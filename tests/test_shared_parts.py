@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _run(code: str, theme: str = "nocturne", scale: str = "compact"):
@@ -50,7 +50,7 @@ app.setStyleSheet(get_modern_style())
 # ── Light: every part as it was ──────────────────────────────────────────
 
 def test_light_parts_are_the_old_strings(app):
-    from src.ui import ui_kit
+    from src.ui import seen, ui_kit
     from src.ui.styles import COLORS
     frame = ui_kit.card()
     assert frame.styleSheet() == (
@@ -68,10 +68,11 @@ def test_light_parts_are_the_old_strings(app):
         f"QPushButton:checked {{ background: {COLORS['primary_tint']};"
         f" color: {COLORS['primary_ink']}; }}")
     assert ui_kit.empty_state("Nothing yet").styleSheet() == (
-        f"color: {COLORS['ink_faint']}; font-style: italic; padding: 12px;")
+        f"color: {COLORS['ink_soft']}; font-style: italic; padding: 12px;")     # LF.14: read on the window's grey
     from PyQt6.QtWidgets import QPushButton
     removed = ui_kit.make_remove(QPushButton("Delete"))
-    assert removed.styleSheet() == ui_kit.REMOVE_BUTTON + "QPushButton { padding: 6px 14px; font-weight: 500; }"
+    assert removed.styleSheet() == ui_kit.REMOVE_BUTTON + seen.REMOVE + (       # LF.14: not usable yet, readable
+        "QPushButton { padding: 6px 14px; font-weight: 500; }")
     assert "NOCTURNE_PARTS" not in ui_kit.__dict__
     from src.ui import styles
     assert styles.NOCTURNE_PARTS not in styles.get_modern_style()

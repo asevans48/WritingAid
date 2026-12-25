@@ -110,7 +110,7 @@ class FaunaEditor(QDialog):
                 self.planets_layout.addWidget(checkbox)
         else:
             no_planets_label = QLabel("No planets available. Create planets in Star Systems first.")
-            no_planets_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic; font-size: 11px;")
+            no_planets_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-style: italic; font-size: 11px;")
             self.planets_layout.addWidget(no_planets_label)
 
         habitat_layout.addWidget(self.planets_container)
@@ -402,7 +402,7 @@ class FaunaBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Manage animal species and creatures")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)

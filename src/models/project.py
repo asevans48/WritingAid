@@ -7,8 +7,11 @@ from pathlib import Path
 import json
 import os
 import re
+import sys
+from uuid import uuid4
 
 from src.data import safe_store
+from src.models.whole_folder import rmtree
 
 # Folder (relative to the project dir) holding the main manuscript's
 # chapter folders. Subprojects get their own root under SUBPROJECTS_DIR
@@ -33,24 +36,18 @@ def _is_metadata_file(path: Path) -> bool:
     return path.name.startswith("._") or path.name == ".DS_Store"
 
 
-def _remove_tree(path: Path) -> bool:
+def _remove_tree(path: Path, version: Any = sys.version_info) -> bool:
     """Delete a folder tree; True if it's gone afterwards.
 
     Tolerates files vanishing mid-delete — on exFAT macOS removes a
     file's "._" companion automatically, and a plain rmtree then fails
     with "No such file or directory" half-way through the folder.
     """
-    import shutil
-
-    def _ignore_missing(func, p, exc):
-        if isinstance(exc, FileNotFoundError):
-            return
-        raise exc
     for _attempt in range(2):
         if not path.exists():
             break
         try:
-            shutil.rmtree(path, onexc=_ignore_missing)
+            rmtree(path, version)
         except OSError as e:
             print(f"  Warning: could not fully remove {path}: {e}")
     sidecar = path.with_name(f"._{path.name}")
@@ -536,6 +533,11 @@ class Chapter(BaseModel):
     folder_root: str = MAIN_CHAPTERS_ROOT
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
+    # LF.8e: a saved draft's (ManuscriptDraft says so; never stored). A folder
+    # it names is another chapter's, so it can neither move nor delete one.
+    _of_a_draft: bool = PrivateAttr(default=False)
+    # LF.23b: the version in use has no file that can be read (``missing_version``)
+    _stand_in: Any = PrivateAttr(default=None)
 
     # --- Folder management ---
 
@@ -567,14 +569,16 @@ class Chapter(BaseModel):
         (folder_path, revision file_paths, legacy file_path) so that the
         chapter content is not lost after reordering.
 
+        One chapter alone: it cannot know whose folder is whose, nor undo a
+        move made half-way. The Write screen moves them with
+        ``folder_moves.renumber``, which does (LF.11).
+
         Args:
             new_number: The new chapter number (1-based)
             project_dir: Root project directory
         Returns:
             True if relocation succeeded or was unnecessary
         """
-        import shutil
-
         old_folder = self.folder_path
         self.number = new_number
         new_folder = self._folder_name()
@@ -588,6 +592,9 @@ class Chapter(BaseModel):
             self.folder_path = new_folder
             return True
 
+        if self._of_a_draft:
+            return False
+
         old_path = project_dir / old_folder
         new_path = project_dir / new_folder
 
@@ -596,9 +603,9 @@ class Chapter(BaseModel):
             # If the target already exists (e.g. two chapters swapping),
             # move to a temporary name first to avoid collisions.
             if new_path.exists():
-                tmp_path = project_dir / f"{self._chapter_root()}/_tmp_relocate_{self.id[:8]}"
+                tmp_path = project_dir / f"{self._chapter_root()}/_tmp_relocate_{uuid4().hex[:8]}"
                 try:
-                    shutil.move(str(old_path), str(tmp_path))
+                    os.rename(old_path, tmp_path)
                 except Exception:
                     return False
                 # Store the temp path; the caller must finalize after all
@@ -607,7 +614,7 @@ class Chapter(BaseModel):
             else:
                 new_path.parent.mkdir(parents=True, exist_ok=True)
                 try:
-                    shutil.move(str(old_path), str(new_path))
+                    os.rename(old_path, new_path)
                 except Exception:
                     return False
 
@@ -627,49 +634,52 @@ class Chapter(BaseModel):
         When two chapters swap positions, both folders need to move through a
         temp directory to avoid overwriting each other. Call this after all
         chapters have been relocated to move temp folders to their final names.
+        A folder already at the final name is never removed (LF.11): this
+        chapter then names the temporary one, which holds its files.
         """
-        import shutil
         tmp_path = getattr(self, '_pending_relocate_tmp', None)
         if tmp_path and Path(tmp_path).exists():
             final_path = project_dir / self.folder_path
-            final_path.parent.mkdir(parents=True, exist_ok=True)
-            if final_path.exists():
-                # Safety: don't overwrite — this shouldn't happen
-                shutil.rmtree(str(final_path), ignore_errors=True)
-            shutil.move(tmp_path, str(final_path))
+            try:
+                if final_path.exists():
+                    raise FileExistsError(f"{self.folder_path} is another's")
+                os.rename(tmp_path, final_path)
+            except OSError as e:
+                print(f"  {tmp_path} is kept under that name: {e}")
+                from src.data.chapter_move import _repoint
+                _repoint(self, self.folder_path, Path(tmp_path).relative_to(project_dir).as_posix())
             del self._pending_relocate_tmp
 
     def delete_folder(self, project_dir: Path) -> bool:
-        """Delete the entire chapter folder from disk."""
-        if not self.folder_path:
+        """The chapter's folder leaves the chapters' own: it is moved to the
+        project's ``_deleted`` folder, not erased here (LF.17). True only when
+        it was; the Write screen, which must say why not, asks
+        ``folder_moves.put_aside`` itself."""
+        if not self.folder_path or self._of_a_draft:
             return False
-        import shutil
-        folder = project_dir / self.folder_path
+        from src.models import folder_moves
         try:
-            if folder.exists():
-                shutil.rmtree(folder, ignore_errors=True)
-                return True
-        except (FileNotFoundError, OSError):
-            # Folder may not exist yet (unsaved chapter) or be on
-            # an external drive with filesystem timing issues
-            pass
-        return False
+            return bool(folder_moves.put_aside([self], project_dir))
+        except folder_moves.Refused as e:
+            print(f"  {self.folder_path} is kept where it is: {e.why}")
+            return False
 
     # --- Revision management ---
 
-    def add_revision(self, notes: str = "", html_content: str = "",
-                     content: str = "", project_dir: Path = None):
+    def add_revision(self, notes: str = "", html_content: Optional[str] = None,
+                     content: Optional[str] = None, project_dir: Path = None):
         """Create a new revision from current content (or provided content).
+        None is "nothing given"; "" is an empty text (LF.8c).
 
         Args:
             notes: Optional revision notes
-            html_content: Optional HTML content
+            html_content: Optional HTML content (defaults to self.html_content)
             content: Content for the revision (defaults to self.content)
             project_dir: If provided, saves revision file to disk
         """
-        rev_content = content or self.content
-        rev_html = html_content or self.html_content
-        rev_num = len(self.revisions) + 1
+        rev_content = self.content if content is None else content
+        rev_html = self.html_content if html_content is None else html_content
+        rev_num = self._next_revision_number()   # LF.8c: never the number of one that is kept
         rev_file = f"{self.folder_path}/revision_{rev_num:03d}.md" if self.folder_path else ""
 
         revision = ChapterRevision(
@@ -691,13 +701,19 @@ class Chapter(BaseModel):
 
         return revision
 
-    def create_blank_revision(self, project_dir: Path = None, notes: str = "Blank revision"):
-        """Create an empty revision for starting a fresh rewrite."""
-        return self.add_revision(notes=notes, content="", html_content="",
-                                 project_dir=project_dir)
+    def create_blank_revision(self, project_dir: Path = None, notes: str = "Blank revision",
+                              html: str = ""):
+        """Create an empty revision for starting a fresh rewrite; what was there is
+        kept in the one before it first (LF.8c, ``blank_version``)."""
+        from src.models import blank_version
+        return blank_version.start(self, project_dir, notes, html)
 
     def set_active_revision(self, revision_number: int, project_dir: Path = None):
-        """Switch the active revision. Loads content from that revision."""
+        """Switch the active revision. Loads content from that revision. False, and
+        nothing changed, when its words cannot be read (LF.23b)."""
+        from src.models import missing_version
+        if missing_version.lost(self, revision_number, project_dir):
+            return False
         for rev in self.revisions:
             if rev.revision_number == revision_number:
                 self.active_revision_number = revision_number
@@ -711,6 +727,7 @@ class Chapter(BaseModel):
                     self.content = rev.content
                 self.html_content = rev.html_content
                 self.word_count = len(self.content.split()) if self.content else 0
+                missing_version.over(self)
                 return True
         return False
 
@@ -737,6 +754,9 @@ class Chapter(BaseModel):
         for rev in self.revisions:
             rev.file_path = f"{self.folder_path}/revision_{rev.revision_number:03d}.md"
 
+        from src.models import missing_version
+        if missing_version.holds(self, project_dir):   # LF.23b: another version's words, and nothing typed
+            return True
         for rev in self.revisions:
             if rev.revision_number == self.active_revision_number:
                 full_path = project_dir / rev.file_path
@@ -749,6 +769,7 @@ class Chapter(BaseModel):
                 rev.html_content = self.html_content
                 rev.word_count = len(self.content.split()) if self.content else 0
                 safe_store.write_text_if_changed(full_path, self.content)
+                missing_version.over(self)
                 return True
         return False
 
@@ -933,35 +954,9 @@ class Chapter(BaseModel):
 
     def load_content_from_file(self, project_dir: Path) -> bool:
         """Load chapter content from folder-based revision files."""
-        # Try folder-based loading first
-        if self.folder_path:
-            active_rev = self._get_active_revision()
-            if active_rev and active_rev.file_path:
-                full_path = project_dir / active_rev.file_path
-                if full_path.exists():
-                    self.content = full_path.read_text(encoding='utf-8')
-                    self.word_count = len(self.content.split()) if self.content else 0
-                    return True
-
-                # Revision path may be stale after a crash during chapter move.
-                # Try deriving the expected path from current folder_path.
-                expected_path = project_dir / self.folder_path / f"revision_{active_rev.revision_number:03d}.md"
-                if expected_path.exists():
-                    self.content = expected_path.read_text(encoding='utf-8')
-                    self.word_count = len(self.content.split()) if self.content else 0
-                    # Fix the stale path
-                    active_rev.file_path = f"{self.folder_path}/revision_{active_rev.revision_number:03d}.md"
-                    return True
-
-            # Last resort: scan the folder for any revision file
-            folder = project_dir / self.folder_path
-            if folder.exists():
-                for rev_file in sorted(folder.glob("revision_*.md"), reverse=True):
-                    content = rev_file.read_text(encoding='utf-8')
-                    if content and content.strip():
-                        self.content = content
-                        self.word_count = len(self.content.split())
-                        return True
+        if self.folder_path:                      # LF.23b: and says when they are another version's
+            from src.models import missing_version
+            return missing_version.load(self, project_dir)
 
         # Legacy fallback: flat file
         if self.file_path:
@@ -1025,7 +1020,8 @@ class Chapter(BaseModel):
         """Return the next unused revision number for this chapter."""
         if not self.revisions:
             return 1
-        return max(r.revision_number for r in self.revisions) + 1
+        from src.models import missing_version
+        return missing_version.next_number(self, max(r.revision_number for r in self.revisions) + 1)
 
     def promote_revision(self, revision_number: int,
                          label: str = "") -> Optional[ChapterRevision]:
@@ -1200,6 +1196,10 @@ class ManuscriptDraft(BaseModel):
     subproject_id: Optional[str] = None
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
+
+    def model_post_init(self, __context) -> None:
+        for chapter in self.chapters:
+            chapter._of_a_draft = True               # LF.8e
 
 
 class GeneratedImage(BaseModel):
@@ -1585,8 +1585,9 @@ class WriterProject(BaseModel):
                           project_file: Optional[str] = None) -> bool:
         """Drop a subproject, its chapters and its drafts.
 
-        By default its folder is moved to ``subprojects/_deleted/`` so it
-        can be recovered by hand; ``permanently=True`` erases it.
+        By default its folder is moved to ``subprojects/_deleted/`` with all
+        that the project file had of it (``dropped_subproject``, LF.25), so that
+        it can be put back; ``permanently=True`` erases it.
 
         With ``project_file`` the project is saved *before* any folder is
         touched, so a crash can never leave the project file pointing at
@@ -1600,11 +1601,16 @@ class WriterProject(BaseModel):
             project_dir = Path(project_file).parent
         was_active = self.active_subproject_id == subproject_id
         before_subprojects, before_drafts = list(self.subprojects), list(self.drafts)
+        kept = None
+        if project_dir and not permanently and _SAFE_SUBPROJECT_ID.match(subproject_id):
+            from src.models import dropped_subproject
+            kept = dropped_subproject.keep(self, sp, project_dir)   # LF.25: whole, or it is not dropped
+        from src.models import subproject_studios; pins = dict(subproject_studios.pins(self))
         if was_active:
             self.activate_subproject(None)
         self.subprojects = [s for s in self.subprojects if s.id != subproject_id]
         self.drafts = [d for d in self.drafts if d.subproject_id != subproject_id]
-        from src.models import subproject_studios; subproject_studios.resplit(self)   # B.1: its cards to the shared
+        subproject_studios.resplit(self)   # B.1: its cards to the shared
         if project_file:
             try:
                 self.save_project(project_file)
@@ -1612,13 +1618,15 @@ class WriterProject(BaseModel):
                 # Nothing on disk changed — put the subproject back.
                 self.subprojects, self.drafts = before_subprojects, before_drafts
                 self._normalize_manuscript_roots()
-                subproject_studios.resplit(self)   # B.1: its Studio back
+                subproject_studios.pins(self).update(pins)   # LF.25: those tied to no chapter too
+                subproject_studios.split_loaded(self)   # B.1: its Studio back
                 if was_active:
                     self.activate_subproject(subproject_id)
+                if kept:
+                    kept.undo()
                 raise
         self._cleanup_leftovers = []
         if project_dir and _SAFE_SUBPROJECT_ID.match(subproject_id):
-            import shutil
             src = Path(project_dir) / SUBPROJECTS_DIR / subproject_id
             if src.is_dir():
                 # The drop is already saved; a file-system hiccup from here
@@ -1628,14 +1636,11 @@ class WriterProject(BaseModel):
                     if permanently:
                         removed = _remove_tree(src)
                     else:
-                        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-                        dest = Path(project_dir) / SUBPROJECTS_DIR / "_deleted" / f"{subproject_id}_{ts}"
-                        dest.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.move(str(src), str(dest))
-                        removed = not src.exists()
+                        dropped_subproject.put_aside(project_dir, subproject_id)
+                        removed = True
                 except OSError as e:
                     print(f"  Warning: could not remove {src}: {e}")
-                    removed = False
+                    removed = bool(kept)     # it stays there, and its record says it is deleted
                 if not removed:
                     self._cleanup_leftovers.append(str(src))
             apple_double = src.with_name(f"._{src.name}")  # macOS metadata
@@ -1866,10 +1871,12 @@ class WriterProject(BaseModel):
 
         Chapter content is deep-copied. Disk file references (folder_path,
         file_path, revision file_paths) are stripped so the draft stays
-        self-contained inside the project JSON.
+        self-contained inside the project JSON. Each version is copied with
+        its own words; one whose file cannot be read is copied empty (LF.22).
         """
         import uuid as _uuid
         from copy import deepcopy
+        from src.models import draft_versions
 
         # Default to main manuscript if no source given
         if source is None:
@@ -1880,13 +1887,14 @@ class WriterProject(BaseModel):
         # If the source is the main manuscript, pre-load chapter content
         # from disk so empty-content chapters (lazy-loaded) snapshot
         # with their real content.
+        files_dir = None                             # a draft's chapters have no files
         if any(source is ms for _, ms in self.iter_manuscripts()):
-            project_dir = Path(self.project_path).parent if self.project_path else None
-            if project_dir:
+            files_dir = draft_versions.project_dir(self)
+            if files_dir:
                 for ch in source.chapters:
                     if not ch.content and (ch.folder_path or ch.file_path):
                         try:
-                            ch.load_content_from_file(project_dir)
+                            ch.load_content_from_file(files_dir)
                         except Exception:
                             pass
                     try:
@@ -1896,13 +1904,13 @@ class WriterProject(BaseModel):
 
         cloned_chapters = [deepcopy(ch) for ch in source.chapters]
         for ch in cloned_chapters:
+            if files_dir:                            # LF.22: each version's own words
+                draft_versions.read_in(ch, files_dir)
             ch.id = str(_uuid.uuid4())[:8]
             ch.folder_path = ""
             ch.file_path = None
             for rev in ch.revisions:
                 rev.file_path = ""
-                if not rev.content and ch.content:
-                    rev.content = ch.content
 
         # If snapshotting from a draft, record that draft as the parent
         if parent_draft_id is None and isinstance(source, ManuscriptDraft):
@@ -1936,78 +1944,20 @@ class WriterProject(BaseModel):
 
         Args:
             draft_id: Which draft to drop.
-            preserve_chapter_revisions: If True, the draft's chapter-level
-                revision history is merged into the main manuscript before
-                the draft is deleted. For each draft chapter, we look up
-                the main chapter with the same number (or, failing that,
-                the same title) and append the draft's ChapterRevisions
-                as new promoted revisions on the main chapter — with fresh
-                revision_numbers and a parent pointer so lineage is clear.
-                This guarantees no revision data is lost when a draft is
-                dropped.
+            preserve_chapter_revisions: If True, each of its chapters'
+                versions (and its words as they are now) go to the chapter it
+                was copied from, whatever its number, with new version numbers
+                and a note that says so; those of a chapter that came from none
+                are written in the project's ``_deleted`` folder
+                (``draft_versions``, LF.18). Raises ``folder_moves.Refused``,
+                with nothing dropped, when they cannot be.
         """
         draft = self.get_draft(draft_id)
         if draft is None:
             return False
-
-        if preserve_chapter_revisions:
-            from copy import deepcopy
-            from datetime import datetime as _dt
-            # Merge into the manuscript the draft was made from, never
-            # into whichever subproject happens to be active.
-            owner = (self.get_manuscript_for(draft.subproject_id)
-                     or self.get_main_manuscript())
-            for draft_ch in draft.chapters:
-                # Match by chapter number first, fall back to title
-                target = next(
-                    (c for c in owner.chapters
-                     if c.number == draft_ch.number),
-                    None)
-                if target is None:
-                    target = next(
-                        (c for c in owner.chapters
-                         if c.title == draft_ch.title),
-                        None)
-                if target is None:
-                    continue
-
-                # Snapshot the draft's current content as a revision
-                # (even if it isn't in draft_ch.revisions yet)
-                combined = list(draft_ch.revisions)
-                has_current = any(r.content == draft_ch.content
-                                  for r in combined) if draft_ch.content else True
-                if draft_ch.content and not has_current:
-                    combined.append(ChapterRevision(
-                        revision_number=0,  # re-numbered below
-                        content=draft_ch.content,
-                        html_content=getattr(draft_ch, 'html_content', ''),
-                        notes=f"Current content of draft '{draft.name}' "
-                              f"at time of deletion",
-                        word_count=getattr(draft_ch, 'word_count', 0),
-                    ))
-
-                # Merge each preserved revision into target with a new number
-                for src_rev in combined:
-                    new_num = target._next_revision_number()
-                    new_rev = deepcopy(src_rev)
-                    new_rev.revision_number = new_num
-                    new_rev.file_path = ""  # will be re-derived on next save
-                    new_rev.is_original = False
-                    # Record provenance in notes
-                    provenance = (f"[merged from draft '{draft.name}' "
-                                  f"(rev {src_rev.revision_number})]")
-                    new_rev.notes = (
-                        f"{new_rev.notes}\n{provenance}".strip()
-                        if new_rev.notes else provenance)
-                    # Keep the label, prefix if blank
-                    if not new_rev.label:
-                        new_rev.label = f"from '{draft.name}'"
-                    target.revisions.append(new_rev)
-                target.updated_at = _dt.now()
-
-        before = len(self.drafts)
-        self.drafts = [d for d in self.drafts if d.id != draft_id]
-        return len(self.drafts) < before
+        from src.models import draft_versions
+        draft_versions.drop(self, draft, preserve_chapter_revisions)
+        return True
 
     def save_project(self, file_path: str, save_chapters_separately: bool = True):
         """Save project to JSON file.
@@ -2030,6 +1980,7 @@ class WriterProject(BaseModel):
 
         # Save chapters to separate files if enabled
         if save_chapters_separately:
+            from src.models import folder_moves; folder_moves.own_places(self, project_dir)   # LF.11
             self._check_folder_conflicts()
             # Save all chapter content/revisions to disk, for the main
             # manuscript AND every subproject (all are kept in memory).
@@ -2057,6 +2008,7 @@ class WriterProject(BaseModel):
                     for rev_dict in ch_dict.get('revisions', []):
                         rev_dict['content'] = ""
                         rev_dict['html_content'] = ""
+            from src.models import missing_version; missing_version.as_it_was(self, project_dict)   # LF.23b
 
             # Write to temp file first, then atomically replace
             import tempfile
@@ -2144,6 +2096,7 @@ class WriterProject(BaseModel):
                 with os.fdopen(fd, 'w', encoding='utf-8') as f:
                     json.dump(payload, f, indent=2, default=str)
                 os.replace(tmp, folder / SUBPROJECT_SIDECAR)
+                (folder / "deleted.json").unlink(missing_ok=True)   # LF.25: it is in the project
             except Exception as e:
                 print(f"  Warning: could not write sidecar for subproject "
                       f"{sp_id}: {e}")
@@ -2163,6 +2116,8 @@ class WriterProject(BaseModel):
         for sidecar in sorted(root.glob(f"*/{SUBPROJECT_SIDECAR}")):
             sp_id = sidecar.parent.name
             if sp_id in known or not _SAFE_SUBPROJECT_ID.match(sp_id):
+                continue
+            if (sidecar.parent / "deleted.json").exists():   # LF.25: dropped, and listed as that
                 continue
             try:
                 payload = json.loads(sidecar.read_text(encoding='utf-8'))
@@ -2228,6 +2183,8 @@ class WriterProject(BaseModel):
 
         # Load chapter content and migrate to folder-based format if needed,
         # for the main manuscript and every subproject.
+        from src.models import folder_moves
+        places = [folder_moves.Places(ms.chapters) for _scope, ms in project.iter_manuscripts()]
         for _scope, ms in project.iter_manuscripts():
             if cls._load_manuscript_chapters(ms, project_dir):
                 needs_save = True
@@ -2240,6 +2197,8 @@ class WriterProject(BaseModel):
                 print("  Repair complete.")
             except Exception as e:
                 print(f"  Warning: Could not save repair: {e}")
+                for was in places:                # LF.17: the file still has the old names
+                    was.undo_opening(project_dir)
 
         return project
 
@@ -2286,27 +2245,13 @@ class WriterProject(BaseModel):
                 chapter.number = i
                 needs_save = True
 
-            expected_folder = chapter._folder_name()
-            if chapter.folder_path and chapter.folder_path != expected_folder:
-                # folder_path doesn't match number — check which folder actually
-                # exists on disk and reconcile
-                old_dir = project_dir / chapter.folder_path
-                new_dir = project_dir / expected_folder
-                if old_dir.exists() and not new_dir.exists():
-                    # The folder is at the old path; move it
-                    import shutil
-                    print(f"  Reconciling chapter folder: {chapter.folder_path} → {expected_folder}")
-                    new_dir.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.move(str(old_dir), str(new_dir))
-                # Update path references
-                old_folder = chapter.folder_path
-                chapter.folder_path = expected_folder
-                for rev in chapter.revisions:
-                    if rev.file_path and old_folder in rev.file_path:
-                        rev.file_path = rev.file_path.replace(old_folder, expected_folder)
-                if chapter.file_path and old_folder in chapter.file_path:
-                    chapter.file_path = chapter.file_path.replace(old_folder, expected_folder)
+            # folder_path doesn't match number: renamed if its place is free. It
+            # never takes the name of a folder that is another's (LF.11).
+            from src.models import folder_moves
+            if folder_moves.settle(chapter, project_dir):
                 needs_save = True
+                if not chapter.content:           # LF.17: renamed already, by an open that ended there
+                    chapter.load_content_from_file(project_dir)
         return needs_save
 
     @classmethod

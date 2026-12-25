@@ -6,7 +6,7 @@ the companion sidebar ... I think critique is great for a deep dive".
 Settled the same day (checklist section 3, D.16 to D.19 (b) to (d)).
 
 What started from Write's ribbon ▸ Review shows what it found in the
-Companion's third view, **Results** (``companion_views.TESTS_NAME``), above
+Companion's third view, **Reports** (``companion_views.TESTS_NAME``), above
 the Tests cards, each a D.15 card (``test_result_card.Card``):
 
 * **🔍 Analyze ▾'s six single reports** still run as reports in the
@@ -16,7 +16,7 @@ the Tests cards, each a D.15 card (``test_result_card.Card``):
   where the Critique has them (the Critique's own count, ``answer_scores_ui``,
   so an answer on either counts once), and **Open in the Critique ▸**.
   Shift held on the entry goes to the Critique as before. **Critique this
-  chapter (all reports)** is unchanged: the deep dive.
+  chapter…** is unchanged: the deep dive.
 * **Style issues panel…** and **Check consistency…** (✓ Checks ▾, and
   Analyze ▾'s Check consistency…) show their first five findings as a card,
   with **Open the full list ▸**: the Next fixes card stepping through every
@@ -46,8 +46,7 @@ from src.ui.test_result_card import Card
 from src.ui.kind_words import kids
 
 ANALYZE, STYLE, CONSISTENCY = "analyze", "style", "consistency"
-FROM = {ANALYZE: "Review ▸ 🔍 Analyze", STYLE: "Review ▸ ✓ Checks",
-        CONSISTENCY: "Review ▸ ✓ Checks"}
+FROM = {ANALYZE: "More reports", STYLE: "Checks", CONSISTENCY: "Checks"}      # LF.6: the names on Write
 SIGNS = {ANALYZE: "🔍", STYLE: "✓", CONSISTENCY: "✓"}
 TITLES = {STYLE: "Style issues", CONSISTENCY: "Consistency (names, spellings)"}
 ROWS = 5                          # the first findings; "and N more ▸" opens the rest
@@ -57,11 +56,11 @@ FULL_WORDS = "Open the full list"
 SCAN, NEEDS = "Scan", "Needs a model"
 _IDS = {"next": 1}
 ANALYZE_TIP = (" (runs in the Critique, where it is rated and kept; you stay here and its card "
-               "shows in the Companion's Results. Hold Shift to go to the Critique)")
-STYLE_TIP = ("The first style issues in the Companion's Results, with Open the full list. Hold "
+               "shows in Feedback, under Reports. Hold Shift to go to the Critique)")
+STYLE_TIP = ("The first style issues in Feedback, under Reports, with Open the full list. Hold "
              "Shift to step through every one in Next fixes, as before.")
 CONSISTENCY_TIP = ("Names, spellings, hyphens and numbers across the whole text: the first "
-                   "findings in the Companion's Results, with Open the full list. Hold Shift "
+                   "findings in Feedback, under Reports, with Open the full list. Hold Shift "
                    "for the Consistency check box, as before.")
 
 
@@ -143,7 +142,7 @@ def _new(source: str, ce: Any, **fields) -> Dict[str, Any]:
 
 def install(panel: Any, layout: QVBoxLayout) -> None:
     """The call line in ``companion_views._install``: the cards' box, first
-    in the Results view (above the Tests cards)."""
+    in the Reports view (above the Tests cards)."""
     box = QWidget()
     box.setObjectName("reviewCards")
     lay = QVBoxLayout(box)
@@ -174,7 +173,7 @@ def add(panel: Any, res: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def reveal(ce: Any) -> None:
-    """The side panel on the Companion, at Results, at the top."""
+    """The side panel on the Companion, at Reports, at the top."""
     panel = _panel(ce)
     if panel is None:
         return
@@ -659,7 +658,7 @@ def from_report(grader: Any, report: Any, error: Any, run: Dict[str, Any],
     res.pop("status", None)
     res["date"] = _now()
     res["_grader"] = grader
-    retry = "Run it again from Review ▸ 🔍 Analyze ▾, or here."
+    retry = "Run it again from Feedback ▸ More reports ▾, or here."
     if report is None:
         why = _first_sentence(str(error or "it did not finish"))
         res.update(chip=run.get("chip") or "", retry=True,

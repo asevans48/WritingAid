@@ -222,7 +222,7 @@ def dress_chapters(manuscript_editor: Any) -> None:
         _list_button(me)                          # E.2: ‹ List at its head
         total = getattr(me, "total_word_count_label", None)     # "Total: …", a figure
         if total is not None:
-            fonts.give(total, "metric", f"color: {COLORS['ink_faint']};")
+            fonts.give(total, "metric", f"color: {COLORS['ink_soft']};")
         add_goal_foot(me)
         _follow_saves(me)
         tree = getattr(me, "manuscript_tree", None)
@@ -327,7 +327,7 @@ def dress_status(chapter_editor: Any) -> None:
     try:
         for name, colour in (("word_count_label", T["text"]),
                              ("readability_label", COLORS["ink_soft"]),
-                             ("grammar_status_label", COLORS["ink_faint"])):
+                             ("grammar_status_label", COLORS["ink_soft"])):
             label = getattr(ce, name, None)
             if label is not None:
                 padding = " padding-left: 8px;" if name != "word_count_label" else ""

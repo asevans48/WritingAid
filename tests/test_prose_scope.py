@@ -190,7 +190,7 @@ def test_a_walk_stops_when_told(tmp_path):
 def test_a_run_stopped_or_for_a_project_closed_delivers_nothing(tmp_path):
     from PyQt6.QtWidgets import QApplication
     from src.ui import background
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     p = _project(tmp_path, save=False)
     got = []
     ps.run(p, ps.Scope.of_sub(None), None, got.append)
@@ -257,7 +257,7 @@ def test_after_stop_no_further_part_is_measured(tmp_path):
     from PyQt6.QtWidgets import QApplication
     from src.models.project import Chapter
     from src.ui import background
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     p = _project(tmp_path, save=False)
     p.manuscript.chapters += [Chapter(id=f"m{i}", number=3 + i, title=f"More {i}",
                                       content=(HARBOUR if i % 2 else LEDGER) + f" Day {i}.")
@@ -295,7 +295,7 @@ def test_the_store_keeps_no_more_parts_than_the_machine_allows(tmp_path, monkeyp
 def test_another_project_opened_stops_the_run_and_drops_its_figures(tmp_path):
     from PyQt6.QtWidgets import QApplication
     from src.ui import background
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     a = _project(tmp_path)
     ps.walk(a, ps.Scope.of_sub(None))
     ps.let_go(a)                                       # the same project again: all kept

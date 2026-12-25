@@ -135,7 +135,7 @@ def test_off_until_chosen_and_nothing_is_built(tmp_path, monkeypatch):
 @pytest.fixture(scope="module")
 def bench(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])     # noqa: F841
+    app = QApplication.instance()     # noqa: F841
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("meaning")
@@ -431,12 +431,8 @@ class _Cfg(dict):
         return dict.get(self, key, default)
 
 
-_APP = []      #: the application kept for this file's widgets (tests may drop theirs)
-
-
 def _form():
-    from PyQt6.QtWidgets import QApplication, QFormLayout, QWidget
-    _APP[:] = [QApplication.instance() or QApplication([])]
+    from PyQt6.QtWidgets import QFormLayout, QWidget
     w = QWidget()
     form = QFormLayout()
     w.setLayout(form)

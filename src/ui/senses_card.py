@@ -22,6 +22,7 @@ from typing import Any, Dict, List
 from src.ai import character_tests as ct
 from src.ai import senses as sn
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 LINKS = frozenset({"sensesall"})
 BAR = 10                          # cells in a bar
@@ -39,7 +40,7 @@ def _ce(panel: Any) -> Any:
 def bar(n: int, total: int) -> str:
     """Ten cells, filled in proportion (one at least when the sense is used)."""
     filled = 0 if not total or not n else max(1, min(BAR, round(BAR * n / total)))
-    return (f"<span style='color:{PALETTE['primary']}'>{'█' * filled}</span>"
+    return (f"<span style='color:{word_ink('primary')}'>{'█' * filled}</span>"
             f"<span style='color:{PALETTE['border_strong']}'>{'█' * (BAR - filled)}</span>")
 
 

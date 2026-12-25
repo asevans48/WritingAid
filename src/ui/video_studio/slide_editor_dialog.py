@@ -949,7 +949,7 @@ class SlideEditorDialog(QDialog):
             Qt.AlignmentFlag.AlignCenter)
         self._slide_image_thumb.setStyleSheet(
             f"border:1px solid {PALETTE['border_strong']}; background:{PALETTE['console_bg']}; "
-            f"color:{PALETTE['ink_faint']}; font-size:10px;")
+            f"color:{PALETTE['ink_soft']}; font-size:10px;")
         img_row.addWidget(self._slide_image_thumb)
         img_btns = QVBoxLayout()
         self._set_image_btn = QPushButton("🖼 Set / import image…")
@@ -961,7 +961,7 @@ class SlideEditorDialog(QDialog):
         self._image_path_label = QLabel("")
         self._image_path_label.setWordWrap(True)
         self._image_path_label.setStyleSheet(
-            f"color:{PALETTE['ink_faint']}; font-size:10px;")
+            f"color:{PALETTE['ink_soft']}; font-size:10px;")
         img_btns.addWidget(self._image_path_label)
         img_btns.addStretch()
         img_row.addLayout(img_btns)
@@ -1125,7 +1125,7 @@ class SlideEditorDialog(QDialog):
         self._preview_hint = QLabel(
             "Opens in a separate window — park it anywhere.")
         self._preview_hint.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         preview_row.addWidget(self._preview_hint)
         preview_row.addStretch()
         slide_tab_v.addLayout(preview_row)
@@ -1295,7 +1295,7 @@ class SlideEditorDialog(QDialog):
         # cheap and survives across tab switches.
         self._status_label = QLabel("Idle.")
         self._status_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px; padding: 2px 4px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px; padding: 2px 4px;")
         outer.addWidget(self._status_label)
 
         # Footer — Close only. Preview deck + Export MP4 +

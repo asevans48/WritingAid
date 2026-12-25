@@ -182,7 +182,7 @@ def _set(cfg, task, url, model="critic"):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── Today's models, written out as each place built them before L.1 ──

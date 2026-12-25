@@ -134,7 +134,7 @@ class RouteForm(QWidget):
                 note += f" At this length it is usually called a {usual}."
             info = QLabel(note)
             info.setWordWrap(True)
-            info.setStyleSheet(f"color: {PALETTE['ink_faint']};")
+            info.setStyleSheet(f"color: {PALETTE['ink_soft']};")
             block = QWidget()
             lay = QVBoxLayout(block)
             lay.setContentsMargins(0, 0, 0, 0)

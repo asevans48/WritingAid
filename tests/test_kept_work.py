@@ -363,7 +363,7 @@ def _turns(qapp, n=5):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── Within bounds (K7) ─────────────────────────────────────────────────

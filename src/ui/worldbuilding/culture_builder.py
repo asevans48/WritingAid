@@ -1026,7 +1026,7 @@ class CultureEditor(QWidget):
 
         if not self.available_factions:
             label = QLabel("No factions available")
-            label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic;")
+            label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-style: italic;")
             self.factions_layout.addWidget(label)
 
     def _rebuild_planet_checkboxes(self):
@@ -1051,7 +1051,7 @@ class CultureEditor(QWidget):
 
         if not self.available_planets:
             label = QLabel("No planets available")
-            label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-style: italic;")
+            label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-style: italic;")
             self.planets_layout.addWidget(label)
 
     def load_culture(self, culture: Culture):
@@ -1214,7 +1214,7 @@ class CultureBuilderWidget(QWidget):
         header.addStretch()
 
         subtitle = QLabel("Build rich cultural systems with rituals, language, music, art, and traditions")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header.addWidget(subtitle)
 
         layout.addLayout(header)
@@ -1225,7 +1225,7 @@ class CultureBuilderWidget(QWidget):
             "Each culture can have rituals, languages, music styles, art forms, traditions, and cuisine."
         )
         help_text.setWordWrap(True)
-        help_text.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px; margin-bottom: 8px;")
+        help_text.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px; margin-bottom: 8px;")
         layout.addWidget(help_text)
 
         # Splitter for list and editor
@@ -1287,7 +1287,7 @@ class CultureBuilderWidget(QWidget):
         placeholder_layout = QVBoxLayout(placeholder)
         placeholder_label = QLabel("Select a culture to edit or create a new one")
         placeholder_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        placeholder_label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 14px;")
+        placeholder_label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 14px;")
         placeholder_layout.addWidget(placeholder_label)
         self.stack.addWidget(placeholder)
 

@@ -46,7 +46,7 @@
    "was": "test_every_control_is_on_its_tab_and_nothing_is_lost",
    "now": "test_every_control_is_on_its_tab_and_nothing_is_lost",
    "piece": "E.3",
-   "line": "tab:ribbon:Review",
+   "line": "tab:ribbon:Checks",
    "proves": "every control is on its page and in its menu"
   },
   {
@@ -166,7 +166,7 @@
    "was": "test_write_has_five_tabs_and_the_tests_row",
    "now": "test_write_has_five_pages_and_the_tests_menu",
    "piece": "E.3",
-   "line": "tab:ribbon:Tests",
+   "line": "widget:editor:feedback_one_way.head.more_btn",
    "proves": "the five pages are built, and Tests ▾ holds the tests"
   },
   {
@@ -174,7 +174,7 @@
    "was": "test_a_true_story_hides_the_character_tests_and_says_why",
    "now": "test_a_true_story_hides_the_character_tests_and_says_why",
    "piece": "E.3",
-   "line": "tab:ribbon:Tests",
+   "line": "widget:editor:feedback_one_way.head.more_btn",
    "proves": "a true story has no character tests, and it says why"
   },
   {
@@ -230,16 +230,16 @@
    "was": "test_a_characters_page_runs_it_on_the_open_chapter",
    "now": "test_a_characters_page_runs_it_on_the_open_chapter",
    "piece": "E.3",
-   "line": "tab:ribbon:Tests",
+   "line": "widget:editor:feedback_one_way.head.more_btn",
    "proves": "a character's page runs it on the open part: its card comes up, with no menu over it"
   },
   {
    "file": "test_show_less.py",
    "was": "test_the_write_screen_shows_11_buttons_not_24",
-   "now": "test_the_write_screen_shows_15_buttons_and_no_tabs",
+   "now": "test_the_write_screen_shows_16_buttons_and_no_tabs",
    "piece": "E.3",
    "line": "tab:ribbon:Home",
-   "proves": "Write shows 15 buttons and no tabs"
+   "proves": "Write shows 16 buttons (LF.6) and no tabs"
   },
   {
    "file": "test_show_less.py",
@@ -286,16 +286,16 @@
    "was": "test_the_recorded_counts",
    "now": "test_the_recorded_counts",
    "piece": "E.5",
-   "line": "widget:chat:clear_btn",
+   "line": "action:More (Clear) > New chat",
    "proves": "three buttons in the chat, the rest entries of More ▾"
   },
   {
    "file": "test_chat_sessions.py",
    "was": "test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure",
-   "now": "test_the_panel_has_the_chats_new_delete_compact_and_a_green_figure",
+   "now": "test_the_panel_has_the_chats_new_delete_compact_and_the_figure",
    "piece": "E.5",
    "line": "text:chat:usage_label",
-   "proves": "the chats' controls, and a token count that can be read in green"
+   "proves": "the chats' controls; the count is out of the head (LF.8) and told in More ▾"
   },
   {
    "file": "test_companion.py",
@@ -332,7 +332,7 @@
   {
    "file": "test_companion_views.py",
    "was": "test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons",
-   "now": "test_the_harness_counts_three_inner_tabs_seven_sections_and_no_more_buttons",
+   "now": "test_the_harness_counts_the_sections_that_hold_something_and_no_more_buttons",
    "piece": "E.4b",
    "line": "tab:panel:companion.panel",
    "proves": "the harness counts the Companion's views, sections and buttons"

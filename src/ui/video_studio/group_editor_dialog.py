@@ -55,6 +55,7 @@ from src.video_studio.models import (
 from src.video_studio.tts.base import probe_audio_duration_seconds
 from src.ui.ui_kit import (  # narrow buttons show their symbol; rows wrap (U.3b)
     PALETTE, compact_button, flow_row, short_label, stay_plain, wrap_details)  # PALETTE: one look (D.8)
+from src.ui.seen import word_ink
 
 
 class _ClipDragList(QListWidget):
@@ -553,7 +554,7 @@ class GroupEditorDialog(QDialog):
             warn.setTextInteractionFlags(
                 Qt.TextInteractionFlag.TextSelectableByMouse)
             warn.setStyleSheet(
-                f"background: {PALETTE['error_tint']}; color: {PALETTE['error_ink']}; "
+                f"background: {PALETTE['error_tint']}; color: {word_ink('error_ink')}; "
                 f"border: 1px solid {PALETTE['error_ink']}; "
                 "border-radius: 4px; padding: 6px 8px; "
                 "font-size: 11px;")
@@ -578,7 +579,7 @@ class GroupEditorDialog(QDialog):
         ab.addWidget(self._record_btn)
         self._record_indicator = QLabel("")
         self._record_indicator.setStyleSheet(
-            f"color: {PALETTE['error_ink']}; font-weight: bold;")
+            f"color: {word_ink('error_ink')}; font-weight: bold;")
         ab.addWidget(self._record_indicator)
         # "Test mic" — records 0.5 s and reports peak level +
         # sample rate. Lets the writer confirm capture works
@@ -670,12 +671,12 @@ class GroupEditorDialog(QDialog):
         # that clip + the absolute timeline time.
         self._play_status_label = QLabel("")
         self._play_status_label.setStyleSheet(
-            f"color: {PALETTE['warning']}; font-size: 11px; "
+            f"color: {word_ink('warning')}; font-size: 11px; "
             "font-weight: bold;")
         ab.addWidget(self._play_status_label)
         self._overlay_status = QLabel("(no overlay)")
         self._overlay_status.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         ab.addWidget(self._overlay_status)
         flow_row(ab, keep_right=False)
         # Discoverability hint for the new right-click menu.
@@ -705,7 +706,7 @@ class GroupEditorDialog(QDialog):
             "(or block) for delete / move up / move down / "
             "fade / gain.</i>")
         cb_hint.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         cb.addWidget(cb_hint)
         self._clip_list = _ClipDragList()
         self._clip_list.setMaximumHeight(140)
@@ -849,7 +850,7 @@ class GroupEditorDialog(QDialog):
         tracks_bar = QHBoxLayout()
         self._tracks_count_label = QLabel("Audio tracks: 1")
         self._tracks_count_label.setStyleSheet(
-            f"color: {PALETTE['ink_disabled']}; font-size: 11px;")
+            f"color: {word_ink('ink_disabled')}; font-size: 11px;")
         tracks_bar.addWidget(self._tracks_count_label)
         tracks_bar.addStretch()
         # Zoom controls — ➖ zooms out (more time per pixel,
@@ -871,7 +872,7 @@ class GroupEditorDialog(QDialog):
         tracks_bar.addWidget(self._zoom_out_btn)
         self._zoom_label = QLabel("100 px/s")
         self._zoom_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         self._zoom_label.setFixedWidth(72)
         self._zoom_label.setAlignment(
             Qt.AlignmentFlag.AlignCenter)
@@ -4954,7 +4955,7 @@ class GroupEditorDialog(QDialog):
         form.addRow("Out", out_spin)
         kept_label = _QL("")
         kept_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         form.addRow("Kept", kept_label)
         outer.addLayout(form)
 

@@ -62,7 +62,7 @@ def test_cached_by_text():
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_critique_shows_it_closed_then_open_with_links(app):

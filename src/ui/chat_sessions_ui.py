@@ -1,15 +1,15 @@
-"""The chat's list of chats, its New, Delete and Compact, and the green
-context figure (asked for 3 Dec; the data is in ``src/ai/chat_sessions.py``).
+"""The chat's list of chats, its New, Delete and Compact, and the figure of the
+room it takes (asked for 3 Dec; the data is in ``src/ai/chat_sessions.py``).
 
 On the chat panel:
 
-* the header shows the active chat's context in small green text,
-  "12,345 / 200,000": the tokens the chat takes now (its last request and
-  reply) over the model's whole context, as a ratio;
+* the chat's context, "12,345 / 200,000": the tokens it takes now (its last
+  request and reply) over the model's whole context, as a ratio. Since LF.8 it
+  is a line of More ▾, and in the header only when nearly full (``chat_head``);
 * a row under it: the chats (newest first; the active one shown), **New**,
   **Delete** and **Compact**. Delete asks in the chat first (rule 15).
-  **Clear**, the older way in, now starts a new chat and keeps the old one
-  in the list, so nothing is lost.
+  **Clear**, the older way in, started a new chat too; since LF.8 it has no
+  entry of its own.
 
 After each reply (:func:`after_reply`) the chat is saved beside the project
 and, near three quarters of the model's context, compacted by itself; a chat
@@ -34,19 +34,13 @@ _TASK_OF_MODE = {"writer": "rephrase", "chapter_focus": "plot", "plot": "plot"}
 # ── The panel's parts ─────────────────────────────────────────────────────
 
 def install(chat: Any, header_layout: Any, layout: Any) -> None:
-    """The green figure in the header and the row of chats under it."""
+    """The figure in the header and the row of chats under it."""
     from PyQt6.QtCore import Qt
-    from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QSizePolicy
+    from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QPushButton, QSizePolicy
+    from src.ui import chat_head, seen
     from src.ui.ui_kit import PALETTE, plain
     chat._shown = []
-    chat.usage_label = QLabel("")
-    chat.usage_label.setObjectName("chatUsage")
-    chat.usage_label.setStyleSheet(f"QLabel {{ background: transparent; color: {PALETTE['success_ink']}; "
-                                   "font-size: 10px; padding: 0 2px; }")
-    chat.usage_label.setToolTip(
-        "This chat's context: the tokens it takes now (its last request and reply) over "
-        "the model's whole context (Settings ▸ Models). Near three quarters the chat is "
-        "compacted by itself.")
+    chat.usage_label = chat_head.RoomLabel()
     header_layout.insertWidget(1, chat.usage_label)
 
     row = QHBoxLayout()
@@ -61,10 +55,10 @@ def install(chat: Any, header_layout: Any, layout: Any) -> None:
     from src.ui.styles import T
     chat.chats_combo.setStyleSheet(
         f"QComboBox {{ padding: 2px 6px; font-size: 11px; border-radius: 4px; "
-        f"border: 1px solid {PALETTE['border_strong']}; background-color: {T['field']}; }}"
+        f"border: 1px solid {seen.EDGE}; background-color: {T['field']}; }}"
         "QComboBox::drop-down { border: none; padding-right: 4px; }")
-    chat.chats_combo.addItem("New chat", "")      # until the project's chats are read
-    chat.usage_label.setText(cs.usage_words(0, _room_for_mode(chat)))
+    chat.chats_combo.addItem(cs.UNTITLED, "")      # until the project's chats are read
+    chat.usage_label.show_room(0, _room_for_mode(chat))
     chat.chats_combo.activated.connect(lambda i: _host_do(chat, switch_to,
                                                           chat.chats_combo.itemData(i)))
     row.addWidget(chat.chats_combo, 1)
@@ -211,7 +205,7 @@ def note(chat: Any, text: str, keep: bool = True) -> None:
     """A small grey line in the chat (kept with the chat unless ``keep`` is False)."""
     from src.ui.ui_kit import PALETTE
     try:
-        chat.chat_history.append(f"<p style='color:{PALETTE['ink_faint']}; font-size:11px;'>"
+        chat.chat_history.append(f"<p style='color:{PALETTE['ink_soft']}; font-size:11px;'>"
                                  f"{html.escape(text)}</p>")
     except Exception as e:
         print(f"[chats] note: {e}")
@@ -223,7 +217,7 @@ def note(chat: Any, text: str, keep: bool = True) -> None:
 
 
 def refresh(mw: Any) -> None:
-    """The list and the green figure, from the chats."""
+    """The list and the figure, from the chats."""
     chat = getattr(mw, "chat_widget", None)
     if chat is None or not hasattr(chat, "chats_combo"):
         return
@@ -242,8 +236,7 @@ def refresh(mw: Any) -> None:
     combo.setCurrentIndex(max(0, i))
     combo.blockSignals(False)
     c = all_.active
-    room = c.room or _room_for_mode(chat)
-    chat.usage_label.setText(cs.usage_words(c.used, room))
+    chat.usage_label.show_room(c.used, c.room or _room_for_mode(chat))
     from src.ui import look_over; look_over.update_link(mw)   # T.1c: the count waiting, only while tuning is on
 
 

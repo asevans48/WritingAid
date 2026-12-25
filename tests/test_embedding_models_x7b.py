@@ -49,7 +49,7 @@ def scratch(tmp_path, monkeypatch):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def folder(tmp, mid, modules=MEAN, pooling=None, config=None, weights=True):

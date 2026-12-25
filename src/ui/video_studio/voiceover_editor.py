@@ -127,7 +127,7 @@ class VoiceoverEditorDialog(QDialog):
         timeline_label = QLabel(
             f"Scene visual duration: ~{self._scene_visual_duration():.1f}s")
         timeline_label.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         left_v.addWidget(timeline_label)
 
         self._segment_list = QListWidget()
@@ -298,7 +298,7 @@ class VoiceoverEditorDialog(QDialog):
 
         self._playback_status = QLabel("Idle.")
         self._playback_status.setStyleSheet(
-            f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+            f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         preview_v.addWidget(self._playback_status)
 
         right_v.addWidget(preview_box)

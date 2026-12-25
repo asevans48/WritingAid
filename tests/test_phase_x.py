@@ -79,7 +79,7 @@ FIRST_ROW = {"chat": 0.562, "lookup": 0.197, "rephrase": 0.000, "world_word": 0.
 @pytest.fixture(scope="module")
 def measured(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("x14_score")
@@ -242,7 +242,7 @@ def test_the_standard_for_prompts_is_no_worse_than_recorded(big, material, name)
 @pytest.fixture(scope="module")
 def bench(tmp_path_factory):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     from tests.fits.env import isolated
     from tests.retrieval import runners
     folder = tmp_path_factory.mktemp("x14_bench")

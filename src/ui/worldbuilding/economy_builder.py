@@ -20,6 +20,7 @@ from src.ui.ui_kit import CHART_COLOURS, PALETTE, main_button  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class TradeRouteGraph(QWidget):
@@ -220,19 +221,19 @@ class TradeRouteGraphDialog(QDialog):
         legend_layout.addWidget(QLabel("Legend:"))
 
         bilateral_label = QLabel("━ Bilateral Trade")
-        bilateral_label.setStyleSheet(f"color: {PALETTE['success']}; font-weight: bold;")
+        bilateral_label.setStyleSheet(f"color: {word_ink('success')}; font-weight: bold;")
         legend_layout.addWidget(bilateral_label)
 
         export_label = QLabel("━ Export")
-        export_label.setStyleSheet(f"color: {PALETTE['info']}; font-weight: bold;")
+        export_label.setStyleSheet(f"color: {word_ink('info')}; font-weight: bold;")
         legend_layout.addWidget(export_label)
 
         import_label = QLabel("━ Import")
-        import_label.setStyleSheet(f"color: {PALETTE['warning']}; font-weight: bold;")
+        import_label.setStyleSheet(f"color: {word_ink('warning')}; font-weight: bold;")
         legend_layout.addWidget(import_label)
 
         embargo_label = QLabel("- - Embargo")
-        embargo_label.setStyleSheet(f"color: {T['error-words']}; font-weight: bold;")
+        embargo_label.setStyleSheet(f"color: {word_ink('error-words')}; font-weight: bold;")
         legend_layout.addWidget(embargo_label)
 
         legend_layout.addStretch()
@@ -540,7 +541,7 @@ class EconomyEditorDialog(QDialog):
         goods_layout = QVBoxLayout()
 
         goods_help = QLabel("Define goods produced or traded by this economy (double-click to edit).")
-        goods_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        goods_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         goods_layout.addWidget(goods_help)
 
         self.goods_list = QListWidget()
@@ -572,7 +573,7 @@ class EconomyEditorDialog(QDialog):
         routes_layout = QVBoxLayout()
 
         routes_help = QLabel("Define trade routes to other factions (double-click to edit).")
-        routes_help.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+        routes_help.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
         routes_layout.addWidget(routes_help)
 
         self.routes_list = QListWidget()
@@ -941,7 +942,7 @@ class EconomyBuilderWidget(QWidget):
         header_layout.addWidget(header)
 
         subtitle = QLabel("Manage economic systems, goods, and trade routes")
-        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_faint']};")
+        subtitle.setStyleSheet(f"font-size: 12px; color: {PALETTE['ink_soft']};")
         header_layout.addWidget(subtitle)
 
         layout.addWidget(header_widget)

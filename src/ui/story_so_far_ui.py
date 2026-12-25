@@ -37,6 +37,11 @@ _CHANGE = re.compile(r"(?i)^\s*(?:change|set|make)\s+" + _UNIT + r"\s+(?P<n>\d{1
 _AGAIN = re.compile(r"(?i)^\s*(?:re-?read|read)\s+" + _UNIT + r"\s+(?P<n>\d{1,3})\s+again\s*[.!]?\s*$")
 
 
+def changes_a_summary(message: str) -> bool:
+    """It would take the place of a summary, at once (LF.27)."""
+    return any(rx.match((message or "").strip()) for rx in (_WRONG, _CHANGE))
+
+
 def _chapter(project: Any, n: str) -> Any:
     from src.ai import plan_changes
     return plan_changes.chapter_by_ref(project, n)

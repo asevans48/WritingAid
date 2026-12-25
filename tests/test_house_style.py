@@ -383,7 +383,7 @@ def test_the_kept_marks_key_changes_only_once_a_style_is_chosen(tmp_path):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _bare(tmp_path, kind):

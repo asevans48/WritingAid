@@ -119,7 +119,7 @@ class TaskServerDialog(QDialog):
         self.status = QLabel("")
         self.status.setWordWrap(True)
         self.status.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.status.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.status.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         lay.addWidget(self.status)
         self._build_models(lay)
         self._build_also(lay)
@@ -160,7 +160,7 @@ class TaskServerDialog(QDialog):
         lay.addWidget(self.models)
         self.no_models = QLabel("None yet: Test fills this list, or ＋ Add a model.")
         self.no_models.setWordWrap(True)
-        self.no_models.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.no_models.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         lay.addWidget(self.no_models)
         row = QHBoxLayout()
         row.setSpacing(ui_kit.GAP)
@@ -203,7 +203,7 @@ class TaskServerDialog(QDialog):
                                     "a larger size adds lines to an answer, never a screen")
         self.size_hint = QLabel("")                # L.3: what Automatic could not find
         self.size_hint.setWordWrap(True)
-        self.size_hint.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.size_hint.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         self.size_hint.hide()
         sized = QWidget()
         sl = QVBoxLayout(sized)
@@ -223,7 +223,7 @@ class TaskServerDialog(QDialog):
                                 "the figure the server was started with")
         self.context_hint = QLabel("")
         self.context_hint.setWordWrap(True)
-        self.context_hint.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.context_hint.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         self.context_hint.hide()
         ctx_box = QWidget()
         cl = QVBoxLayout(ctx_box)
@@ -268,7 +268,7 @@ class TaskServerDialog(QDialog):
         form.addRow("Longer each try:", self.grow)
         self.speed = QLabel("")
         self.speed.setWordWrap(True)
-        self.speed.setStyleSheet(ui_kit.text_style("ink_faint", 11))
+        self.speed.setStyleSheet(ui_kit.text_style("ink_soft", 11))
         form.addRow("Speed:", self.speed)
         from src.ui import tuned_row                # T.5: Settings while it writes, Fixed · Tuned
         self.tuned_row = tuned_row.TunedRow(self)
@@ -573,7 +573,7 @@ class TaskServerDialog(QDialog):
         except Exception:
             pass
         ok = bool(result.get("ok"))
-        self.status.setStyleSheet(ui_kit.text_style("success_ink" if ok else "error_ink", 11))
+        self.status.setStyleSheet(ui_kit.text_style("success_ink" if ok else "error_ink", 11, grey=True))
         self.status.setText(("✓ " if ok else "✗ ") + str(result.get("message") or ""))
         models = list(result.get("models") or [])
         if models:
@@ -606,7 +606,7 @@ class TaskServerDialog(QDialog):
     def _ok(self) -> None:
         from src.ai import task_server
         if not self.url.text().strip():
-            self.status.setStyleSheet(ui_kit.text_style("error_ink", 11))
+            self.status.setStyleSheet(ui_kit.text_style("error_ink", 11, grey=True))
             self.status.setText("✗ Enter the server’s address, or Cancel.")
             return
         replaced = self.replaced()

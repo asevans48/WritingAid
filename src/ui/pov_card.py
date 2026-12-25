@@ -24,6 +24,7 @@ from src.ai import character_prompts as cp
 from src.ai import character_tests as ct
 from src.ai import whose_head as wh
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 SHOWN_PARAS = 40
 SHOWN_SLIPS = 12
@@ -50,7 +51,7 @@ def strip(res: Dict[str, Any]) -> str:
     for p in paras[:SHOWN_PARAS]:
         words = f"{int(p.get('n', 0))} {_head_words(p.get('head', ''))}"
         if p.get("slip"):
-            cells.append(f"<span style='color:{PALETTE['warning']}'><b>{tc._e(words)}, "
+            cells.append(f"<span style='color:{word_ink('warning')}'><b>{tc._e(words)}, "
                          f"slip</b></span>")
         elif p.get("head") == wh.UNSURE:
             cells.append(tc._faint(tc._e(words)))

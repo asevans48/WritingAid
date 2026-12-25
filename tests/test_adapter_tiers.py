@@ -19,7 +19,7 @@ def _one_app():
     """One QApplication for the whole file: a test that made its own and
     dropped it left the next window test with none (it aborted)."""
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 
@@ -170,7 +170,7 @@ def test_leaked_tokens_are_cleaned_once_and_a_clean_reply_is_untouched():
 
 def test_the_chat_says_a_failure_and_never_shows_it_as_an_answer(monkeypatch):
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     _off(monkeypatch, False)
     from src.ai import default_models, task_model
     from src.ui.main_window import ChatWorker
@@ -194,7 +194,7 @@ def test_the_prompt_sent_by_tier(monkeypatch):
     prompt. Large and frontier still get the prompt as before; every tier
     gets the house rules; the message is the same."""
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])   # kept: a dropped one is freed at once
+    app = QApplication.instance()
     _off(monkeypatch, False)
     from src.ai import default_models, prompt_bank, task_model
     from src.ui.main_window import ChatWorker

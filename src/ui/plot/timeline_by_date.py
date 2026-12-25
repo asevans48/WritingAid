@@ -27,6 +27,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout
 from src.data import people_timeline as pt
 from src.models import project_kind as pk
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 from src.ui.kind_words import kids
 
 ORDER_KEY = "timeline/order"
@@ -60,7 +61,7 @@ def _small(text: str, tone: str = "ink_soft") -> QLabel:
     lab = QLabel(text)
     lab.setWordWrap(True)
     lab.setTextFormat(Qt.TextFormat.PlainText)
-    lab.setStyleSheet(f"color: {PALETTE[tone]}; font-size: 11px;")
+    lab.setStyleSheet(f"color: {word_ink(tone)}; font-size: 11px;")
     return lab
 
 
@@ -153,7 +154,7 @@ def render(widget: Any) -> bool:
         f.setPointSize(13)
         h.setFont(f)
         row.addWidget(h)
-        row.addWidget(_small(f"{count} event{'s' if count != 1 else ''}", "ink_faint"))
+        row.addWidget(_small(f"{count} event{'s' if count != 1 else ''}", "ink_soft"))
         row.addStretch()
         widget._content_layout.addLayout(row)
 
@@ -171,7 +172,7 @@ def render(widget: Any) -> bool:
     if not dated:
         widget._content_layout.addWidget(_small(
             "No event has a date yet. Edit an event and give it a date: the Timeline "
-            "puts them in the order they happened.", "ink_faint"))
+            "puts them in the order they happened.", "ink_soft"))
     for n, (w, ev) in enumerate(dated, 1):
         card(ev, n, w)
     if undated:

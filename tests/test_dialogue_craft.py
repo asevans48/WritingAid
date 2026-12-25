@@ -394,7 +394,7 @@ def test_suggestions_are_paragraphed_like_the_chapter(project):
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_editor_inserts_rewrites_as_separate_paragraphs(qapp, project, monkeypatch):

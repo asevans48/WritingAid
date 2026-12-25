@@ -9,6 +9,7 @@ from PyQt6.QtCore import pyqtSignal
 from src.models.project import ProseProfile
 from src.ui.styles import T  # the theme's tokens (N.4)
 from src.ui.styles import COLORS  # the theme's tokens (N.4)
+from src.ui.seen import word_ink
 
 
 class ProseProfileWidget(QWidget):
@@ -46,7 +47,7 @@ class ProseProfileWidget(QWidget):
         desc = QLabel(
             "Define the target tone, style, voice, and genre for your project. "
             "Below, the chapter open in Write is measured against them; its full review "
-            "(Analyze ▸ Prose) reads it against all of them."
+            "(Prose, in Feedback's More reports ▾) reads it against all of them."
         )
         desc.setWordWrap(True)
         from src.ui.kind_words import app_text; app_text(desc)          # F.15: the kind's words
@@ -124,7 +125,7 @@ class ProseProfileWidget(QWidget):
         parent_layout.addWidget(lbl)
         edit = QLineEdit()
         edit.setPlaceholderText(placeholder)
-        edit.setStyleSheet(f"padding: 6px; border-radius: 4px; border: 1px solid {COLORS['border_strong']};")
+        edit.setStyleSheet(f"padding: 6px; border-radius: 4px; border: 1px solid {word_ink('border_strong', 'card', least=3.0)};")
         edit.textChanged.connect(self.content_changed.emit)
         parent_layout.addWidget(edit)
         return edit

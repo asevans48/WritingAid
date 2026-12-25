@@ -194,7 +194,7 @@ def test_unfixable_suggestion_is_kept_last_with_a_warning(project):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_suggestions_rate_show_changes_and_log_use(app, project, monkeypatch):

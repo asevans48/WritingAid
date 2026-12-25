@@ -112,7 +112,7 @@ ABOUT: Dict[str, About] = {
     "darthcrawl/skyfall-31b-v4.2-mlx-4bit": About(
         "TheDrummer's creative tune of Magistral Small: it thinks before it answers, so it "
         "is slower; about 18 GB.",
-        "Character voice and interviews, the Tests tab, careful long-form fiction.",
+        "Character voice and interviews, the tests in Feedback, careful long-form fiction.",
         131_072),
     # Others the writer has on this computer
     "mlx-community/Qwen3-30B-A3B-4bit": About(

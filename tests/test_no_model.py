@@ -23,7 +23,7 @@ TEXT = ("Mara Vell climbed the lighthouse stairs. She was brave, and stubborn ab
 @pytest.fixture(scope="module", autouse=True)
 def _one_app():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
+    app = QApplication.instance()
     yield app
 
 
@@ -65,7 +65,7 @@ def test_the_long_form_writer_gives_the_plan_and_writes_nothing():
     out = pr.long_form_outline(ch)
     assert out.startswith("No model is set up for writing (none is set up), so nothing was written.")
     assert "1. Mara reaches the top: the keeper waits\n2. The lamp goes out" in out
-    assert "no planned beats yet" in pr.long_form_outline(NS(planning=None))
+    assert "no planned events yet" in pr.long_form_outline(NS(planning=None))
     assert "1. A scene" in pr.long_form_outline(NS(planning=NS(events=[], scene_list=["A scene"])))
 
 

@@ -275,4 +275,4 @@ def test_runs_on_a_worker_thread(tmp_path):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()

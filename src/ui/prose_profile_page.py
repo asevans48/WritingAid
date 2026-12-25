@@ -32,6 +32,7 @@ from PyQt6.QtWidgets import (
 
 from src.data import prose_extras as px
 from src.ui import theme
+from src.ui.seen import word_ink
 from src.ui.soon import soon
 
 CHIPS: Dict[str, List[str]] = {          # the writer may edit these (question N.14 (d))
@@ -70,9 +71,9 @@ def _chip_html(words: List[str], prefix: str, removable: bool = False) -> str:
         if removable:
             bits.append(f"<span style='background:{theme.tint(_c('primary'), 0.16)};"
                         f" color:{_c('text')}'>&nbsp;{label}&nbsp;<a href='{prefix}:{i}'"
-                        f" style='color:{_c('text-soft')}; text-decoration:none'>✕</a>&nbsp;</span>")
+                        f" style='color:{_c('ink_soft')}; text-decoration:none'>✕</a>&nbsp;</span>")
         else:
-            bits.append(f"<a href='{prefix}:{i}' style='color:{_c('text-soft')};"
+            bits.append(f"<a href='{prefix}:{i}' style='color:{_c('ink_soft')};"
                         f" text-decoration:none'><span style='background:"
                         f"{theme.tint(_c('border'), 0.5)}'>&nbsp;+ {label}&nbsp;</span></a>")
     return "&nbsp; ".join(bits)
@@ -153,7 +154,7 @@ class RulesBox(QWidget):
         if self.rules:
             self.chips.setText(_chip_html(self.rules, "del", removable=True))
         else:
-            self.chips.setText(f"<span style='color:{_c('text-soft')}'>"
+            self.chips.setText(f"<span style='color:{_c('ink_soft')}'>"
                                f"{html.escape(self._empty)}</span>")
 
     def _add(self) -> None:
@@ -173,7 +174,7 @@ class RulesBox(QWidget):
         except (ValueError, IndexError):
             return
         self._last_removed = (i, rule)                  # rule 15: put back with one click
-        self.undo_link.setText(f"<span style='color:{_c('text-soft')}'>Removed “"
+        self.undo_link.setText(f"<span style='color:{_c('ink_soft')}'>Removed “"
                                f"{html.escape(rule)}”.</span> <a href='undo'>Put it back</a>")
         self.undo_link.setVisible(True)
         self._show()
@@ -225,7 +226,7 @@ class Page(QObject):
             tone = "score-ready" if compared and len(ok) == len(compared) else (
                 "score-needs-work" if compared else "text")
             self.t_ontarget.figure.setStyleSheet(
-                self.t_ontarget.figure.styleSheet() + f" color: {_c(tone)};")
+                self.t_ontarget.figure.styleSheet() + f" color: {word_ink(tone)};")
         else:
             self.t_measured.figure.setText(_s("No chapter open"))
             self.t_measured.note.setText("open one in Write")
@@ -262,7 +263,7 @@ class Page(QObject):
         bits = []
         pp = self.w.get_data()
         for rule, n in px.broken(pp, chapter_text):
-            bits.append(f"<li><b style='color:{_c('error-words')}'>Do not write</b> “"
+            bits.append(f"<li><b style='color:{word_ink('error-words')}'>Do not write</b> “"
                         f"{html.escape(rule)}”: in this chapter {n} time{'s' if n != 1 else ''}"
                         f" (Find it with Ctrl+F in Write).</li>")
         bits += self._scorecard_lines(chapter_id)
@@ -271,7 +272,7 @@ class Page(QObject):
             self.notes.setText(head + _s("<ul style='margin-left:-14px'>" + "".join(bits[:8])
                                          + "</ul>"))
         else:
-            self.notes.setText(head + _s(f"<span style='color:{_c('text-soft')}'>Nothing to "
+            self.notes.setText(head + _s(f"<span style='color:{_c('ink_soft')}'>Nothing to "
                                          "note: no do-not-write word in this chapter, and no "
                                          "open issue from the last readiness check.</span>"))
 
@@ -298,7 +299,7 @@ class Page(QObject):
                     if res is not None and res.status in ("problem", "needs_work"):
                         word = "Problem" if res.status == "problem" else "Needs work"
                         tone = "error-words" if res.status == "problem" else "warn-words"
-                        out.append(f"<li><b style='color:{_c(tone)}'>{word}</b> "
+                        out.append(f"<li><b style='color:{word_ink(tone)}'>{word}</b> "
                                    f"{html.escape(spec.label)}: {res.count} found "
                                    f"(the Critique's scorecard)</li>")
             return out
@@ -315,7 +316,7 @@ class Page(QObject):
         snap = self.snapshot
         if snap is None:
             self.voice_card_body.setText(_s(
-                f"<span style='color:{_c('text-soft')}'>Open a chapter in Write to see it "
+                f"<span style='color:{_c('ink_soft')}'>Open a chapter in Write to see it "
                 "beside your whole manuscript.</span>"))
             return
         mw = self.w.window()
@@ -366,15 +367,15 @@ class Page(QObject):
         head = prose_levels.whole_heading(self._book_of)         # PC.1
         for r in snap.rows:
             whole = self.book_rows.get(r.label, "…")
-            rows.append(f"<tr><td style='padding:3px 10px 3px 0; color:{_c('text-soft')}'>"
+            rows.append(f"<tr><td style='padding:3px 10px 3px 0; color:{_c('ink_soft')}'>"
                         f"{html.escape(r.label)}</td><td style='padding:3px 10px;'>"
                         f"{html.escape(r.value)}</td><td style='padding:3px 0 3px 10px;"
-                        f" color:{_c('text-soft')}'>{html.escape(whole)}</td></tr>")
+                        f" color:{_c('ink_soft')}'>{html.escape(whole)}</td></tr>")
         self.voice_card_body.setText(_s(
-            f"<table><tr><td></td><td style='padding:0 10px; color:{_c('text-soft')}'>"
-            f"This chapter</td><td style='padding:0 0 0 10px; color:{_c('text-soft')}'>"
+            f"<table><tr><td></td><td style='padding:0 10px; color:{_c('ink_soft')}'>"
+            f"This chapter</td><td style='padding:0 0 0 10px; color:{_c('ink_soft')}'>"
             f"{html.escape(head)}</td></tr>" + "".join(rows) + "</table>"
-            f"<p style='color:{_c('text-soft')}'>Your own voice is the book you have written: "
+            f"<p style='color:{_c('ink_soft')}'>Your own voice is the book you have written: "
             "a chapter far from it is worth a look. A named author is compared only from their "
             "text in Dataset Curation's library (not yet offered here).</p>"))
         self._refit(self.voice_card_body)
@@ -489,7 +490,7 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
         right.addWidget(page.meters)
         voice = _card("Against your voice")
         from src.ui.ui_kit import FitLabel
-        page.voice_card_body = _mark(FitLabel(f"<span style='color:{_c('text-soft')}'>Open a "
+        page.voice_card_body = _mark(FitLabel(f"<span style='color:{_c('ink_soft')}'>Open a "
                                             "chapter in Write to see it beside your whole "
                                             "manuscript.</span>"))
         page.voice_card_body.setTextFormat(Qt.TextFormat.RichText)
@@ -497,7 +498,7 @@ def build(widget: Any, header: Any, description: Any) -> Optional[Page]:
         voice.layout().addWidget(page.voice_card_body)
         right.addWidget(voice)
         notes = _card("Notes on this chapter")
-        page.notes = _mark(FitLabel(f"<span style='color:{_c('text-soft')}'>Open a chapter in "
+        page.notes = _mark(FitLabel(f"<span style='color:{_c('ink_soft')}'>Open a chapter in "
                                   "Write.</span>"))
         page.notes.setTextFormat(Qt.TextFormat.RichText)
         page.notes.setWordWrap(True)

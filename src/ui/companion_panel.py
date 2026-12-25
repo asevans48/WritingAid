@@ -29,7 +29,7 @@ def run_background(fn: Callable[[], Any], on_done: Callable[[Any, str], None]) -
 
 # Moved to the shared kit (U.1); imported here so every existing
 # ``from src.ui.companion_panel import CollapsibleSection`` keeps working.
-from src.ui.ui_kit import PALETTE, CollapsibleSection, plain_qss, section_header, text_style  # noqa: E402
+from src.ui.ui_kit import PALETTE, CollapsibleSection, plain_look, section_header, text_style, wrap_items  # noqa: E402
 from src.ui.theme import color as _tc, qcolor as _tq
 
 
@@ -37,7 +37,7 @@ def _divider(text: str) -> QLabel:
     return section_header(text)
 
 
-def _small(text: str = "", tone: str = "ink_faint") -> QLabel:
+def _small(text: str = "", tone: str = "ink_soft") -> QLabel:
     label = QLabel(text)
     label.setWordWrap(True)
     label.setStyleSheet(text_style(tone, 10))
@@ -58,6 +58,8 @@ class CompanionPanel(QWidget):
     memory_changed = pyqtSignal()
     habit_changed = pyqtSignal()                # a writing goal was set or changed (H.1)
     notes_changed = pyqtSignal()                # notes or Reader's eye changed (D.13c: Feedback tab)
+
+    one_way = None                              # LF.5: ``feedback_one_way``, in the Feedback tab
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -119,7 +121,7 @@ class CompanionPanel(QWidget):
         from src.ui import empty_shut; empty_shut.standing(self.habit_link)   # E.4b
         self.recap_label = QLabel("")
         self.recap_label.setWordWrap(True)
-        self.recap_label.setStyleSheet(text_style("primary_dark"))
+        self.recap_label.setStyleSheet(text_style("accent-ink"))
         v.addWidget(self.recap_label)
         from src.ui import series_carry_ui; series_carry_ui.install(self, v)   # G.16: earlier books
         from src.ui import callbacks_ui; callbacks_ui.install(self, v)   # G.18: Said before
@@ -129,7 +131,7 @@ class CompanionPanel(QWidget):
         self.notes_status = _small("Notes appear here when you finish a paragraph.")
         v.addWidget(self.notes_status)
         self.notes_list = QListWidget()
-        self.notes_list.setWordWrap(True)
+        wrap_items(self.notes_list)   # LF.3
         self.notes_list.setMinimumHeight(110)
         self.notes_list.itemDoubleClicked.connect(lambda _i: self._go_to_note())
         v.addWidget(self.notes_list)
@@ -140,14 +142,14 @@ class CompanionPanel(QWidget):
         self.fix_note_btn = QPushButton("💡 Suggest fix")
         self.fix_note_btn.setToolTip("Open Suggestions on this sentence, focused on the note")
         self.fix_note_btn.clicked.connect(self._fix_note)
-        self.act_btn = QPushButton("Mark beat done")
+        self.act_btn = QPushButton("Mark event done")
         self.act_btn.clicked.connect(self._act_on_note)
         self.dismiss_btn = QPushButton("Dismiss")
         self.dismiss_btn.clicked.connect(self._dismiss_note)
         self.ask_btn = QPushButton("💬 Ask")
         self.ask_btn.clicked.connect(self._ask_note)
         # U.3b: shorter words in a narrow panel before the row wraps
-        for b, short in ((self.fix_note_btn, "💡 Fix"), (self.act_btn, "✓ Beat"),
+        for b, short in ((self.fix_note_btn, "💡 Fix"), (self.act_btn, "✓ Event"),
                          (self.dismiss_btn, "✕")):
             short_label(b, short)
         for b in (self.go_btn, self.fix_note_btn, self.act_btn, self.ask_btn, self.dismiss_btn):
@@ -170,8 +172,7 @@ class CompanionPanel(QWidget):
         self.over_btn.clicked.connect(self.overdescribed_requested.emit)
         v.addWidget(self.over_btn)
         self.over_list = QListWidget()
-        self.over_list.setWordWrap(True)
-        self.over_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        wrap_items(self.over_list)
         self.over_list.setMaximumHeight(140)
         self.over_list.itemDoubleClicked.connect(lambda _i: self._expand_flag())
         v.addWidget(self.over_list)
@@ -207,7 +208,7 @@ class CompanionPanel(QWidget):
         v.addWidget(_small("Decisions you've settled. Every AI tool reads these; 📌 pinned ones "
                            "are always included; “· this chapter” ones are about this chapter."))
         self.memory_list = QListWidget()
-        self.memory_list.setWordWrap(True)
+        wrap_items(self.memory_list)   # LF.3
         self.memory_list.setMinimumHeight(110)
         v.addWidget(self.memory_list)
         row = QHBoxLayout()
@@ -238,7 +239,7 @@ class CompanionPanel(QWidget):
         self.style_status = _small("", "accent_ink")
         v.addWidget(self.style_status)
         self.sheet_list = QListWidget()
-        self.sheet_list.setWordWrap(True)
+        wrap_items(self.sheet_list)   # LF.3
         self.sheet_list.setMinimumHeight(90)
         self.sheet_list.setToolTip("Double-click a rule to reword it.")
         self.sheet_list.itemDoubleClicked.connect(lambda _i: self._reword_rule())   # 4.1
@@ -280,16 +281,23 @@ class CompanionPanel(QWidget):
         from src.ui import companion_stage_sections                      # D.7
         closed = companion_stage_sections.closed(self.project, getattr(self, "_chapter", None),
                                                  self.sections)
+        way, drawn = self.one_way, []
+        if way is not None:                                              # LF.5: what is asked for, seen
+            closed, drawn = set(closed) - way.open_now, way.redraw(only)
         turned = [(key, s) for key, s in self.sections.items()
                   if only in ("", key) and s.is_open() != (key not in closed)]
-        if turned:
+        if turned or drawn:
             from src.ui import panel_tabs
             with panel_tabs.held(getattr(self, "scroll", None), self.sections.values()):    # E.11
                 for key, section in turned:
                     section.set_open(key not in closed)
+                for section, on in drawn:
+                    section.setVisible(on)
 
     def _section_toggled(self, key: str, collapsed: bool) -> None:
         from src.data import companion_state as cs
+        if self.one_way is not None:
+            self.one_way.open_now.discard(key)       # LF.5: theirs from here on
         cs.set_section_collapsed(self.project, key, collapsed)
 
     def set_all_open(self, is_open: bool) -> None:
@@ -324,7 +332,10 @@ class CompanionPanel(QWidget):
         section = self.sections.get("left_off")
         if section is not None and not section.is_open():
             section.set_open(True)
-        self.to_top(True)                            # E.4
+        if section is not None and self.one_way is not None:      # LF.5: Next fixes is over it
+            from src.ui import panel_tabs; panel_tabs.scroll_to(self.scroll, section)
+        else:
+            self.to_top(True)                        # E.4
 
     def set_chapter(self, chapter, text: str = "") -> None:
         """The chapter everything above “Whole book” is about."""
@@ -339,7 +350,7 @@ class CompanionPanel(QWidget):
         from src.models.project_kind import say         # F.1: the project's words
         name = " — ".join(p for p in (say(None, f"Chapter {number}") if number else "", title) if p)
         self.chapter_label.setText(f"📖 {html.escape(name or say(None, 'This chapter'))}"
-                                   f"<span style='color:{PALETTE['ink_faint']};font-weight:normal;"
+                                   f"<span style='color:{PALETTE['ink_soft']};font-weight:normal;"
                                    f"font-size:10px'> · {words:,} words</span>"
                                    + self._stage_html(chapter))
         self._apply_collapsed()                     # D.7: sections that fit its stage
@@ -464,7 +475,7 @@ class CompanionPanel(QWidget):
 
         parts = []
         if getattr(report, "source", ""):           # P.7: a kept reading, and whose
-            parts.append(f"<p style='color:{PALETTE['ink_faint']}'>{html.escape(report.source)}"
+            parts.append(f"<p style='color:{PALETTE['ink_soft']}'>{html.escape(report.source)}"
                          " · <a href='again:'>Read again</a></p>")
         if getattr(report, "hooks", None):
             parts.append("<b>Where a reader is hooked</b><ul>"
@@ -739,8 +750,8 @@ class CompanionBanner(QFrame):
         self.label.setWordWrap(False)
         row.addWidget(self.label, 1)
         self.details_btn = QPushButton("Details")
-        self.details_btn.setToolTip("Show or hide the Companion, in the side panel's Feedback tab")
-        self.details_btn.setStyleSheet(plain_qss(size=10, pad="1px 8px") + "QPushButton { min-height: 18px; }")
+        self.details_btn.setToolTip("Show or hide Feedback, in the side panel")
+        self.details_btn.setStyleSheet(plain_look(size=10, pad="1px 8px") + "QPushButton { min-height: 18px; }")
         self.details_btn.clicked.connect(self.open_requested.emit)
         row.addWidget(self.details_btn)
         self.close_btn = close_button("Hide this line (it comes back next time you open "
@@ -836,6 +847,8 @@ class CompanionController(QObject):
         self._seen = {i: hash(p) for i, p in enumerate(text.split("\n"))}
         self._notes = {}
         self._voice = self._profiles = None
+        if self.panel.one_way is not None:
+            self.panel.one_way.fresh()            # LF.5: what was asked was of the other chapter
         self.panel.set_chapter(self.chapter, text)
         self.panel.set_project(self.project)
         self.panel.set_notes([], "Notes appear here when you finish a paragraph.")

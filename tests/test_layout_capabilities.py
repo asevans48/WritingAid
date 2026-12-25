@@ -27,14 +27,14 @@ BEFORE_J = ROOT / "tests" / "fixtures" / "before_phase_j"
 DATA = json.loads(lc.LINES.read_text(encoding="utf-8"))
 LINES = DATA["lines"]
 PIECES = {"E.2", "E.2b", "E.3", "E.4", "E.4b", "E.5", "E.6", "E.7", "E.7b", "E.8", "E.9", "E.10",
-          "PC.2", "PC.3", "PC.8", "PC.11",
+          "PC.2", "PC.3", "PC.8", "PC.11", "LF.6", "LF.8", "LF.8c", "LF.24",
           lc.UNCHANGED}
 
 
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 @pytest.fixture
@@ -127,13 +127,13 @@ def test_reachable_tells_hidden_and_gone(app, main_window, tmp_path):
     checks = _line(what="widget", on="editor", attr="checks_btn")
     spelling = _line(what="action", path=["Checks", "Spelling"],
                      button={"on": "editor", "attr": "checks_btn"})
-    assert lc.reachable(win, checks) == lc.IN_A_MENU          # Review ▾'s (E.3)
+    assert lc.reachable(win, checks) == lc.IN_VIEW            # on the line itself (LF.6)
     assert lc.reachable(win, spelling) == lc.IN_A_MENU
     ce.checks_btn.hide()
     assert lc.reachable(win, checks) == lc.HIDDEN
     assert lc.reachable(win, spelling) == lc.HIDDEN
     # ...and in a menu once a drawn button's menu holds it (how E.3 draws it)
-    ce.analyze_btn.menu().addMenu(ce.checks_btn.menu()).setText("Other words")
+    ce.draft_btn.menu().addMenu(ce.checks_btn.menu()).setText("Other words")
     assert lc.reachable(win, checks) == lc.IN_A_MENU
     assert lc.reachable(win, spelling) == lc.IN_A_MENU
     # ...or an entry says which button it stands for (E.5)

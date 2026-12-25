@@ -2,8 +2,8 @@
 anything*): one box, opened with Ctrl+K, that answers "where is…?".
 
 ``gather(main_window)`` walks what is live each time the box opens: the menu
-bar, the four menus of the line of tools, the list's screens, the side panel's
-tabs, the chat's More ▾ and Settings' pages. No list of actions is kept here.
+bar, the line of tools and Feedback's More reports ▾, the list's screens, the
+side panel's tabs, the chat's More ▾ and Settings' pages. No list of actions is kept here.
 
 **Never the writer's text.** A menu whose entries are the writer's own words
 (characters, drafts, cues) carries the property ``layout_words.WRITERS_WORDS``:
@@ -96,7 +96,8 @@ def _walk(menu: Any, path: Tuple[str, ...], out: List[Entry], win: Any,
         return
     menu.aboutToShow.emit()                      # it brings itself up to date, as when it opens
     for act in menu.actions():
-        if act.isSeparator() or not act.isVisible():
+        if act.isSeparator() or not act.isVisible() or act.property(words.WRITERS_WORDS) \
+                or act.property(words.A_FIGURE):
             continue
         text, tip = _said(act)
         name, sub = plain(text), act.menu()
@@ -108,10 +109,13 @@ def _walk(menu: Any, path: Tuple[str, ...], out: List[Entry], win: Any,
                              not act.isEnabled(), act.isCheckable() and act.isChecked()))
             continue
         sub.aboutToShow.emit()
-        if sub.property(words.WRITERS_WORDS):
+        theirs = [a for a in sub.actions() if a.property(words.WRITERS_WORDS)]
+        if sub.property(words.WRITERS_WORDS) or theirs:
             out.append(Entry(name.rstrip("…") + "…", path, _then(first, lambda m=sub: _open(win, m)),
                              "", tip, not act.isEnabled()))
-        elif act.isEnabled():
+        if sub.property(words.WRITERS_WORDS):
+            continue
+        if act.isEnabled():
             _walk(sub, path + (name,), out, win, first, depth + 1)
         else:
             out.append(Entry(name, path, act.trigger, "", tip, True))
@@ -153,7 +157,15 @@ def _tools(win: Any, out: List[Entry]) -> None:
             screen_groups.show(win, win.manuscript_editor)
     for name, menu in line.menus.items():
         line.fill(name)
+        if name == words.READ_ALOUD:             # LF.6: its button's click, beside its menu
+            btn = line.buttons[name]
+            out.append(Entry(plain(btn.text()), (name,), _then(to_write, btn.click), "",
+                             btn.toolTip(), not btn.isEnabled()))
         _walk(menu, (name,), out, win, to_write)
+    way = getattr(ce, "feedback_one_way", None)
+    if way is not None:                          # LF.6: the reports and the tests
+        _walk(way.head.more_btn.menu(), (words.FEEDBACK, plain(way.head.more_btn.text())), out, win,
+              to_write)
 
 
 def _screens(win: Any, out: List[Entry]) -> None:
@@ -189,7 +201,7 @@ def show_tab(win: Any, name: str) -> None:
     if name == words.CHAT:
         side.show_chat()
         return
-    side.want_open = True
+    side.wish(True)
     list_room.opening(win, list_room.PANEL)
     side.place()
     ce = side.current_editor()
@@ -275,14 +287,14 @@ class _Rows(QStyledItemDelegate):
             painter.setPen(QColor(T[colour]))
             painter.drawText(rect, middle | int(side), text)
         if e.keys:
-            draw(r, e.keys, "text-soft", Qt.AlignmentFlag.AlignRight)
+            draw(r, e.keys, "ink_soft", Qt.AlignmentFlag.AlignRight)
             r.setRight(r.right() - fm.horizontalAdvance(e.keys) - 12)
         name = fm.elidedText(e.name, Qt.TextElideMode.ElideRight, r.width())
         draw(r, name, "text-faint" if e.off else "text", Qt.AlignmentFlag.AlignLeft)
         r.setLeft(r.left() + fm.horizontalAdvance(name) + 12)
         if r.width() > 40:
             draw(r, fm.elidedText(e.where, Qt.TextElideMode.ElideMiddle, r.width()),
-                 "text-faint" if e.off else "text-soft", Qt.AlignmentFlag.AlignLeft)
+                 "text-faint" if e.off else "ink_soft", Qt.AlignmentFlag.AlignLeft)
         painter.restore()
 
 
@@ -325,7 +337,7 @@ class FindBox(QDialog):
         self.foot.setTextFormat(Qt.TextFormat.PlainText)
         self.foot.setWordWrap(True)
         self.foot.setProperty("kind_words_skip", True)
-        fonts.give(self.foot, "hint", f"color: {T['text-soft']}; background: transparent;")
+        fonts.give(self.foot, "hint", f"color: {T['ink_soft']}; background: transparent;")
         lay.addWidget(self.foot)
         self.look("")
 
@@ -474,7 +486,7 @@ def under_the_list(win: Any) -> Optional[QWidget]:
         me = win.manuscript_editor
         keys = win.find_action.shortcut().toString(QKeySequence.SequenceFormat.NativeText)
         line = TextControl("findLine", lambda: show(win), f"{words.FIND} {keys}")
-        look = (f"color: {T['text-soft']}; {fonts.css('hint')}" if theme.is_nocturne()
+        look = (f"color: {T['ink_soft']}; {fonts.css('hint')}" if theme.is_nocturne()
                 else text_style("ink_soft", 11))
         line.setStyleSheet(f"{line.styleSheet()} QLabel {{ {look} }}")
         line.setToolTip(words.FIND_TIP)

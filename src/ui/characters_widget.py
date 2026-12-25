@@ -17,6 +17,7 @@ from src.models.project import Character, LoveInterest
 from src.ui import notify  # D.9: messages that need no click
 from src.ui.ui_kit import PALETTE, empty_state, main_button, plain  # one look (D.8)
 from src.ui.ui_kit import confirm_delete
+from src.ui.seen import word_ink
 
 if TYPE_CHECKING:
     from src.models.project import WriterProject
@@ -292,7 +293,7 @@ class CharacterWidget(QWidget):
 
         # Status label
         self.image_status_label = QLabel("")
-        self.image_status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_faint']};")
+        self.image_status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['ink_soft']};")
         self.image_status_label.setWordWrap(True)
         image_layout.addWidget(self.image_status_label)
 
@@ -828,18 +829,18 @@ class CharacterWidget(QWidget):
             )
 
             self.image_status_label.setText(f"✓ Image saved: {image_path.name}")
-            self.image_status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['success_ink']};")
+            self.image_status_label.setStyleSheet(f"font-size: 11px; color: {word_ink('success_ink')};")
             self.content_changed.emit()
         else:
             self.image_status_label.setText("Image generation completed but file not found")
-            self.image_status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['error_ink']};")
+            self.image_status_label.setStyleSheet(f"font-size: 11px; color: {word_ink('error_ink')};")
 
     def _on_image_error(self, error: str):
         """Handle image generation error."""
         self.image_progress.setVisible(False)
         self.generate_btn.setEnabled(True)
         self.image_status_label.setText(f"Error: {error}")
-        self.image_status_label.setStyleSheet(f"font-size: 11px; color: {PALETTE['error_ink']};")
+        self.image_status_label.setStyleSheet(f"font-size: 11px; color: {word_ink('error_ink')};")
 
         QMessageBox.warning(
             self,

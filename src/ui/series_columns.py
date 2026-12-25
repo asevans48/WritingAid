@@ -31,6 +31,7 @@ from PyQt6.QtWidgets import QInputDialog, QLabel, QMenu, QTableWidgetItem
 from src.data import series_status as ss
 from src.models import project_kind as pk
 from src.ui.ui_kit import PALETTE
+from src.ui.seen import word_ink
 
 GROUP = "Progress"
 STATUS, LENGTH, VIDEO, DATE = "status", "length", "video", "date"
@@ -184,7 +185,7 @@ def add_columns(sc: Any) -> None:
         item.setData(Qt.ItemDataRole.UserRole, (GROUP, text))
         item.setData(Qt.ItemDataRole.UserRole + 1, key)
         item.setToolTip(tip)
-        item.setForeground(QColor(PALETTE["primary"]))
+        item.setForeground(QColor(word_ink("primary")))
         t.setHorizontalHeaderItem(c, item)
     sc._series_n = len(heads)
     sc._column_checks = [[] for _ in heads] + list(sc._column_checks)

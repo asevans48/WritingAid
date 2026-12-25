@@ -125,7 +125,7 @@ def add(dialog: Any, form: Any, cfg: Any) -> Any:
     try:
         from src.ui import fonts
         from src.ui.styles import T
-        fonts.give(line, "hint", f"color: {T['text-soft']}; background: transparent;")
+        fonts.give(line, "hint", f"color: {T['ink_soft']}; background: transparent;")
     except Exception:
         pass
     line.linkActivated.connect(lambda _h: to_models(dialog))

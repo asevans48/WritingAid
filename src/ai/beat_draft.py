@@ -597,7 +597,7 @@ def project_dir_of(project: Any) -> Any:
     return Path(path).parent if path else None
 
 
-def prepare(chapter: Any, how: str, project_dir: Any = None) -> None:
+def prepare(chapter: Any, how: str, project_dir: Any = None, project: Any = None) -> None:
     """The chapter made ready for a draft written over the text there.
 
     * ``new``: the text there stays as its own draft (📄 Chapter ▾ ▸ View
@@ -611,38 +611,50 @@ def prepare(chapter: Any, how: str, project_dir: Any = None) -> None:
     Before 8 Dec, "start fresh" saved the text as a revision that then
     became the one in use, so saving wrote the new draft into it; with no
     drafts before, the old text was lost. The draft in use is now always
-    one whose text is the chapter's own."""
-    from datetime import datetime
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    content = getattr(chapter, "content", "") or ""
-    html = getattr(chapter, "html_content", "") or ""
-    if how in (NEW, REDO) and content.strip():
-        if project_dir is not None and not getattr(chapter, "folder_path", ""):
-            try:                                       # a draft's file needs the folder now
-                chapter.folder_path = chapter._folder_name()
-                chapter.ensure_folder(project_dir)
-            except Exception as e:                      # noqa: BLE001
-                print(f"[beat draft] folder: {e}")
-        if not chapter.revisions:                      # the text there, as draft 1
-            chapter.add_revision(notes="Your draft", project_dir=project_dir)
-        elif project_dir is not None:                  # the draft in use holds the text now
-            chapter.save_active_revision_to_file(project_dir)
-        else:
-            for rev in chapter.revisions:
-                if rev.revision_number == chapter.active_revision_number:
-                    rev.content, rev.html_content = content, html
-                    rev.word_count = len(content.split())
-        in_use = chapter.active_revision_number
-        if how == NEW:
-            rev = chapter.add_revision(notes=f"New draft ({stamp}), written in the chat",
-                                       project_dir=None)     # its file: written at the save
-            rev.content, rev.html_content, rev.word_count = "", "", 0
-        else:
-            chapter.add_revision(notes=f"Before the redo ({stamp})", project_dir=project_dir)
-            chapter.active_revision_number = in_use
+    one whose text is the chapter's own.
+
+    LF.8d: whose files they are is asked of ``project`` (``own_files``): a
+    chapter of a saved draft of the manuscript has none, and its drafts are
+    kept in memory. When the text cannot be kept, ``NotKept``: nothing changed."""
+    from src.models.own_files import NotKept, undoing
+    if how in (NEW, REDO) and (getattr(chapter, "content", "") or "").strip():
+        back = undoing(chapter)
+        try:
+            _keep_there(chapter, how, project_dir, project)
+        except Exception as e:                              # noqa: BLE001 - a full disk, a drive away
+            back()
+            raise NotKept(e) from e
     chapter.content = ""
     if hasattr(chapter, "html_content"):
         chapter.html_content = ""
+
+
+def _keep_there(chapter: Any, how: str, project_dir: Any, project: Any) -> None:
+    """:func:`prepare`'s ``new`` and ``redo``: the text there, in a draft of its own."""
+    from datetime import datetime
+    from src.models.own_files import files_dir
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    content = getattr(chapter, "content", "") or ""
+    html = getattr(chapter, "html_content", "") or ""
+    project_dir = files_dir(chapter, project_dir, project)
+    if project_dir is not None:                    # a draft's file needs the folder now
+        chapter.ensure_folder(project_dir)
+    now = next((r for r in chapter.revisions
+                if r.revision_number == chapter.active_revision_number), None)
+    if now is None:                                # the text there, as draft 1
+        chapter.add_revision(notes="Your draft", project_dir=project_dir)
+    elif project_dir is not None:                  # the draft in use holds the text now
+        chapter.save_active_revision_to_file(project_dir)
+    else:
+        now.content, now.html_content, now.word_count = content, html, len(content.split())
+    in_use = chapter.active_revision_number
+    if how == NEW:
+        rev = chapter.add_revision(notes=f"New draft ({stamp}), written in the chat",
+                                   project_dir=None)         # its file: written at the save
+        rev.content, rev.html_content, rev.word_count = "", "", 0
+    else:
+        chapter.add_revision(notes=f"Before the redo ({stamp})", project_dir=project_dir)
+        chapter.active_revision_number = in_use
 
 
 class Lander:
@@ -666,7 +678,11 @@ class Lander:
                            ch.active_revision_number)
             how = how_of(self.fresh)
             if how != AFTER and (ch.content or "").strip():
-                prepare(ch, how, self.project_dir)     # A.61: never into the old draft
+                try:
+                    prepare(ch, how, self.project_dir, self.project)   # A.61: never into the old draft
+                except Exception:
+                    self.before = None                 # nothing changed: the next try starts again
+                    raise
         base = (ch.content or "").rstrip()
         ch.content = (base + "\n\n" + text.strip()) if base else text.strip()
         if hasattr(ch, "html_content"):

@@ -323,7 +323,7 @@ class ProjectTitle(QFrame):
             fonts.give(self.links, "hint", "background: transparent;")
         else:                                    # Light: drawn plainly
             from src.ui.ui_kit import text_style
-            self.eyebrow.setStyleSheet(text_style("ink_faint", 10, extra="letter-spacing: 1px;"))
+            self.eyebrow.setStyleSheet(text_style("ink_soft", 10, extra="letter-spacing: 1px;"))
             self.name.setStyleSheet(text_style("ink", 13, extra="font-weight: 600;"))
             self.size.setStyleSheet(text_style("ink_soft", 11))
             self.links.setStyleSheet(text_style("ink", 11))
@@ -359,7 +359,7 @@ class ProjectTitle(QFrame):
         import html
         from src.ui.styles import T
         words = link_words(getattr(self.me, "project", None))
-        colour = T["primary-text"]
+        colour = T["accent-ink"]                 # LF.8b: read on the window
         style = f"color:{colour}; text-decoration:none;"
         return " · ".join(f"<a href='{k}' style='{style}'>{html.escape(words[k])}</a>"
                           for k in LINKS)
@@ -537,6 +537,7 @@ def _paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> boo
     active = bool(index.data(ACTIVE)) and not getattr(tree, "_title_chosen", False)
     if not chip and not active and not _is_subproject(index):
         return False
+    from src.ui import seen
     from src.ui.styles import T
     opt = QStyleOptionViewItem(option)
     delegate.initStyleOption(opt, index)
@@ -583,10 +584,10 @@ def _paint_row(delegate: Any, painter: QPainter, option: Any, index: Any) -> boo
                        QRectF(rows[-1]).center().y() - h / 2, chip_w - 1, h)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             painter.setPen(QPen(QColor(T["on-primary"] if selected else T["primary"]), 1))
-            painter.setBrush(QColor(T["primary-fill"] if selected else T["primary-tint"]))
+            painter.setBrush(QColor(T[seen.FILL] if selected else T["primary-tint"]))
             painter.drawRoundedRect(r, T["radius-sm"], T["radius-sm"])
             painter.setFont(chip_font)
-            painter.setPen(QColor(T["on-primary"] if selected else T["primary-text"]))
+            painter.setPen(QColor(T["on-primary"] if selected else seen.read("primary-text", "primary-tint")))
             painter.drawText(r, int(Qt.AlignmentFlag.AlignCenter), chip)
     finally:
         painter.restore()

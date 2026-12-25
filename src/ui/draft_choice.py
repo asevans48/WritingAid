@@ -7,15 +7,15 @@ accordingly. if the user wants to revise, ask the user to highlight the
 passage or provide sections to revise and then proceed with the revision"
 
 When a draft of a chapter is asked for (typed, or **✍ Write a draft** on
-Write's Draft tab) and the chapter already holds text, the chat asks
+Write's Draft ▾) and the chapter already holds text, the chat asks
 first: **Revise it · Redo it · New draft · Write after it** (the last is
 A.54's "write the beats after them", kept, rule 11). Typed answers work.
 
 * **New draft** (the writer's answer, 8 Dec: "new draft, if one exists,
   creates a new draft. the user is asked if they want to wipe the existing
   draft or create a new one"): **Start a new draft · Wipe it**. A new
-  draft leaves the one there as its own draft (📄 Chapter ▾ ▸ View
-  drafts…) and the new one is written into a new draft, made the one in
+  draft leaves the one there as an earlier version (Draft ▾ ▸ Chapter ▸
+  Earlier versions…) and the new one is written into a new draft, made the one in
   use; Wipe writes over the one there (``beat_draft.prepare``).
 * **Redo it**: the draft in use written again from the plan (a copy of it
   saved among the drafts first), but first the pieces to keep: highlight one and
@@ -41,7 +41,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from src.ai.beat_draft import KEEP_HEAD  # noqa: F401  (the tests read it here)
 
-BUTTON = "✍ Write a draft"
+BUTTON = "✍ Write a draft…"
 BUTTON_SHORT = "✍ Draft"
 LINKS_CHOICE = ("Revise it", "Redo it", "New draft", "Write after it")
 LINKS_KEEP = ("Keep nothing", "That's all")
@@ -142,8 +142,8 @@ class Choice:
                 "• Redo it: write it again from the plan, keeping the pieces you choose.\n"
                 "• New draft: write a fresh one from the plan.\n"
                 "• Write after it: go on from where it stops.\n"
-                "Your drafts are under 📄 "
-                f"{self.host.word().capitalize()} ▾ ▸ View drafts.")
+                "What was there before is under Draft ▾ ▸ "
+                f"{self.host.word().capitalize()} ▸ Earlier versions.")
         self.state = "choose"
         self.host.links(lead, [(LINKS_CHOICE[0], lambda: self.pick("revise")),
                                (LINKS_CHOICE[1], lambda: self.pick("redo")),
@@ -170,8 +170,9 @@ class Choice:
         self.state = "new"
         word = self.host.word()
         self.host.links(
-            f"Keep the draft there as its own draft and start a new one (📄 {word.capitalize()} "
-            "▾ ▸ View drafts… has both), or wipe it and write the new draft over it?",
+            "Keep the draft there as an earlier version and start a new one (Draft ▾ ▸ "
+            f"{word.capitalize()} ▸ Earlier versions… has both), or wipe it and write the new "
+            "draft over it?",
             [(LINKS_NEW[0], lambda: self._new("new")), (LINKS_NEW[1], lambda: self._new("wipe"))])
         return ""
 
@@ -211,7 +212,7 @@ class Choice:
         self.state = "keep"
         self.host.links(
             "Are there pieces to keep from the draft there, word for word? (A copy of the "
-            "whole draft is saved among the drafts first.) Highlight one in the "
+            "whole draft is saved among the earlier versions first.) Highlight one in the "
             f"{self.host.word()} and say “keep this”, or name it (“keep the opening”, “keep the "
             "paragraph about the storm”; add “in beat 3” to say where it goes). Each piece goes "
             "into the new draft word for word.",

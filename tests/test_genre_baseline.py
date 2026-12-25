@@ -274,7 +274,7 @@ def test_an_unreadable_baseline_means_fixed_figures(tmp_path):
 @pytest.fixture(scope="module")
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 # ── CONLIT for sentence length (24 Nov 2026) ───────────────────────────

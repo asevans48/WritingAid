@@ -151,6 +151,7 @@ def strip_html(fig: dict) -> str:
     """One row of the chapter's scenes: the beat's emotion and strength in
     its cell, deeper for a stronger feeling; an empty cell where the
     character is not read."""
+    from src.ui import seen, theme
     from src.ui.ui_kit import PALETTE
     n = min(fig["n"], 30)
     out = []
@@ -158,15 +159,18 @@ def strip_html(fig: dict) -> str:
         got = fig["cells"].get(i)
         if got is None:
             out.append(f"<td width='{100.0 / n:.1f}%' bgcolor='{PALETTE['surface_hover']}' "
-                       f"style='font-size:11px;color:{PALETTE['ink_faint']}'>{i}</td>")
+                       f"style='font-size:11px;color:{seen.read('ink_soft', 'surface_hover')}'>{i}</td>")
             continue
         emotion, strength = got
         strong = strength is not None and strength >= 3
         colour = PALETTE["primary_border"] if strong else PALETTE["primary_tint"]
+        ink = PALETTE["primary_ink"]
+        if strong and theme.is_nocturne():               # white on the violet of a button (LF.20)
+            colour, ink = theme.color("primary-fill"), theme.color("on-primary")
         words = _e(emotion) + (f" {strength}" if strength is not None else "")
         weight = "bold" if strength is not None and strength >= 4 else "normal"
         out.append(f"<td width='{100.0 / n:.1f}%' bgcolor='{colour}' style='font-size:11px;"
-                   f"color:{PALETTE['primary_ink']};font-weight:{weight}'>{i}<br>{words}</td>")
+                   f"color:{ink};font-weight:{weight}'>{i}<br>{words}</td>")
     return ("<table width='100%' cellspacing='1' cellpadding='3' style='margin:2px 0 4px'>"
             f"<tr>{''.join(out)}</tr></table>")
 

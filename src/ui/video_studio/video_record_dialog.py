@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 from src.ui.ui_kit import PALETTE  # one look (D.8)
+from src.ui.seen import word_ink
 
 
 def _ffmpeg_camera_args(out_path: str) -> Optional[list]:
@@ -74,7 +75,7 @@ class VideoRecordDialog(QDialog):
         v.addWidget(self._status)
         self._clock = QLabel("● 00:00")
         self._clock.setStyleSheet(
-            f"font-size: 22px; color: {PALETTE['error_ink']};")
+            f"font-size: 22px; color: {word_ink('error_ink')};")
         self._clock.setVisible(False)
         v.addWidget(self._clock, alignment=Qt.AlignmentFlag.AlignCenter)
         row = QHBoxLayout()

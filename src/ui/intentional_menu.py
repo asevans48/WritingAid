@@ -19,7 +19,7 @@ from typing import Any, Optional
 
 LABEL = "📌 This is intentional"
 TIP = ("Meant this way: stop flagging it anywhere in this project, and add it to your "
-       "style sheet (Companion › Style sheet), where you can reword or delete it.")
+       "style sheet (Feedback ▸ Whole book ▸ Your style sheet), where you can reword or delete it.")
 
 _CATEGORY = {"spelling": "spelling", "overuse": "overuse", "overused_phrase": "overuse",
              "grammar": "grammar", "style": "style"}

@@ -34,7 +34,7 @@ def none_of_mine(tmp_path, monkeypatch):
 @pytest.fixture
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _novel():

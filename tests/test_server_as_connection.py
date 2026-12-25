@@ -798,7 +798,7 @@ def test_a_novel_from_before_opens_and_saves_byte_for_byte(cfg, monkeypatch, box
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def test_the_box_lists_the_models_and_shows_a_setup_under_the_chosen_one(qapp, boxes, cfg):

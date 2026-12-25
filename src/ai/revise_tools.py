@@ -306,7 +306,7 @@ def make_main(project: Any, chapter: Any, project_dir: Any = None) -> str:
         st.save()
     left = sum(1 for c in s.change_list() if c.open)
     return (f"The AI draft is now the main draft of {_label(chapter)}; the old one is kept as "
-            f"draft #{old}." + (f" {left} change{'s are' if left != 1 else ' is'} still "
+            f"version #{old}." + (f" {left} change{'s are' if left != 1 else ' is'} still "
                                  "highlighted." if left else ""))
 
 
@@ -326,7 +326,7 @@ def delete_words(project: Any, chapter: Any) -> Tuple[str, int]:
     if not n:
         return (f"{_label(chapter).capitalize()} has no old draft from a revision to delete "
                 "(the main draft is never deleted)."), 0
-    return (f"delete draft #{n} of {_label(chapter)}, the main draft before the revision. This "
+    return (f"delete version #{n} of {_label(chapter)}, the main draft before the revision. This "
             "cannot be undone"), n
 
 
@@ -343,7 +343,7 @@ def delete_old(project: Any, chapter: Any, project_dir: Any = None) -> str:
             s.drafts = dict(s.drafts, was_main=0, deleted=n)
     if st is not None:
         st.save()
-    return f"Draft #{n} of {_label(chapter)} is deleted."
+    return f"Version #{n} of {_label(chapter)} is deleted."
 
 
 # ── Reading the tags in a reply ───────────────────────────────────────

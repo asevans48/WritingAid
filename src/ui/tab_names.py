@@ -15,6 +15,14 @@ never shortens, so the pictures did not show it.
 measured as it is drawn, and makes every platform behave alike: a name
 shortens with "…" only when the bar is really too narrow for it, and
 never hides behind scroll arrows.
+
+It also gives the names a colour that can be read (LF.2). In Light the
+app's rule draws a tab that is not chosen in ``text_secondary``, 2.2 to 1 on
+the bar, and that value is pinned. These bars say their own: ``ink_soft``
+(6.6 to 1).
+
+LF.8b: in Light the chosen tab says its own colour too, the scheme's darker
+violet (``accent-ink``, 5.5 to 1; it was 3.9). It keeps its underline.
 """
 
 from __future__ import annotations
@@ -36,15 +44,31 @@ def font_rule(px: int, weight: int = APP_TAB_WEIGHT) -> str:
             f" QTabBar::tab {{ font-size: {px}px; font-weight: {weight}; }}")
 
 
+def colour_rule() -> str:
+    """The names of the tabs that are not chosen. A bar's own rule wins over
+    all of the app's, the chosen tab's too, so the chosen tab is
+    said last (Light only: Nocturne's reads). Under the pointer Light's app rule is pale too (2.5 to 1), so
+    Light says its own; Nocturne keeps its hover. A tab that cannot be
+    chosen yet is paler than the others."""
+    from src.ui import theme
+    from src.ui.styles import COLORS, T
+    hover = T["hover-text"] if theme.is_nocturne() else T["accent-ink"]
+    return (f" QTabBar::tab:!selected:!disabled {{ color: {COLORS['ink_soft']}; }}"
+            f" QTabBar::tab:!selected:hover:!disabled {{ color: {hover}; }}"
+            f" QTabBar::tab:disabled {{ color: {COLORS['ink_faint']}; }}"
+            + ("" if theme.is_nocturne() else f" QTabBar::tab:selected {{ color: {T['accent-ink']}; }}"))
+
+
 def bar_of(tabs: Any) -> QTabBar:
     return tabs.tabBar() if isinstance(tabs, QTabWidget) else tabs
 
 
 def whole(tabs: Any, px: int, weight: int = APP_TAB_WEIGHT) -> None:
     """Tab names of ``px`` pixels, measured as drawn, whole unless the bar
-    is too narrow (then shortened with "…", on every platform)."""
+    is too narrow (then shortened with "…", on every platform), and dark
+    enough to read when not chosen."""
     try:
-        rule = font_rule(px, weight)
+        rule = font_rule(px, weight) + colour_rule()
         sheet = tabs.styleSheet() or ""
         if rule not in sheet:
             tabs.setStyleSheet(sheet + rule)

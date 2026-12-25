@@ -25,9 +25,10 @@ from src.utils.thesaurus import get_synonyms, get_antonyms
 from src.ui.styles import SYSTEM_FONT
 from src.ui import theme as ui_theme  # the margin's colours (N.4)
 from src.ui import notify  # quiet messages (D.9)
-from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, compact_button, plain, plain_qss, text_style  # shared parts (U.1, D.8)
+from src.ui.ui_kit import PALETTE, PRIMARY_BUTTON, compact_button, plain, plain_look, text_style  # shared parts (U.1, D.8)
 from src.ui.ui_kit import ElidedLabel, grow_with_text  # U.3a
 from src.ui.ui_kit import flow_row, scroll_dialog  # U.3b
+from src.ui.seen import word_ink
 
 
 class AnnotationMarginArea(QWidget):
@@ -1110,11 +1111,11 @@ class ChapterEditor(QWidget):
         hidden = not self._show_highlights_action.isChecked()
         phase = getattr(getattr(getattr(self, "editor", None), "writing_highlighter", None),
                         "phase", "revising")
-        mark = " · ✍ drafting" if phase == "drafting" else ""
+        from src.ui import layout_words as lw; mark = lw.DRAFTING_MARK if phase == "drafting" else ""
         if hidden:
-            self.checks_btn.setText("✓ Checks · hidden ▾")
+            self.checks_btn.setText(f"Checks · {lw.HIDDEN} ▾")
         else:
-            self.checks_btn.setText(f"✓ Checks · {len(on)}{mark} ▾" if on else "✓ Checks · off ▾")
+            self.checks_btn.setText(f"Checks · {len(on)}{mark} ▾" if on else f"Checks · {lw.OFF} ▾")
         self.checks_btn.setToolTip(
             "Writing checks — " + (", ".join(on) if on else "all off")
             + (" (re-checking as you type)" if self._realtime_action.isChecked() else ""))
@@ -1430,8 +1431,8 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         """Save current content as a revision."""
         notes, ok = QInputDialog.getText(
             self,
-            "Save Draft",
-            "Enter draft notes (optional):"
+            "Save a version",
+            "A note to know it by (optional):"
         )
 
         if ok:
@@ -1441,8 +1442,8 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             self.chapter.add_revision(notes, html_content=html, project_dir=project_dir)
             notify.notice(
                 self,
-                "Draft Saved",
-                f"Draft #{len(self.chapter.revisions)} saved."
+                "Version saved",
+                f"Version #{self.chapter.active_revision_number} saved."
             )
 
     def _view_revisions(self):
@@ -1464,6 +1465,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             parent=self
         )
 
+        dialog.page = self                               # LF.8c: New blank version empties it
         # Handle revision restore
         def on_restore(content, html):
             if html:
@@ -1521,12 +1523,12 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         ref_html = ""
         ref_date = ""
         if project_dir:
-            ref_content = self.chapter.load_revision_content(
-                project_dir, reference_revision_number) or ""
+            from src.models import missing_version
+            ref_content = missing_version.words_of(self.chapter, project_dir, reference_revision_number)
         for rev in self.chapter.revisions:
             if rev.revision_number == reference_revision_number:
                 ref_notes = rev.notes or ""
-                ref_html = rev.html_content or ""
+                from src.ui import blank_version; ref_html = blank_version.html_for(ref_content or rev.content, rev.html_content)   # LF.8c
                 ref_date = rev.timestamp.strftime("%b %d, %Y %H:%M") if rev.timestamp else ""
                 if not ref_content:
                     ref_content = rev.content
@@ -1551,7 +1553,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         search_bar.addWidget(search_label)
 
         self._sbs_search_field = QLineEdit()
-        self._sbs_search_field.setPlaceholderText("Search in drafts...")
+        self._sbs_search_field.setPlaceholderText("Search in both...")
         self._sbs_search_field.setStyleSheet(
             f"QLineEdit {{ padding: 4px 8px; border: 1px solid {PALETTE['border_strong']}; border-radius: 4px;"
             f" font-size: 11px; background: {PALETTE['surface']}; }} QLineEdit:focus {{ border: 2px solid {PALETTE['primary']}; }}")
@@ -1559,7 +1561,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         search_bar.addWidget(self._sbs_search_field)
 
         self._sbs_search_scope = QComboBox()
-        self._sbs_search_scope.addItems(["Both Drafts", "Current Draft", "Older Draft"])
+        self._sbs_search_scope.addItems(["Both versions", "Current version", "Earlier version"])
         self._sbs_search_scope.setStyleSheet("font-size: 11px; padding: 2px;")
         self._sbs_search_scope.setMaximumWidth(120)
         search_bar.addWidget(self._sbs_search_scope)
@@ -1575,7 +1577,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         search_bar.addWidget(search_prev_btn)
 
         self._sbs_search_status = QLabel("")
-        self._sbs_search_status.setStyleSheet(text_style("ink_faint", 10))
+        self._sbs_search_status.setStyleSheet(text_style("ink_soft", 10))
         search_bar.addWidget(self._sbs_search_status)
 
         search_bar.addStretch()
@@ -1596,7 +1598,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         current_pane_layout.setContentsMargins(0, 0, 0, 0)
         current_pane_layout.setSpacing(2)
 
-        current_label = QLabel("Current Draft (latest)")
+        current_label = QLabel("Current version (latest)")
         current_label.setStyleSheet(
             text_style("success_ink", 12, bold=True, extra="padding: 4px 8px; border-radius: 4px;"
                        f" background-color: {PALETTE['success_tint']};"))
@@ -1620,7 +1622,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
         current_wc = len(self.editor.toPlainText().split()) if self.editor.toPlainText().strip() else 0
         self._current_wc_label = QLabel(f"Words: {current_wc}")
-        self._current_wc_label.setStyleSheet(text_style("ink_faint", 11, extra="padding: 2px;"))
+        self._current_wc_label.setStyleSheet(text_style("ink_soft", 11, extra="padding: 2px;"))
         current_pane_layout.addWidget(self._current_wc_label)
 
         self._sbs_splitter.addWidget(current_pane_widget)
@@ -1633,7 +1635,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
         # Header with label + action buttons
         older_header = QHBoxLayout()
-        older_title = f"Older Draft #{reference_revision_number}"
+        older_title = f"Earlier version #{reference_revision_number}"
         if ref_notes:
             older_title += f" - {ref_notes}"
         if ref_date:
@@ -1652,7 +1654,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         older_header.addWidget(self._ref_edit_btn)
 
         # Delete draft
-        delete_rev_btn = QPushButton("Delete Draft")
+        delete_rev_btn = QPushButton("Delete version")
         plain(delete_rev_btn, 11, "4px 10px")
         delete_rev_btn.clicked.connect(self._delete_reference_revision)
         older_header.addWidget(delete_rev_btn)
@@ -1672,7 +1674,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
         ref_wc = len(ref_content.split()) if ref_content.strip() else 0
         self._ref_wc_label = QLabel(f"Words: {ref_wc}  |  Read-only")
-        self._ref_wc_label.setStyleSheet(text_style("ink_faint", 11, extra="padding: 2px;"))
+        self._ref_wc_label.setStyleSheet(text_style("ink_soft", 11, extra="padding: 2px;"))
         older_pane_layout.addWidget(self._ref_wc_label)
 
         self._sbs_splitter.addWidget(older_pane_widget)
@@ -1724,12 +1726,12 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         if rev_num == self.chapter.active_revision_number:
             QMessageBox.warning(
                 self, "Cannot Delete",
-                "Cannot delete the active draft.")
+                "Cannot delete the version you are working on.")
             return
 
         reply = QMessageBox.question(
-            self, "Delete Draft",
-            f"Permanently delete Draft #{rev_num}?\n\nThis cannot be undone.",
+            self, "Delete version",
+            f"Permanently delete Version #{rev_num}?\n\nThis cannot be undone.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel
         )
         if reply != QMessageBox.StandardButton.Yes:
@@ -1773,11 +1775,11 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
         found_in = []
 
-        if scope in ("Both Drafts", "Current Draft"):
+        if scope in ("Both versions", "Current version"):
             if self.editor.find(query, flags):
                 found_in.append("current")
 
-        if scope in ("Both Drafts", "Older Draft"):
+        if scope in ("Both versions", "Earlier version"):
             if hasattr(self, '_reference_pane') and self._reference_pane:
                 if self._reference_pane.find(query, flags):
                     found_in.append("older")
@@ -2281,9 +2283,6 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
             notify.empty(self, "No Content", "The chapter is empty.")
             return
 
-        # Get chapter name for file naming
-        chapter_name = self.chapter.title or f"chapter_{self.chapter.id[:8]}"
-
         # Show the TTS document generator dialog
         self.editor.show_tts_document_generator(text)
 
@@ -2326,16 +2325,17 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
     def get_current_chapter_name(self) -> str:
         """Get the current chapter name for TTS file naming."""
-        return self.chapter.title or f"chapter_{self.chapter.id[:8]}"
+        from src.ui import speech_file; return speech_file.part_name(self.project, self.chapter)   # LF.13
 
     def _on_tts_progress(self, message: str):
         """Handle TTS progress update - show status on Read button."""
         # Only show progress while actively playing (not paused)
         if self.editor.is_tts_speaking() and not self.editor.is_tts_paused():
-            self.tts_speak_btn.setText(f"⏸ {message}")
+            from src.ui import voice_says; voice_says.show_progress(self, message)   # LF.19
 
     def _on_tts_started(self):
         """Handle TTS playback started (async signal — buttons already set synchronously)."""
+        self._voice_played = False                                        # LF.19
         self.tts_speak_btn.setText("⏸ Pause")
         self.tts_speak_btn.setEnabled(True)
         self.tts_stop_btn.setEnabled(True)
@@ -2348,7 +2348,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
 
     def _reset_tts_buttons(self):
         """Restore Read button and disable Stop button after TTS ends."""
-        self.tts_speak_btn.setText("🔊 Read Aloud")
+        from src.ui.layout_words import READ_ALOUD; self.tts_speak_btn.setText(READ_ALOUD)
         self.tts_speak_btn.setEnabled(True)
         self.tts_read_range_btn.setEnabled(True)
         self.tts_stop_btn.setEnabled(False)
@@ -2364,7 +2364,7 @@ Type: {tech.technology_type.value.replace('_', ' ').title() if hasattr(tech.tech
         if hasattr(self, '_tts_poll_timer'):
             self._tts_poll_timer.stop()
         self._reset_tts_buttons()
-        QMessageBox.warning(self, "TTS Error", f"Text-to-Speech error:\n\n{error}")
+        from src.ui import voice_says; voice_says.show_failed(self, error)   # LF.19
 
     # ==================== End TTS Methods ====================
 
@@ -2599,7 +2599,7 @@ class ManuscriptEditor(QWidget):
 
         # Total word count (moved to left, more prominent)
         self.total_word_count_label = QLabel("Total: 0 words")
-        self.total_word_count_label.setStyleSheet(text_style("ink_faint", 13, extra="font-weight: 500;"))
+        self.total_word_count_label.setStyleSheet(text_style("ink_soft", 13, extra="font-weight: 500;"))
         header_layout.addWidget(self.total_word_count_label)
 
         header_layout.addStretch()
@@ -2607,7 +2607,7 @@ class ManuscriptEditor(QWidget):
         # Draft selector — swap the editor between the main manuscript and
         # any saved draft. "Compare" opens a second window side-by-side.
         draft_label = QLabel("Editing:")
-        draft_label.setStyleSheet(text_style("ink_faint", 12))
+        draft_label.setStyleSheet(text_style("ink_soft", 12))
         header_layout.addWidget(draft_label)
 
         self.draft_selector = QComboBox()
@@ -2671,7 +2671,7 @@ class ManuscriptEditor(QWidget):
         nav_layout = QHBoxLayout()
         nav_layout.setSpacing(4)
 
-        nav_btn_style = plain_qss()
+        nav_btn_style = plain_look()
 
         self.prev_chapter_btn = QPushButton("◀ Prev")
         self.prev_chapter_btn.setToolTip("Go to previous chapter")
@@ -2699,7 +2699,7 @@ class ManuscriptEditor(QWidget):
         button_layout = QHBoxLayout()
         button_layout.setSpacing(2)
 
-        compact_ch_btn_style = plain_qss(pad="2px 5px")
+        compact_ch_btn_style = plain_look(pad="2px 5px")
 
         add_button = QPushButton("+")
         add_button.setToolTip("Add new chapter at end")
@@ -2723,7 +2723,7 @@ class ManuscriptEditor(QWidget):
 
         # Hint label
         hint_label = self.hint_label = ElidedLabel("Right-click chapter for more options")   # U.3a: never widens
-        hint_label.setStyleSheet(text_style("ink_faint", 10, italic=True))
+        hint_label.setStyleSheet(text_style("ink_soft", 10, italic=True))
         left_layout.addWidget(hint_label)
 
         left_panel.setMaximumWidth(250)
@@ -2740,7 +2740,7 @@ class ManuscriptEditor(QWidget):
 
         placeholder = QLabel("Add or select a chapter to begin writing")
         placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        placeholder.setStyleSheet(text_style("ink_faint", 16))
+        placeholder.setStyleSheet(text_style("ink_soft", 16))
         self.editor_layout.addWidget(placeholder)
 
         splitter.addWidget(self.editor_container)
@@ -2800,10 +2800,10 @@ class ManuscriptEditor(QWidget):
         menu.addSeparator()
 
         # Draft actions
-        new_rev_action = menu.addAction("New Draft")
+        new_rev_action = menu.addAction("New blank version…")
         new_rev_action.triggered.connect(self._new_revision_from_context)
 
-        revisions_action = menu.addAction("Drafts...")
+        revisions_action = menu.addAction("Earlier versions…")
         revisions_action.triggered.connect(self._view_revisions_from_context)
 
         # Revert submenu with timestamped backups
@@ -2903,29 +2903,24 @@ class ManuscriptEditor(QWidget):
             return
 
         project_dir = self._get_project_dir()
+        from src.ui import blank_version
 
         notes, ok = QInputDialog.getText(
-            self, "New Draft",
-            f"Create a new blank draft for '{chapter.title}'.\n"
-            "Draft notes (optional):",
+            self, blank_version.TITLE,
+            f"Start a new blank version of '{chapter.title}'.\n{blank_version.KEPT}\n"
+            "A note to know it by (optional):",
             text=""
         )
         if not ok:
             return
 
-        # If this chapter is currently in the editor, save its content first
-        if self.current_chapter_editor and hasattr(self.current_chapter_editor, 'chapter') and \
-                self.current_chapter_editor.chapter and self.current_chapter_editor.chapter.id == chapter.id:
-            self.current_chapter_editor.save_to_model()
+        page = blank_version.page_of(self, chapter)
+        blank = blank_version.new(self, chapter, project_dir, notes or "New draft", page)   # LF.8c
+        if blank is None:
+            return
 
-        chapter.create_blank_revision(project_dir=project_dir, notes=notes or "New draft")
-
-        # If chapter is open in editor, enter side-by-side mode
-        if self.current_chapter_editor and hasattr(self.current_chapter_editor, 'chapter') and \
-                self.current_chapter_editor.chapter and self.current_chapter_editor.chapter.id == chapter.id:
-            # The previous active revision number (before the blank one)
-            prev_rev = chapter.active_revision_number - 1 if chapter.active_revision_number > 1 else 1
-            self.current_chapter_editor._enter_side_by_side(prev_rev)
+        if page is not None:                              # the version before it, beside the blank page
+            page._enter_side_by_side(blank.parent_revision_number)
 
         self.content_changed.emit()
 
@@ -3071,13 +3066,15 @@ class ManuscriptEditor(QWidget):
                 title=title,
                 folder_root=self.manuscript.folder_root
             )
+            from src.ui import chapter_order; before = list(self.manuscript.chapters)
+            was = chapter_order.folder_moves.Places(before)
             self.manuscript.chapters.insert(current_row, chapter)
 
             # Block signals during reorder
             self.chapter_list.blockSignals(True)
 
             # Relocate existing chapter folders on disk to match new numbering
-            self._relocate_chapter_folders()
+            went = self._relocate_chapter_folders(before) and chapter_order.stands(self, was, chapter)   # LF.17
             self._rebuild_chapter_list()
 
             # Select the inserted chapter
@@ -3085,6 +3082,8 @@ class ManuscriptEditor(QWidget):
 
             # Re-enable signals
             self.chapter_list.blockSignals(False)
+            chapter_order.tell(self, chapter_order.ADDED)   # LF.11: when the disk refused; all is as it was
+            if not went: return
 
             # Manually trigger selection for the new chapter
             new_item = self.chapter_list.item(current_row)
@@ -3134,7 +3133,7 @@ class ManuscriptEditor(QWidget):
             self.content_changed.emit()
 
     def _remove_chapter(self):
-        """Remove selected chapter and its folder from disk."""
+        """Remove selected chapter; its folder is kept in ``_deleted`` (LF.17)."""
         current_item = self.chapter_list.currentItem()
         if not current_item:
             return
@@ -3144,76 +3143,18 @@ class ManuscriptEditor(QWidget):
         if not chapter:
             return
 
-        # Build warning message
-        rev_count = len(chapter.revisions)
-        folder_info = ""
-        if chapter and chapter.folder_path:
-            folder_info = (
-                f"\n\nThis will permanently delete the chapter folder "
-                f"and all {rev_count} revision(s) from disk."
-            )
-
-        from src.ui import adapted_from_ui; links_note = adapted_from_ui.delete_note(self.project, chapter_id)  # G.2
+        from src.ui import adapted_from_ui, chapter_order
+        links_note = adapted_from_ui.delete_note(self.project, chapter_id)  # G.2
         reply = QMessageBox.warning(
             self,
             "Delete Chapter",
-            f"Are you sure you want to delete Chapter {chapter.number}: '{chapter.title}'?"
-            f"{folder_info}\n\nThis action cannot be undone.{links_note}",
+            chapter_order.question(self, chapter) + links_note,   # LF.17: what is kept, and where
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
 
         if reply == QMessageBox.StandardButton.Yes:
-            # Save current editor first if it's a *different* chapter
-            deleting_current = (chapter_id == self._current_chapter_id)
-            if not deleting_current and self.current_chapter_editor:
-                self.current_chapter_editor.save_to_model()
-
-            # Delete chapter folder from disk
-            if chapter.folder_path:
-                project_dir = self._get_project_dir()
-                if project_dir:
-                    chapter.delete_folder(project_dir)
-
-            # Remove from cache
-            self.memory_manager.cache.remove(chapter_id)
-            from src.ui import adapted_from_ui; adapted_from_ui.forget_deleted(self.project, chapter_id)  # G.2: its links go
-
-            self.manuscript.chapters = [
-                c for c in self.manuscript.chapters if c.id != chapter_id
-            ]
-
-            # Block signals to prevent selection change from triggering save on deleted widgets
-            self.chapter_list.blockSignals(True)
-
-            row = self.chapter_list.row(current_item)
-            self.chapter_list.takeItem(row)
-
-            # Relocate remaining chapter folders on disk to match new numbering
-            self._relocate_chapter_folders()
-            self._rebuild_chapter_list()
-
-            if deleting_current:
-                # The currently-displayed chapter was deleted — clear editor
-                self._clear_editor()
-                self._current_chapter_id = None
-                self.current_chapter_editor = None
-            else:
-                # A different chapter was deleted — keep the editor showing
-                # the current chapter, but re-select it in the rebuilt list
-                if self._current_chapter_id:
-                    for i in range(self.chapter_list.count()):
-                        item = self.chapter_list.item(i)
-                        if item and item.data(Qt.ItemDataRole.UserRole) == self._current_chapter_id:
-                            self.chapter_list.setCurrentRow(i)
-                            break
-
-            # Re-enable signals
-            self.chapter_list.blockSignals(False)
-
-            # Persist new ordering immediately
-            self.content_changed.emit()
-            self.chapter_switched.emit()
+            chapter_order.delete(self, [chapter_id])
 
     def _open_bulk_cut_chapters(self):
         """Open the BulkCutChaptersDialog and apply the result.
@@ -3268,6 +3209,7 @@ class ManuscriptEditor(QWidget):
         if not ids:
             return
         n_deleted = self._delete_chapters_by_ids(ids)
+        if not n_deleted: return                          # LF.17: it could not, and the writer was told
         # Confirm what landed where, including the checkpoint if
         # the user took the recommended path.
         if dlg.should_create_checkpoint():
@@ -3288,186 +3230,24 @@ class ManuscriptEditor(QWidget):
     def _delete_chapters_by_ids(self, chapter_ids: list) -> int:
         """Delete several chapters by id in one pass.
 
-        Mirrors the cleanup steps in :meth:`_remove_chapter` but
-        runs them once at the end instead of per-chapter, so a
-        bulk cut of 30 chapters doesn't trigger 30 list-rebuilds
-        and 30 folder-relocation passes. Returns the actual
-        number of chapters removed (some ids may have already
-        been gone if the project changed underneath us).
+        The list is made again and the folders renamed once at the
+        end, not per chapter. Returns the actual number of chapters
+        removed: 0 when their folders could not be kept (LF.17).
         """
-        if not chapter_ids:
-            return 0
-        ids_set = set(chapter_ids)
-
-        # Find which chapters we'll actually delete (by id), and
-        # whether the currently-displayed chapter is in that set.
-        deleting_current = (self._current_chapter_id in ids_set)
-        targets = [ch for ch in self.manuscript.chapters
-                   if ch.id in ids_set]
-        if not targets:
-            return 0
-
-        # If we're keeping the current editor's chapter, save it
-        # first — the rebuild below could otherwise drop unsaved
-        # edits.
-        if (not deleting_current and self.current_chapter_editor
-                and hasattr(self.current_chapter_editor,
-                             "save_to_model")):
-            try:
-                self.current_chapter_editor.save_to_model()
-            except Exception:
-                pass
-
-        # Per-chapter disk + cache cleanup.
-        project_dir = self._get_project_dir()
-        for chapter in targets:
-            try:
-                if chapter.folder_path and project_dir:
-                    chapter.delete_folder(project_dir)
-            except Exception as e:
-                print(f"[bulk-cut] could not delete folder for "
-                      f"Ch{chapter.number}: {e}")
-            try:
-                self.memory_manager.cache.remove(chapter.id)
-            except Exception:
-                pass
-            from src.ui import adapted_from_ui; adapted_from_ui.forget_deleted(getattr(self, "project", None), chapter.id)  # G.19: as Delete
-
-        # Drop from the in-memory list in one pass.
-        self.manuscript.chapters = [
-            c for c in self.manuscript.chapters
-            if c.id not in ids_set]
-
-        # Block signals so the upcoming rebuild doesn't fire
-        # selection-change handlers against widgets we're tearing
-        # down.
-        self.chapter_list.blockSignals(True)
-        try:
-            # Renumber surviving chapters on disk + rebuild list.
-            self._relocate_chapter_folders()
-            self._rebuild_chapter_list()
-
-            if deleting_current:
-                # The displayed chapter is gone — clear the
-                # editor pane. The user picks something else from
-                # the list.
-                self._clear_editor()
-                self._current_chapter_id = None
-                self.current_chapter_editor = None
-            else:
-                # Re-select whatever the editor was showing.
-                if self._current_chapter_id:
-                    for i in range(self.chapter_list.count()):
-                        item = self.chapter_list.item(i)
-                        if (item and item.data(Qt.ItemDataRole.UserRole)
-                                == self._current_chapter_id):
-                            self.chapter_list.setCurrentRow(i)
-                            break
-        finally:
-            self.chapter_list.blockSignals(False)
-
-        # Persist + notify.
-        self.content_changed.emit()
-        self.chapter_switched.emit()
-        return len(targets)
+        from src.ui import chapter_order; return chapter_order.delete(self, chapter_ids)   # LF.17
 
     def _move_chapter_up(self):
         """Move selected chapter up."""
-        current_row = self.chapter_list.currentRow()
-        if current_row <= 0:
-            return
-
-        # Save current editor content before reordering
-        if self.current_chapter_editor:
-            self.current_chapter_editor.save_to_model()
-
-        # Block signals during reorder to prevent spurious chapter switches
-        self.chapter_list.blockSignals(True)
-
-        # Swap in manuscript
-        self.manuscript.chapters[current_row], self.manuscript.chapters[current_row - 1] = \
-            self.manuscript.chapters[current_row - 1], self.manuscript.chapters[current_row]
-
-        # Relocate chapter folders on disk to match new numbering
-        self._relocate_chapter_folders()
-
-        # Rebuild list items to ensure IDs match manuscript order
-        self._rebuild_chapter_list()
-
-        # Select the moved chapter (now at new position)
-        self.chapter_list.setCurrentRow(current_row - 1)
-
-        # Re-enable signals
-        self.chapter_list.blockSignals(False)
-
-        # Persist new ordering immediately so a crash can't desync
-        # project.json (old order) vs disk folders (new order)
-        self.content_changed.emit()
-        self.chapter_switched.emit()
+        from src.ui import chapter_order; chapter_order.step(self, -1)   # LF.11
 
     def _move_chapter_down(self):
         """Move selected chapter down."""
-        current_row = self.chapter_list.currentRow()
-        if current_row < 0 or current_row >= self.chapter_list.count() - 1:
-            return
+        from src.ui import chapter_order; chapter_order.step(self, 1)
 
-        # Save current editor content before reordering
-        if self.current_chapter_editor:
-            self.current_chapter_editor.save_to_model()
-
-        # Block signals during reorder to prevent spurious chapter switches
-        self.chapter_list.blockSignals(True)
-
-        # Swap in manuscript
-        self.manuscript.chapters[current_row], self.manuscript.chapters[current_row + 1] = \
-            self.manuscript.chapters[current_row + 1], self.manuscript.chapters[current_row]
-
-        # Relocate chapter folders on disk to match new numbering
-        self._relocate_chapter_folders()
-
-        # Rebuild list items to ensure IDs match manuscript order
-        self._rebuild_chapter_list()
-
-        # Select the moved chapter (now at new position)
-        self.chapter_list.setCurrentRow(current_row + 1)
-
-        # Re-enable signals
-        self.chapter_list.blockSignals(False)
-
-        # Persist new ordering immediately
-        self.content_changed.emit()
-        self.chapter_switched.emit()
-
-    def _relocate_chapter_folders(self):
-        """Relocate chapter folders on disk to match current manuscript order.
-
-        When chapters are reordered, their folder names (based on chapter number)
-        must be updated on disk. This handles the swap through temp directories
-        to avoid two chapters overwriting each other's folders.
-        """
-        # Folderless chapters must get THIS manuscript's root before they
-        # are numbered, or a novella chapter could claim a main folder.
-        self.manuscript.adopt_chapters()
-
-        project_dir = None
-        if self.project and hasattr(self.project, 'project_path') and self.project.project_path:
-            project_dir = Path(self.project.project_path).parent
-        elif self.project and hasattr(self.project, 'project_dir'):
-            project_dir = Path(self.project.project_dir)
-
-        if not project_dir:
-            # No project dir — just renumber in memory
-            for i, chapter in enumerate(self.manuscript.chapters, 1):
-                chapter.number = i
-            return
-
-        # Phase 1: relocate all chapters to new numbers (may use temp dirs for swaps)
-        for i, chapter in enumerate(self.manuscript.chapters, 1):
-            chapter.relocate_to_number(i, project_dir)
-
-        # Phase 2: finalize any chapters that were moved through temp dirs
-        for chapter in self.manuscript.chapters:
-            chapter.finalize_relocation(project_dir)
+    def _relocate_chapter_folders(self, before=None) -> bool:
+        """Rename the chapters' folders for their order: all of them, or none
+        (LF.11). False when the disk refused; the order is then ``before``."""
+        from src.ui import chapter_order; return chapter_order.folders_follow(self, before)
 
     def _rebuild_chapter_list(self):
         """Rebuild the chapter list from manuscript.chapters to ensure sync."""
@@ -3529,7 +3309,8 @@ class ManuscriptEditor(QWidget):
 
             # If chapter content is empty, try to reload from disk first,
             # falling back to cache only as a last resort.
-            if not chapter.content or not chapter.content.strip():
+            from src.models import missing_version         # LF.23b: a version's file may have come back
+            if missing_version.untouched(chapter) or not chapter.content or not chapter.content.strip():
                 project_dir = Path(self.project.project_dir) if self.project and hasattr(self.project, 'project_dir') else None
                 if not project_dir and self.project and hasattr(self.project, 'project_path') and self.project.project_path:
                     project_dir = Path(self.project.project_path).parent
@@ -3537,7 +3318,8 @@ class ManuscriptEditor(QWidget):
                     chapter.load_content_from_file(project_dir)
 
                 # Still empty after disk load — try cache as last resort
-                if not chapter.content or not chapter.content.strip():
+                from src.models import blank_version           # LF.8c: a blank version is meant to be empty
+                if (not chapter.content or not chapter.content.strip()) and not blank_version.still_blank(chapter) and not missing_version.of(chapter):
                     cached_content = self.memory_manager.get_chapter_content(chapter_id)
                     if cached_content and cached_content.strip():
                         chapter.content = cached_content
@@ -3597,6 +3379,7 @@ class ManuscriptEditor(QWidget):
             # OLD chapter's content was already written into the
             # model via save_to_model() above).
             self.chapter_switched.emit()
+            from src.ui import missing_version_ui; missing_version_ui.tell(self)   # LF.23b
 
             # Hand focus to the new chapter's prose editor so the
             # user can keep typing immediately after switching
@@ -3635,7 +3418,7 @@ class ManuscriptEditor(QWidget):
         """Show the 'select a chapter' placeholder in the editor area."""
         placeholder = QLabel("Add or select a chapter to begin writing")
         placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        placeholder.setStyleSheet(text_style("ink_faint", 16))
+        placeholder.setStyleSheet(text_style("ink_soft", 16))
         self.editor_layout.addWidget(placeholder)
 
     def _update_total_word_count(self):
@@ -4025,19 +3808,17 @@ class ManuscriptEditor(QWidget):
             return
         n_ch = len(sp.manuscript.chapters)
         n_drafts = len(self.project.drafts_for_scope(sp_id))
-        from src.ui import adapted_from_ui, plot_links_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19, J.7
+        from src.ui import adapted_from_ui, dropped_things, plot_links_ui; dropped = [c.id for c in sp.manuscript.chapters]  # G.19, J.7
         from PyQt6.QtWidgets import QDialogButtonBox
         dlg = QDialog(self)
         from src.ui import subproject_words as sw        # J.2
         dlg.setWindowTitle(sw.DROP_TITLE)
         v = QVBoxLayout(dlg)
-        v.addWidget(QLabel(
+        v.addWidget(dropped_things.wrapped(
             f"<b>Drop the subproject '{sp.name}' and its content?</b><br><br>"
             f"This removes its {n_ch} chapter(s) and {n_drafts} draft(s) from "
             f"the project. Shared worldbuilding, characters and plot planning "
-            f"are not affected.<br><br>By default its files are moved to "
-            f"<code>subprojects/_deleted/</code> in the project folder so they "
-            f"can be recovered by hand."
+            f"are not affected.<br><br>" + dropped_things.drop_words(self.project)   # LF.25
             + adapted_from_ui.html_note(self.project, [c.id for c in sp.manuscript.chapters])
             + plot_links_ui.drop_note(self.project, sp_id)))   # J.7: who brings in from it
         erase_cb = QCheckBox("Erase its files permanently (cannot be undone)")
@@ -4179,6 +3960,7 @@ class ManuscriptEditor(QWidget):
         # that expects a Manuscript keeps working unchanged. Chapter
         # objects are shared by reference so edits flow back.
         self._active_draft = draft
+        from src.models import own_files; own_files.let_go(self.project, draft.chapters)   # LF.8e: of the main folders
         wrapper = Manuscript(
             title=draft.name,
             author="",
@@ -4259,73 +4041,16 @@ class ManuscriptEditor(QWidget):
             f"Use the 'Editing:' dropdown to switch to it.")
 
     def _drop_current_draft(self):
-        """Drop the currently selected draft with a confirm dialog.
-
-        Gives the user a checkbox to preserve chapter-level revisions by
-        merging them into the main manuscript. With the option checked,
-        no revision data is lost — each draft chapter's revisions (plus
-        its current content) are appended to the matching main chapter
-        with provenance notes.
-        """
-        from PyQt6.QtWidgets import (
-            QDialog, QVBoxLayout, QLabel, QCheckBox, QDialogButtonBox,
-            QMessageBox,
-        )
+        """Ask about the draft that is open, and drop it (LF.18, ``drop_draft``)."""
         if not self.project:
             return
         if not self._active_draft:
             notify.empty(
                 self, "No Draft Selected",
-                "Switch the 'Editing:' dropdown to a draft, then choose "
-                "📚 Manuscript ▾ ▸ Drop this draft.")
+                "Choose a draft in Draft ▾ ▸ Manuscript first, then "
+                "Drop this draft there.")
             return
-        draft = self._active_draft
-
-        # Count revisions we'd lose/merge
-        rev_count = sum(len(c.revisions) for c in draft.chapters)
-        ch_count = len(draft.chapters)
-
-        dlg = QDialog(self)
-        dlg.setWindowTitle("Drop Draft")
-        v = QVBoxLayout(dlg)
-        v.addWidget(QLabel(
-            f"<b>Drop draft '{draft.name}'?</b>"
-            f"<br><br>This contains {ch_count} chapters with {rev_count} "
-            f"revisions between them.<br>The draft cannot be recovered."))
-        preserve_cb = QCheckBox(
-            "Preserve chapter revisions by merging them into the main manuscript")
-        preserve_cb.setChecked(True)
-        preserve_cb.setToolTip(
-            "With this checked, each draft chapter's revisions are appended "
-            "to the matching chapter in the main manuscript (matched by "
-            "chapter number, falling back to title). Notes record where "
-            "each revision came from. Nothing is lost.")
-        v.addWidget(preserve_cb)
-        bb = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok |
-            QDialogButtonBox.StandardButton.Cancel)
-        bb.button(QDialogButtonBox.StandardButton.Ok).setText("Drop Draft")
-        bb.accepted.connect(dlg.accept)
-        bb.rejected.connect(dlg.reject)
-        v.addWidget(bb)
-
-        if dlg.exec() != QDialog.DialogCode.Accepted:
-            return
-
-        # Switch back to main BEFORE deleting (editor currently points at draft)
-        preserve = preserve_cb.isChecked()
-        self.switch_to_main_manuscript()
-        self.project.delete_draft(draft.id,
-                                  preserve_chapter_revisions=preserve)
-        self._refresh_draft_selector()
-        self._persist_project()
-
-        QMessageBox.information(
-            self, "Draft Dropped",
-            f"'{draft.name}' deleted."
-            + ("\nChapter revisions merged into the main manuscript."
-               if preserve else
-               "\nChapter revisions discarded (as requested)."))
+        from src.ui import drop_draft; drop_draft.ask_and_drop(self, self._active_draft)
 
     def _toggle_split_view(self, checked: bool):
         """Show/hide a side-by-side draft editor panel inside the Writing view."""
@@ -4339,7 +4064,7 @@ class ManuscriptEditor(QWidget):
             if not self._scoped_drafts():
                 notify.empty(
                     self, "No Drafts",
-                    "Create a draft first (📚 Manuscript ▾ ▸ Save the manuscript as a "
+                    "Create a draft first (Draft ▾ ▸ Manuscript ▸ Save the manuscript as a "
                     "new draft) so there's something to compare against.")
                 self.compare_drafts_btn.setChecked(False)
                 return
@@ -4394,7 +4119,7 @@ class ManuscriptEditor(QWidget):
         if not drafts:
             notify.empty(
                 self, "No Drafts",
-                "Create a draft first: 📚 Manuscript ▾ ▸ Save the manuscript as a new draft.")
+                "Create a draft first: Draft ▾ ▸ Manuscript ▸ Save the manuscript as a new draft.")
             return
         # Prefer a draft that's NOT the currently active one
         options = [d for d in drafts if
@@ -4745,7 +4470,7 @@ class SimilaritySearchDialog(QDialog):
             # Show matched terms if available
             if result.matched_terms:
                 terms = ", ".join(result.matched_terms[:5])
-                lines.append(f"<p style='color: {PALETTE['success_ink']}; font-size: 11px;'>Matched: {terms}</p>")
+                lines.append(f"<p style='color: {word_ink('success_ink')}; font-size: 11px;'>Matched: {terms}</p>")
 
             # Show content preview
             content_preview = result.content[:400]
@@ -4880,7 +4605,7 @@ class AdvancedSearchDialog(QDialog):
 
         # Stats
         self.stats_label = QLabel("")
-        self.stats_label.setStyleSheet(text_style("ink_faint", 11))
+        self.stats_label.setStyleSheet(text_style("ink_soft", 11))
         layout.addWidget(self.stats_label)
 
         # Buttons
@@ -4996,7 +4721,7 @@ class AdvancedSearchDialog(QDialog):
 
             if result.matched_terms:
                 terms = ", ".join(f"<b>{t}</b>" for t in result.matched_terms[:5])
-                lines.append(f"<p style='color: {PALETTE['success_ink']}; font-size: 11px;'>Matched: {terms}</p>")
+                lines.append(f"<p style='color: {word_ink('success_ink')}; font-size: 11px;'>Matched: {terms}</p>")
 
             # Content preview with query highlighting
             preview = result.content[:500]

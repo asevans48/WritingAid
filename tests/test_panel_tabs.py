@@ -88,6 +88,11 @@ def test_a_note_that_comes_or_goes_does_not_move_what_is_read(app, window):  # n
     ce = _ce(window)
     panel, scroll = ce.companion.panel, ce.feedback_widget.scroll
     window.resize(1024, 600)
+    # Its own cards under Next fixes, so that there is something to scroll: since LF.5 an
+    # empty section is not drawn, and an earlier test's notes had stood in for them.
+    kept = ce.feedback_widget.get_feedback_data()
+    ce.feedback_widget.set_feedback_data([{"title": f"Reader {n}", "source": "", "content": "Twice."}
+                                          for n in range(8)])
     try:
         for before, after in (([comp.Note("pov", "He knows it.", "x")], []),
                               ([], [comp.Note("pov", "He knows it.", "x")])):
@@ -107,6 +112,7 @@ def test_a_note_that_comes_or_goes_does_not_move_what_is_read(app, window):  # n
             assert fixes.mapTo(scroll.viewport(), fixes.rect().topLeft()).y() == was
     finally:
         panel.set_notes([])
+        ce.feedback_widget.set_feedback_data(kept)
         panel._apply_collapsed()
         window.resize(1440, 900)
 
@@ -131,6 +137,12 @@ def test_every_caller_ends_on_something_that_can_be_seen(app, window, monkeypatc
         fix._asked = True
         return [entry], {entry.key: fix}
     monkeypatch.setattr(readers_ui, "_card_list", a_readers_change)
+    # A note's card is there only while there is a note, and so is its section (LF.5). It is kept
+    # where the Companion keeps its own, by paragraph, so that its next look at the text, which
+    # comes when it comes, finds it still there.
+    companion, paragraph = ce.companion, hash(ce.editor.toPlainText().split("\n")[0])
+    companion._notes[paragraph] = [comp.Note("pov", "He knows it.", 0, "x")]
+    companion._show_notes()
     note = fs.Item(fs.COMPANION, "Notes as you write", "x", ref=("notes", None))
     reader = fs.Item(fs.COMPANION, "Reader's eye", "x", ref=("reader", None))
     ways = {
@@ -153,6 +165,10 @@ def test_every_caller_ends_on_something_that_can_be_seen(app, window, monkeypatc
         "review_cards.reveal": (lambda: review_cards.reveal(ce), lambda: panel.views.bar),
         "RevisionController.open_fixes": (lambda: window.revision.open_fixes("c2", "Repeated", [item]),
                                           lambda: fixes),
+        "OneWay.bring": (lambda: ce.feedback_one_way.bring("fixes"), lambda: fixes),    # LF.5
+        "OneWay.open_menu": (lambda: ce.feedback_one_way.open_menu().close(),            # LF.6
+                             lambda: ce.feedback_one_way.head.more_btn),
+        "Line.show_feedback": (ce.write_ribbon.line.show_feedback, lambda: ce.feedback_widget),
         "tests_cards.reveal": (lambda: tests_cards.reveal(ce), lambda: panel.views.bar),
         "show_tab": (lambda: find_anything.show_tab(window, "Planner"), lambda: ce.planner_widget),
         "open_plan": (lambda: tone_card.open_plan(ce), lambda: ce.planner_widget.tone_edit),
@@ -185,6 +201,9 @@ def test_every_caller_ends_on_something_that_can_be_seen(app, window, monkeypatc
     assert ce.side_panel_open()
     ce.companion_banner.open_requested.emit()
     assert not ce.side_panel_open()
+    companion._notes.pop(paragraph)
+    companion._show_notes()
+    assert panel.notes == []
 
 
 def test_the_last_thing_asked_for_wins(app, window):  # noqa: F811
@@ -207,9 +226,15 @@ def test_the_tab_last_used_is_kept_by_name(app, window):  # noqa: F811
     window.manuscript_editor.open_chapter("c1")
     _settle(app)
     other = _ce(window)
-    assert other is not ce and not other.side_panel_open()
-    other._toggle_side_panel()
+    assert other is not ce and other.side_panel_open()       # LF.12: open as it was left, on its tab
     assert pt.current(other.right_panel) == "Feedback"
+    other._hide_right_panel()
+    window.manuscript_editor.open_chapter("c2")
+    _settle(app)
+    again = _ce(window)
+    assert not again.side_panel_open()                       # shut as it was left
+    again._toggle_side_panel()
+    assert pt.current(again.right_panel) == "Feedback"
     holder = Holder()
     assert pt.current(holder) == "Feedback"
     holder.deleteLater()
@@ -286,3 +311,72 @@ def test_with_no_part_open_the_whole_book_is_built_when_feedback_first_shows(app
     side.box.change.menu().actions()[1].trigger()          # a part opens: its Companion is the one
     _settle(app)
     assert side.book_panel is None
+
+
+TAB_COLOURS = """
+import json
+from types import SimpleNamespace as NS
+from PyQt6.QtWidgets import QApplication, QLabel
+app = QApplication([])
+from src.ui import chapter_parts, chat_side, styles, theme
+from src.ui.companion_panel import CompanionPanel
+from src.ui.companion_views import TESTS
+import harness_theme as ht
+theme.apply_palette(app)                    # as main.py: the ground behind the bars
+app.setStyleSheet(styles.MODERN_STYLE)
+ht.LIMIT = 100                              # every name, not only the pale ones
+write = NS(_hide_right_panel=lambda: None, _sync_panel_state=lambda: None)
+chapter_parts._panel(write)
+for name in ("Preview", "Planner", "Feedback"):
+    write.right_panel.addTab(QLabel(""), name)
+chat_side.add_tab(write)
+companion, holder = CompanionPanel(), chat_side.Holder()
+sub = companion.views.bar
+
+def names(top, bar):
+    top.setGeometry(200, 200, 440, 500)     # away from the pointer: no tab hovered
+    top.show()
+    app.processEvents()
+    pixels = top.grab()
+    words = [bar.tabText(i) for i in range(bar.count())]
+    drawn = {c["words"]: [c["ratio"], c["text"]] for c in ht.measure(top, pixels)
+             if c["words"] in words and c["widget"] == "QTabBar"}
+    return {"chosen": bar.tabText(bar.currentIndex()), "names": words, "drawn": drawn}
+
+got = {"write": names(write.right_panel, write.right_panel.tabBar()),
+       "away": names(holder, holder.tabBar()),
+       "feedback, nothing in Reports": names(companion, sub)}
+got["why"] = [sub.isTabEnabled(TESTS), sub.tabToolTip(TESTS)]
+sub.setTabEnabled(TESTS, True)
+got["feedback"] = names(companion, sub)
+for top in (write.right_panel, holder, companion):
+    top.close()
+print(json.dumps(got))
+"""
+
+
+@pytest.mark.parametrize("theme", ["light", "nocturne"])
+def test_a_tab_that_is_not_chosen_can_be_read(theme):
+    """LF.2: they were 2.2 to 1 in Light. Measured in the picture, as the
+    harness does, with the app's sheet on, on the bars the app builds."""
+    import json
+    import subprocess
+    root = Path(__file__).resolve().parent.parent
+    out = subprocess.run(
+        [sys.executable, "-c", "import sys; sys.path[:0] = ['.', 'scripts']\n" + TAB_COLOURS],
+        cwd=str(root), capture_output=True, text=True, timeout=180,
+        env=dict(os.environ, WRITINGAID_THEME=theme, QT_QPA_PLATFORM="offscreen"))
+    assert out.returncode == 0, out.stderr[-2500:]
+    got = json.loads(out.stdout.strip().splitlines()[-1])
+    assert got["write"]["names"] == got["away"]["names"] == TABS
+    for where in ("write", "away", "feedback"):
+        bar = got[where]
+        assert set(bar["drawn"]) == set(bar["names"]), where
+        for name in set(bar["names"]) - {bar["chosen"]}:
+            assert bar["drawn"][name][0] >= 4.5, (where, name, bar["drawn"][name])
+            assert bar["drawn"][name][1] != bar["drawn"][bar["chosen"]][1], (where, name)
+    # Reports with nothing in it: paler than one that can be chosen, and why.
+    empty = got["feedback, nothing in Reports"]["drawn"]
+    assert empty["Reports"][0] < empty["Whole book"][0]
+    enabled, why = got["why"]
+    assert not enabled and "More reports ▾" in why

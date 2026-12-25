@@ -26,6 +26,7 @@ from src.export.llm_package import (
 )
 from src.models.project import WriterProject
 from src.ui.theme import color as _tc, qcolor as _tq
+from src.ui.seen import word_ink
 
 
 class LLMPackageImportDialog(QDialog):
@@ -199,7 +200,7 @@ class LLMPackageImportDialog(QDialog):
             # it via the issues list rather than crashing the dialog.
             self._plan = None
             self._summary_label.setText(
-                f"<b style='color:{_tc('words-red')}'>Could not build plan:</b> "
+                f"<b style='color:{word_ink('words-red')}'>Could not build plan:</b> "
                 f"{e}")
             self._changes_list.clear()
             self._issues_list.clear()
@@ -231,7 +232,7 @@ class LLMPackageImportDialog(QDialog):
             f"<b>Warnings:</b> {warnings}")
         if errors:
             head += (
-                f" &nbsp; <span style='color:{_tc('words-red')}'>"
+                f" &nbsp; <span style='color:{word_ink('words-red')}'>"
                 f"<b>Errors:</b> {errors}</span>")
         self._summary_label.setText(head)
 

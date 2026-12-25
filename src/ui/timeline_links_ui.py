@@ -35,6 +35,7 @@ from typing import Any, Callable, Dict, List, Optional, Set
 
 from src.data import timeline_links as tl
 from src.ui import subproject_words as sw
+from src.ui.seen import word_ink
 
 CHIPS = 0x0100 + 81                 # Qt.UserRole + 81: an event row's chips
 FILTER_NAME = "timelineSubprojectFilter"
@@ -199,7 +200,7 @@ def attach_list(builder: Any) -> None:
         return
     label = QLabel(sw.TL_FILTER)
     from src.ui.ui_kit import PALETTE
-    label.setStyleSheet(f"color: {PALETTE['ink_faint']}; font-size: 11px;")
+    label.setStyleSheet(f"color: {PALETTE['ink_soft']}; font-size: 11px;")
     combo = QComboBox()
     combo.setObjectName(FILTER_NAME)
     combo.setMinimumWidth(100)
@@ -373,7 +374,7 @@ def _delegate(parent: Any) -> Any:
                     w = cfm.horizontalAdvance(c) + 14
                     r = QRectF(x + 0.5, rect.center().y() - h / 2 + 0.5, w - 1, h)
                     painter.setPen(QPen(QColor(T["on-primary"] if selected else T["primary"]), 1))
-                    painter.setBrush(QColor(T["primary-fill"] if selected else T["primary-tint"]))
+                    painter.setBrush(QColor(word_ink("primary-fill", "on-primary") if selected else T["primary-tint"]))
                     painter.drawRoundedRect(r, T["radius-sm"], T["radius-sm"])
                     painter.setPen(QColor(T["on-primary"] if selected else T["primary-text"]))
                     painter.drawText(r, int(Qt.AlignmentFlag.AlignCenter), c)
@@ -457,7 +458,7 @@ class _Appears:
         if not made:
             none = QLabel(sw.TL_APPEARS_NONE)
             from src.ui.ui_kit import PALETTE
-            none.setStyleSheet(f"color: {PALETTE['ink_faint']};")
+            none.setStyleSheet(f"color: {PALETTE['ink_soft']};")
             sw.mark(none)
             made.append(none)
         for i, w in enumerate(made):
@@ -536,7 +537,7 @@ def change_list(state: _Appears) -> Any:
     def quiet(text: str) -> None:
         label = QLabel(text)
         label.setWordWrap(True)
-        label.setStyleSheet(f"color: {PALETTE['ink_faint']}; margin-left: 22px;")
+        label.setStyleSheet(f"color: {PALETTE['ink_soft']}; margin-left: 22px;")
         sw.mark(label)
         col.addWidget(label)
 

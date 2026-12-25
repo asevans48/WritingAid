@@ -51,7 +51,7 @@ def _quiet(monkeypatch):
 @pytest.fixture(scope="module")
 def app():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()
 
 
 def _project(tmp_path, kind="novel", season="podcast"):
@@ -209,7 +209,7 @@ def test_the_compare_view_shows_the_saved_copy_beside_the_text(app, tmp_path, mo
     for act in (dlg._restore_selected, dlg._delete_selected, dlg._promote_selected,
                 dlg._edit_alongside_selected):
         act()
-    assert len(said) == 4 and all("not a draft" in s for s in said)
+    assert len(said) == 4 and all("not a version" in s for s in said)
     assert len(c2.revisions) == drafts and c2.content == PIER.replace("nobody", "everybody")
     dlg.close()
     # a copy no longer kept: said plainly, nothing opened

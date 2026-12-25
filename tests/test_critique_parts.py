@@ -158,4 +158,4 @@ def test_run_button_becomes_stop_and_partial_results_show(qapp, monkeypatch):
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return QApplication.instance()

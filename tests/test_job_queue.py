@@ -122,16 +122,10 @@ def _quick(monkeypatch, tmp_path):
     server_profiles.reset_memory(answered_too=True)
 
 
-_APP = []      # held for the process: dropping the QApplication would break later files
-
-
 @pytest.fixture
 def qapp():
     from PyQt6.QtWidgets import QApplication
-    app = QApplication.instance() or QApplication([])
-    if not _APP:
-        _APP.append(app)
-    return app
+    return QApplication.instance()
 
 
 @pytest.fixture
